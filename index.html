@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="ja" data-font-size="large">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ブロッサムスキースノーボードスクール｜スタッフ業務・指導アプリ</title>
+    <!-- Tailwind CSS 読み込み -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter / 日本語読みやすいゴシック系フォント指定 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        /* 全体のフォントと視認性向上のためのベーススタイル */
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* 文字サイズ切替（標準 / 大きめ / 特大） */
+        html[data-font-size="normal"] {
+            font-size: 16px;
+        }
+        html[data-font-size="large"] {
+            font-size: 18px;
+        }
+        html[data-font-size="xlarge"] {
+            font-size: 20px;
+        }
+
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100 text-slate-950">
+
+    <!-- ========================================== -->
+    <!-- ヘッダー＆メインナビゲーション             -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-md border-b-2 border-sky-500">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- スクール名・アプリタイトル -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-sky-500 text-slate-950 flex items-center justify-center font-black text-xl shadow shrink-0">
+                    ❄
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-lg sm:text-xl font-black tracking-tight text-white truncate">
+                            ブロッサムスキースノーボードスクール
+                        </h1>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-sky-400 text-slate-950 shrink-0">
+                            STAFF APP
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 font-medium truncate">
+                        シフト・基本情報・心構え・検定・マニュアル
+                    </p>
+                </div>
+            </div>
+
+            <!-- 文字サイズ切替 ＆ 編集モード切替 -->
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700" role="group" aria-label="文字サイズ切替">
+                    <button type="button" data-font-btn="normal" onclick="setFontSizeMode('normal')"
+                        class="font-size-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-200 hover:bg-slate-700 transition">
+                        標準
+                    </button>
+                    <button type="button" data-font-btn="large" onclick="setFontSizeMode('large')"
+                        class="font-size-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-sky-500 text-slate-950 shadow transition">
+                        大きめ
+                    </button>
+                    <button type="button" data-font-btn="xlarge" onclick="setFontSizeMode('xlarge')"
+                        class="font-size-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-200 hover:bg-slate-700 transition">
+                        特大
+                    </button>
+                </div>
+
+                <button type="button" id="edit-mode-toggle" onclick="toggleEditMode()"
+                    class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-amber-500 shadow transition flex items-center gap-1.5">
+                    <span>✏</span>
+                    <span id="edit-mode-label">編集モード：OFF</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- メインナビゲーション（押しやすい大きなタブ・色分け） -->
+        <nav class="bg-white border-t border-slate-200 shadow-xs">
+            <div class="max-w-7xl mx-auto px-2 sm:px-6 py-2 flex items-stretch gap-2 overflow-x-auto">
+                <button type="button" onclick="switchMainSection('shift')" data-section-tab="shift"
+                    class="main-nav-btn flex-1 min-w-[120px] px-3 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-sky-700 text-white shadow-sm border-2 border-sky-800 transition flex items-center justify-center gap-1.5 shrink-0">
+                    <span>📅</span><span>シフト・出勤</span>
+                </button>
+                <button type="button" onclick="switchMainSection('info')" data-section-tab="info"
+                    class="main-nav-btn flex-1 min-w-[120px] px-3 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-slate-100 text-slate-900 hover:bg-emerald-50 border-2 border-slate-200 transition flex items-center justify-center gap-1.5 shrink-0">
+                    <span>📌</span><span>基本情報</span>
+                </button>
+                <button type="button" onclick="switchMainSection('mindset')" data-section-tab="mindset"
+                    class="main-nav-btn flex-1 min-w-[120px] px-3 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-slate-100 text-slate-900 hover:bg-rose-50 border-2 border-slate-200 transition flex items-center justify-center gap-1.5 shrink-0">
+                    <span>💡</span><span>心構え</span>
+                </button>
+                <button type="button" onclick="switchMainSection('tests')" data-section-tab="tests"
+                    class="main-nav-btn flex-1 min-w-[120px] px-3 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-slate-100 text-slate-900 hover:bg-amber-50 border-2 border-slate-200 transition flex items-center justify-center gap-1.5 shrink-0">
+                    <span>🏅</span><span>検定項目</span>
+                </button>
+                <button type="button" onclick="switchMainSection('manuals')" data-section-tab="manuals"
+                    class="main-nav-btn flex-1 min-w-[120px] px-3 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-slate-100 text-slate-900 hover:bg-indigo-50 border-2 border-slate-200 transition flex items-center justify-center gap-1.5 shrink-0">
+                    <span>📖</span><span>マニュアル</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- メインコンテンツ領域                       -->
+    <!-- ========================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
+
+        <!-- ------------------------------------------ -->
+        <!-- 1. シフト・出勤希望送信                    -->
+        <!-- ------------------------------------------ -->
+        <section id="section-shift" class="main-section space-y-6">
+            <div class="bg-white rounded-3xl shadow-sm border-2 border-slate-200 p-4 sm:p-7 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-slate-200 pb-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 flex items-center gap-2.5">
+                            <span class="px-3 py-1.5 rounded-2xl bg-sky-100 text-sky-950 border-2 border-sky-300">📅</span>
+                            シフト・出勤希望送信
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-700 mt-1 font-medium">
+                            お名前を入力し、カレンダー（当月・翌月切替可）から出勤希望日を複数タップして備考欄を添えて送信できます
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 border border-emerald-300 text-sm font-extrabold" id="shift-submitted-count">
+                            送信済み：0件
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-sky-100 text-sky-950 border border-sky-300 text-sm font-extrabold">
+                            集合 07:15 / 開校 8:00〜17:00
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 名前入力・月切替カレンダー複数選択・備考欄フォーム -->
+                <form id="shift-submit-form" onsubmit="handleShiftSubmit(event)" class="rounded-2xl border-2 border-sky-200 bg-sky-50/50 p-4 sm:p-6 space-y-5">
+                    <div>
+                        <label for="shift-staff-name" class="block text-sm sm:text-base font-black text-slate-950 mb-1.5">
+                            氏名 <span class="text-rose-600">*</span>
+                        </label>
+                        <input id="shift-staff-name" type="text" required placeholder="例：山田 太郎"
+                            class="w-full md:w-1/2 px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-sky-600 focus:outline-none text-sm sm:text-base font-bold bg-white" />
+                    </div>
+
+                    <!-- カレンダー（前月・翌月切替・複数日付選択） -->
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-sm sm:text-base font-black text-slate-950">
+                                出勤希望日を選択（複数選択可・翌月切替対応） <span class="text-rose-600">*</span>
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="changeShiftCalendarMonth(-1)"
+                                    class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border-2 border-slate-300 text-xs sm:text-sm font-extrabold transition">
+                                    ◀ 前月
+                                </button>
+                                <span id="shift-calendar-month-label" class="px-3 py-1 text-sm sm:text-base font-black text-sky-950">
+                                    2026年12月
+                                </span>
+                                <button type="button" onclick="changeShiftCalendarMonth(1)"
+                                    class="px-3 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white border-2 border-sky-800 text-xs sm:text-sm font-extrabold transition">
+                                    翌月 ▶
+                                </button>
+                                <button type="button" onclick="clearSelectedShiftDates()"
+                                    class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-800 border border-rose-300 text-xs font-extrabold transition">
+                                    選択クリア
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 曜日ヘッダー -->
+                        <div class="grid grid-cols-7 gap-1.5 text-center text-xs sm:text-sm font-black">
+                            <div class="py-1 text-rose-700">日</div>
+                            <div class="py-1 text-slate-700">月</div>
+                            <div class="py-1 text-slate-700">火</div>
+                            <div class="py-1 text-slate-700">水</div>
+                            <div class="py-1 text-slate-700">木</div>
+                            <div class="py-1 text-slate-700">金</div>
+                            <div class="py-1 text-sky-700">土</div>
+                        </div>
+
+                        <!-- カレンダー日付マス -->
+                        <div id="shift-date-chips" class="grid grid-cols-7 gap-1.5">
+                            <!-- JSで描画 -->
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-sky-200 p-3 text-xs sm:text-sm font-bold text-sky-950">
+                            選択中の日付（<span id="selected-dates-count" class="text-rose-700 font-black">0</span>日）：
+                            <span id="selected-dates-display" class="text-slate-800">未選択</span>
+                        </div>
+                    </div>
+                <!-- 常勤スタッフ限定：スケジュール スプレッドシート（2件） -->
+                <div class="rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 p-4 sm:p-6 space-y-4">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-indigo-200 pb-3">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-black text-slate-950 flex items-center gap-2">
+                                <span>🔐</span>
+                                <span>スケジュール スプレッドシート（常勤スタッフ限定・2件）</span>
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-700 mt-1 font-medium">
+                                パスワードを知っている常勤勤務スタッフのみ、2つのスケジュール表を閲覧できます。
+                            </p>
+                        </div>
+                        <div id="shift-schedule-unlocked-actions" class="hidden items-center gap-2 flex-wrap shrink-0">
+                            <button type="button" onclick="reloadShiftScheduleSheet()"
+                                class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-xs sm:text-sm font-extrabold transition">
+                                ↻ 両方を再読み込み
+                            </button>
+                            <button type="button" onclick="lockShiftSchedule()"
+                                class="px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-300 text-xs sm:text-sm font-extrabold transition">
+                                🔒 ロック
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- パスワードロック画面 -->
+                    <div id="shift-schedule-lock-panel" class="rounded-2xl border-2 border-dashed border-indigo-300 bg-white p-5 space-y-3">
+                        <div class="text-sm sm:text-base font-black text-slate-950">
+                            常勤スタッフ用パスワードを入力してください（2つのスケジュールを表示）
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 max-w-lg">
+                            <input id="shift-schedule-password-input" type="password" autocomplete="off"
+                                placeholder="パスワードを入力"
+                                onkeydown="if(event.key==='Enter'){event.preventDefault();unlockShiftSchedule();}"
+                                class="flex-1 px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none text-sm sm:text-base font-bold bg-white" />
+                            <button type="button" onclick="unlockShiftSchedule()"
+                                class="px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-sm sm:text-base font-black shadow-xs transition shrink-0">
+                                🔓 表示する
+                            </button>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 font-medium">
+                            <p id="shift-schedule-auth-message" class="font-bold text-rose-700"></p>
+                            <span>※初期パスワード：blossom2026（編集モードONで変更可能）</span>
+                        </div>
+                    </div>
+
+                    <!-- 認証後：スプレッドシート表示エリア（スケジュール①・②） -->
+                    <div id="shift-schedule-sheet-panel" class="hidden space-y-6">
+                        <!-- スケジュール① -->
+                        <div class="space-y-2.5">
+                            <div class="rounded-xl border border-indigo-200 bg-white p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+                                <div class="flex items-center gap-2 flex-wrap min-w-0">
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-950 font-black shrink-0">スケジュール①</span>
+                                    <a href="https://docs.google.com/spreadsheets/d/1lSfTpIUr1dtJZq7ajPWIiTRZObP9ZZ5SGTMEr_YBxMU/edit?usp=sharing"
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="text-indigo-700 underline font-bold break-all">
+                                        https://docs.google.com/spreadsheets/d/1lSfTpIUr1dtJZq7ajPWIiTRZObP9ZZ5SGTMEr_YBxMU/edit?usp=sharing
+                                    </a>
+                                </div>
+                                <a href="https://docs.google.com/spreadsheets/d/1lSfTpIUr1dtJZq7ajPWIiTRZObP9ZZ5SGTMEr_YBxMU/edit?usp=sharing"
+                                    target="_blank" rel="noopener noreferrer"
+                                    class="px-3 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-black shrink-0 self-start sm:self-center">
+                                    🔗 別タブで開く①
+                                </a>
+                            </div>
+                            <div class="rounded-2xl border-2 border-slate-300 overflow-hidden bg-white">
+                                <iframe id="shift-schedule-iframe-1"
+                                    src="about:blank"
+                                    data-sheet-preview-src="https://docs.google.com/spreadsheets/d/1lSfTpIUr1dtJZq7ajPWIiTRZObP9ZZ5SGTMEr_YBxMU/preview"
+                                    class="w-full h-[58vh] min-h-[400px] border-0 block bg-white"
+                                    title="常勤スタッフ用スケジュール① スプレッドシート"
+                                    loading="lazy"></iframe>
+                            </div>
+                        </div>
+
+                        <!-- スケジュール② -->
+                        <div class="space-y-2.5">
+                            <div class="rounded-xl border border-indigo-200 bg-white p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+                                <div class="flex items-center gap-2 flex-wrap min-w-0">
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-950 font-black shrink-0">スケジュール②</span>
+                                    <a href="https://docs.google.com/spreadsheets/d/1cT-D-elepBtIgX9xiy5cdwRSOEAJG6MIEfD6ofQSOsE/edit?usp=sharing"
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="text-indigo-700 underline font-bold break-all">
+                                        https://docs.google.com/spreadsheets/d/1cT-D-elepBtIgX9xiy5cdwRSOEAJG6MIEfD6ofQSOsE/edit?usp=sharing
+                                    </a>
+                                </div>
+                                <a href="https://docs.google.com/spreadsheets/d/1cT-D-elepBtIgX9xiy5cdwRSOEAJG6MIEfD6ofQSOsE/edit?usp=sharing"
+                                    target="_blank" rel="noopener noreferrer"
+                                    class="px-3 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-black shrink-0 self-start sm:self-center">
+                                    🔗 別タブで開く②
+                                </a>
+                            </div>
+                            <div class="rounded-2xl border-2 border-slate-300 overflow-hidden bg-white">
+                                <iframe id="shift-schedule-iframe-2"
+                                    src="about:blank"
+                                    data-sheet-preview-src="https://docs.google.com/spreadsheets/d/1cT-D-elepBtIgX9xiy5cdwRSOEAJG6MIEfD6ofQSOsE/preview"
+                                    class="w-full h-[58vh] min-h-[400px] border-0 block bg-white"
+                                    title="常勤スタッフ用スケジュール② スプレッドシート"
+                                    loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 編集モードON時：パスワード変更欄 -->
+                    <div id="shift-schedule-password-config" class="hidden rounded-xl border-2 border-amber-300 bg-amber-50 p-4 space-y-2">
+                        <label for="shift-schedule-new-password" class="block text-xs sm:text-sm font-black text-amber-950">
+                            【編集モード】常勤スケジュール閲覧パスワードを変更
+                        </label>
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-md">
+                            <input id="shift-schedule-new-password" type="text" placeholder="新しいパスワードを入力"
+                                class="flex-1 px-3.5 py-2 rounded-xl border border-amber-400 bg-white text-sm font-bold text-slate-950" />
+                            <button type="button" onclick="saveShiftSchedulePassword()"
+                                class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-black transition shrink-0">
+                                パスワード保存
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------ -->
+        <!-- 2. 基本情報・判別表・ゼッケン色分け         -->
+        <!-- ------------------------------------------ -->
+        <section id="section-info" class="main-section hidden space-y-6">
+            <div class="bg-white rounded-3xl shadow-sm border-2 border-slate-200 p-4 sm:p-7 space-y-7">
+                <div class="border-b-2 border-slate-200 pb-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 flex items-center gap-2.5">
+                            <span class="px-3 py-1.5 rounded-2xl bg-emerald-100 text-emerald-950 border-2 border-emerald-300">📌</span>
+                            基本情報・ゼッケン色分け・受講判別表
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-700 mt-1.5 font-medium">
+                            受付・時間・料金・連続受講、ゼッケンの種類、スキー/ボード受講判別表を確認できます
+                        </p>
+                    </div>
+
+                    <!-- 基本情報内サブタブ -->
+                    <div class="flex items-center gap-2 flex-wrap" role="tablist" aria-label="基本情報サブタブ">
+                        <button type="button" onclick="switchInfoSubtab('overview')" data-info-tab="overview"
+                            class="info-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-700 text-white shadow-xs transition">
+                            📌 案内・連続受講
+                        </button>
+                        <button type="button" onclick="switchInfoSubtab('bibs')" data-info-tab="bibs"
+                            class="info-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-sky-50 border border-slate-300 transition">
+                            🎽 ゼッケンの種類
+                        </button>
+                        <button type="button" onclick="switchInfoSubtab('ski')" data-info-tab="ski"
+                            class="info-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-sky-50 border border-slate-300 transition">
+                            🎿 スキー受講判別表
+                        </button>
+                        <button type="button" onclick="switchInfoSubtab('board')" data-info-tab="board"
+                            class="info-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-sky-50 border border-slate-300 transition">
+                            🏂 ボード受講判別表
+                        </button>
+                    </div>
+                </div>
+
+                <!-- サブタブA：案内・連続受講（1.受付時間 → 2.レッスン時間 → 3.料金表 → 4.連続受講・解散） -->
+                <div id="info-panel-overview" class="info-subpanel space-y-6">
+
+                    <!-- 1番目：受付時間・予約方法 -->
+                    <div class="rounded-2xl border-2 border-sky-200 bg-sky-50/60 p-5 space-y-3">
+                        <h4 class="text-lg sm:text-xl font-black text-slate-950 flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-xl bg-sky-700 text-white text-sm">1. 受付</span>
+                            <span>受付時間・予約方法</span>
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm sm:text-base font-bold text-slate-900">
+                            <div class="bg-white rounded-xl p-3.5 border border-sky-200">
+                                <div class="text-sky-900 font-black">⏰ 受付時間</div>
+                                <div class="mt-1">8:00〜17:00（繁忙期は <span class="text-rose-700 font-black">7:45〜</span>）</div>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 border border-sky-200">
+                                <div class="text-sky-900 font-black">⌛ 受付締切</div>
+                                <div class="mt-1">各レッスン開始 <span class="text-rose-700 font-black">15分前</span> まで</div>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 border border-sky-200 space-y-1">
+                                <div class="text-sky-900 font-black">💻📞 予約方法</div>
+                                <div>レギュラー：WEB予約のみ</div>
+                                <div>プライベート・貸切：電話予約のみ</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2番目：レッスン時間・クラス対象 -->
+                    <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 p-5 space-y-3">
+                        <h4 class="text-lg sm:text-xl font-black text-slate-950 flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-xl bg-emerald-700 text-white text-sm">2. 時間</span>
+                            <span>レッスン時間・クラス対象</span>
+                        </h4>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-sm sm:text-base font-bold text-slate-900">
+                            <div class="bg-white rounded-xl p-3.5 border border-emerald-200 grid grid-cols-3 gap-2 text-center">
+                                <div class="bg-emerald-50 rounded-lg p-2 border border-emerald-200">
+                                    <div class="text-xs font-black text-emerald-800">1部</div>
+                                    <div class="text-sm font-black text-slate-950">9:00〜10:30</div>
+                                </div>
+                                <div class="bg-emerald-50 rounded-lg p-2 border border-emerald-200">
+                                    <div class="text-xs font-black text-emerald-800">2部</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3番目：料金表 -->
+                    <div class="rounded-2xl border-2 border-amber-300 bg-amber-50/50 p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="text-lg sm:text-xl font-black text-slate-950 flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-xl bg-amber-500 text-slate-950 text-sm">3. 料金</span>
+                                <span>レッスン料金表（税込目安）</span>
+                            </h4>
+                            <span class="px-3 py-1 rounded-full bg-amber-200 text-amber-950 border border-amber-400 text-xs sm:text-sm font-black">
+                                週末限定 時間外：15:30〜16:30（15,000円）
+                            </span>
+                        </div>
+
+                        <div class="overflow-x-auto rounded-xl border-2 border-slate-200 bg-white">
+                            <table class="w-full text-left border-collapse text-sm sm:text-base">
+                                <thead class="bg-slate-900 text-white font-extrabold">
+                                    <tr>
+                                        <th class="p-3 border border-slate-800">レッスン種別</th>
+                                        <th class="p-3 border border-slate-800">定員・条件</th>
+                                        <th class="p-3 border border-slate-800 text-right">1レッスン</th>
+                                        <th class="p-3 border border-slate-800 text-right">2レッスン</th>
+                                        <th class="p-3 border border-slate-800 text-right">3レッスン</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 font-bold text-slate-900">
+                                    <tr>
+                                        <td class="p-3 font-black text-sky-900 border border-slate-200">レギュラーレッスン</td>
+                                        <td class="p-3 text-xs sm:text-sm text-slate-700 border border-slate-200">大人（10歳〜）／子供（5〜9歳）</td>
+                                        <td class="p-3 text-right font-black border border-slate-200">4,500円</td>
+                                        <td class="p-3 text-right font-black border border-slate-200">8,000円</td>
+                                        <td class="p-3 text-right font-black border border-slate-200">11,000円</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/70">
+                                        <td class="p-3 font-black text-emerald-900 border border-slate-200">プライベートレッスン</td>
+                                        <td class="p-3 text-xs sm:text-sm text-slate-700 border border-slate-200">講師1名に生徒2名まで（3歳〜）</td>
+                                        <td class="p-3 text-right font-black border border-slate-200">20,000円</td>
+                                        <td class="p-3 text-right font-black border border-slate-200">35,000円</td>
+                                        <td class="p-3 text-right font-black border border-slate-200">50,000円</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-black text-indigo-900 border border-slate-200">貸切レッスン</td>
+                                        <td class="p-3 text-xs sm:text-sm text-slate-700 border border-slate-200">講師1名に生徒4名まで（5名以上 +6,000円/名）</td>
+                                        <td class="p-3 text-right font-black border border-slate-200">24,000円</td>
+                                        <td class="p-3 text-right font-black border border-slate-200">42,000円</td>
+                                        <td class="p-3 text-right font-black border border-slate-200">60,000円</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 4番目：連続受講について（大きく・赤い枠線で強調） -->
+                    <div class="rounded-3xl border-4 border-rose-600 bg-rose-50 p-5 sm:p-6 space-y-4 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-rose-200 pb-3">
+                            <h3 class="text-xl sm:text-2xl font-black text-rose-900 flex items-center gap-2.5">
+                                <span class="px-3 py-1 rounded-xl bg-rose-600 text-white text-base sm:text-lg">4. 重要</span>
+                                <span>連続受講について（スキー・スノーボード共通）</span>
+                            </h3>
+                            <span class="px-3 py-1 rounded-full bg-rose-200 text-rose-950 border border-rose-400 text-xs sm:text-sm font-black">
+                                終了時に必ず次回班を案内
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <div class="bg-white rounded-2xl border-2 border-rose-300 p-4 space-y-2">
+                                <div class="text-base sm:text-lg font-black text-rose-900">▶ 2回受講の班移動目安</div>
+                                <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">
+                                    ・A → B または C<br />
+                                    ・B → B または C<br />
+                                    ・C → C（D〜Fは班移動なし）
+                                </p>
+                            </div>
+                            <div class="bg-white rounded-2xl border-2 border-rose-300 p-4 space-y-2">
+                                <div class="text-base sm:text-lg font-black text-rose-900">▶ 3回受講の班移動目安</div>
+                                <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">
+                                    ・A → B → C<br />
+                                    ・B → C → C<br />
+                                    ・C → C → C（D〜Fは班移動なし）
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border-2 border-rose-400 p-4 space-y-1.5 text-sm sm:text-base font-extrabold text-slate-950">
+                            <p class="text-rose-800">★ レッスン終了時に、次回何班になるか必ず伝えてください。</p>
+                            <p class="text-slate-900">★ インストラクターの判断で上記以外の班移動が発生する場合は、移動先の班に空きがあるかお客様に受付へ確認してもらってください。</p>
+                            <p class="text-sky-900">★ チケット目安：C班はトンネル券（またはリフト券）、D班は1人でリフトに乗れること＋リフト券が必要です。</p>
+                            <p class="text-emerald-900">★ 解散・お迎え：終了10分前にお迎え案内／未迎え時は常勤・受付へクラスと名前を伝えてDJ放送を依頼してください。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- サブタブB：ゼッケンの種類（新 大人ゼッケン / 新 子供ゼッケン・SVGイラスト付き・数字表記なし） -->
+                <div id="info-panel-bibs" class="info-subpanel hidden space-y-6">
+                    <div class="rounded-3xl border-2 border-sky-200 bg-sky-50/60 p-4 sm:p-6 space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-200 pb-3">
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-slate-950 flex items-center gap-2">
+                                    <span>🎽</span>
+                                    <span>ゼッケンの色分け（1レッスン / 2レッスン / 3レッスン受講）</span>
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-700 mt-1 font-medium">
+                                    受講回数ごとにゼッケン色が分かれています。配布・回収時の色と前後デザインを確認してください。
+                                </p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-amber-200 text-slate-950 border border-amber-400 self-start sm:self-center">
+                                新ゼッケン仕様（前・後デザイン目安）
+                            </span>
+                        </div>
+
+                        <!-- 1. 新 大人ゼッケン -->
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="text-base sm:text-lg font-extrabold text-slate-950 flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-xs sm:text-sm">大人</span>
+                                    <span>新 大人ゼッケン</span>
+                                </h4>
+                                <span class="text-xs sm:text-sm font-bold text-slate-600">※左右ベルト留め・前後デザイン</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <!-- 大人 1レッスンのみ受講：黄色 Pantone 116c -->
+                                <div class="bg-white rounded-2xl border-2 border-amber-300 p-4 shadow-xs flex flex-col justify-between space-y-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-300 text-slate-950 border border-amber-500">
+                                            1レッスンのみ受講
+                                        </span>
+                                        <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-amber-100 text-amber-950 border border-amber-300">
+                                            黄色
+                                        </span>
+                                    </div>
+
+                                    <div class="relative bg-white rounded-xl p-2 border border-slate-200 overflow-hidden select-none">
+                                        <svg viewBox="0 0 560 260" class="w-full h-auto block" role="img" aria-label="大人ゼッケン 黄色（1レッスンのみ受講）">
+                                            <rect width="560" height="260" fill="#ffffff" />
+                                            <g transform="translate(36, 18)">
+                                                <rect x="-16" y="72" width="22" height="14" fill="#1e293b" />
+                                                <rect x="-12" y="75" width="8" height="8" fill="#94a3b8" />
+                                                <rect x="-16" y="146" width="22" height="14" fill="#1e293b" />
+                                                <rect x="-12" y="149" width="8" height="8" fill="#94a3b8" />
+                                                <rect x="184" y="72" width="24" height="14" fill="#1e293b" />
+                                                <rect x="184" y="146" width="24" height="14" fill="#1e293b" />
+                                                <path d="M22,8 L56,0 L56,24 C56,56 134,56 134,24 L134,0 L168,8 L178,42 L178,196 Q178,214 160,214 L30,214 Q12,214 12,196 L12,42 Z"
+                                                      fill="#facc15" stroke="#0f172a" stroke-width="5" stroke-linejoin="round" />
+                                                <text x="58" y="84" font-family="sans-serif" font-size="12" font-weight="900" fill="#0f172a">GRANSNOW</text>
+                                                <text x="64" y="96" font-family="sans-serif" font-size="8" font-weight="700" fill="#0f172a">OKUIBUKI</text>
+                                                <g transform="translate(142, 174)" stroke="#fef08a" stroke-width="4" stroke-linecap="round" opacity="0.85">
+                                                    <line x1="0" y1="-26" x2="0" y2="26" />
+                                                    <line x1="-22" y1="-13" x2="22" y2="13" />
+                                                    <line x1="-22" y1="13" x2="22" y2="-13" />
+                                                </g>
+                                            </g>
+                                            <g transform="translate(304, 18)">
+                                                <text x="95" y="-4" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#0f172a">後</text>
+                                                <rect x="-16" y="72" width="22" height="14" fill="#1e293b" />
+                                                <rect x="-12" y="75" width="8" height="8" fill="#94a3b8" />
+                                                <rect x="-16" y="146" width="22" height="14" fill="#1e293b" />
+                                                <rect x="-12" y="149" width="8" height="8" fill="#94a3b8" />
+                                                <rect x="184" y="72" width="24" height="14" fill="#1e293b" />
+                                                <rect x="184" y="146" width="24" height="14" fill="#1e293b" />
+                                                <path d="M12,8 L178,8 L178,196 Q178,214 160,214 L30,214 Q12,214 12,196 Z"
+                                                      fill="#facc15" stroke="#0f172a" stroke-width="5" stroke-linejoin="round" />
+                                                <path d="M44,8 Q95,46 146,8" fill="none" stroke="#0f172a" stroke-width="5" />
+                                                <g transform="translate(95, 76)" stroke="#0f172a" stroke-width="4" stroke-linecap="round">
+                                                    <line x1="0" y1="-22" x2="0" y2="22" />
+                                                    <line x1="-19" y1="-11" x2="19" y2="11" />
+                                                    <line x1="-19" y1="11" x2="19" y2="-11" />
+                                                </g>
+                                                <text x="95" y="116" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="900" fill="#0f172a">GRANSNOW</text>
+                                                <text x="95" y="128" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="700" fill="#0f172a">OKUIBUKI</text>
+                                                <g transform="translate(142, 174)" stroke="#fef08a" stroke-width="4" stroke-linecap="round" opacity="0.85">
+                                                    <line x1="0" y1="-26" x2="0" y2="26" />
+                                                    <line x1="-22" y1="-13" x2="22" y2="13" />
+                                                    <line x1="-22" y1="13" x2="22" y2="-13" />
+                                                </g>
+                                            </g>
+                                        </svg>
+                                    </div>
+
+                                    <div class="space-y-1 text-sm">
+                                        <p class="font-extrabold text-slate-950">カラー：黄色（Pantone 116c）</p>
+                                        <p class="text-slate-700 font-medium">1部のみなど単発受講の大人クラスに使用。</p>
+                                    </div>
+                                </div>
+
+                                <!-- 大人 2レッスン受講：赤色 Pantone 1788c -->
+                                <div class="bg-white rounded-2xl border-2 border-rose-300 p-4 shadow-xs flex flex-col justify-between space-y-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold bg-rose-600 text-white">
+                                            2レッスン受講
+                                        </span>
+                                        <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-rose-100 text-rose-900 border border-rose-300">
+                                            赤色
+                                        </span>
+                                    </div>
+
+                                    <div class="relative bg-white rounded-xl p-2 border border-slate-200 overflow-hidden select-none">
+                                        <svg viewBox="0 0 560 260" class="w-full h-auto block" role="img" aria-label="大人ゼッケン 赤色（2レッスン受講）">
+                                            <rect width="560" height="260" fill="#ffffff" />
+                                            <g transform="translate(36, 18)">
+                                                <rect x="-16" y="72" width="22" height="14" fill="#1e293b" />
+                                                <rect x="-12" y="75" width="8" height="8" fill="#94a3b8" />
+                                                <rect x="-16" y="146" width="22" height="14" fill="#1e293b" />
+                                                <rect x="-12" y="149" width="8" height="8" fill="#94a3b8" />
+                                                <rect x="184" y="72" width="24" height="14" fill="#1e293b" />
+                                                <rect x="184" y="146" width="24" height="14" fill="#1e293b" />
+                                                <path d="M22,8 L56,0 L56,24 C56,56 134,56 134,24 L134,0 L168,8 L178,42 L178,196 Q178,214 160,214 L30,214 Q12,214 12,196 L12,42 Z"
+                                                      fill="#dc2626" stroke="#0f172a" stroke-width="5" stroke-linejoin="round" />
+                                                <text x="58" y="84" font-family="sans-serif" font-size="12" font-weight="900" fill="#ffffff">GRANSNOW</text>
+                                                <text x="64" y="96" font-family="sans-serif" font-size="8" font-weight="700" fill="#ffffff">OKUIBUKI</text>
+                                                <g transform="translate(142, 174)" stroke="#fecaca" stroke-width="4" stroke-linecap="round" opacity="0.8">
+                                                    <line x1="0" y1="-26" x2="0" y2="26" />
+                                                    <line x1="-22" y1="-13" x2="22" y2="13" />
+                                                    <line x1="-22" y1="13" x2="22" y2="-13" />
+                                                </g>
+                                            </g>
+                                            <g transform="translate(304, 18)">
+                                                <text x="95" y="-4" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#0f172a">後</text>
+                                                <rect x="-16" y="72" width="22" height="14" fill="#1e293b" />
+                                                <rect x="-12" y="75" width="8" height="8" fill="#94a3b8" />
+                                                <rect x="-16" y="146" width="22" height="14" fill="#1e293b" />
+                                                <rect x="-12" y="149" width="8" height="8" fill="#94a3b8" />
+                                                <rect x="184" y="72" width="24" height="14" fill="#1e293b" />
+                                                <rect x="184" y="146" width="24" height="14" fill="#1e293b" />
+                                                <path d="M12,8 L178,8 L178,196 Q178,214 160,214 L30,214 Q12,214 12,196 Z"
+                                                      fill="#dc2626" stroke="#0f172a" stroke-width="5" stroke-linejoin="round" />
+                                                <path d="M44,8 Q95,46 146,8" fill="none" stroke="#0f172a" stroke-width="5" />
+                                                <g transform="translate(95, 76)" stroke="#0f172a" stroke-width="4" stroke-linecap="round">
+                                                    <line x1="0" y1="-22" x2="0" y2="22" />
+                                                    <line x1="-19" y1="-11" x2="19" y2="11" />
+                                                    <line x1="-19" y1="11" x2="19" y2="-11" />
+                                                </g>
+                                                <text x="95" y="116" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="900" fill="#0f172a">GRANSNOW</text>
+                                                <text x="95" y="128" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="700" fill="#0f172a">OKUIBUKI</text>
+                                                <g transform="translate(142, 174)" stroke="#fecaca" stroke-width="4" stroke-linecap="round" opacity="0.8">
+                                                    <line x1="0" y1="-26" x2="0" y2="26" />
+                                                    <line x1="-22" y1="-13" x2="22" y2="13" />
+                                                    <line x1="-22" y1="13" x2="22" y2="-13" />
+                                                </g>
+                                            </g>
+                                        </svg>
+                                    </div>
+
+                                    <div class="space-y-1 text-sm">
+                                        <p class="font-extrabold text-rose-800">カラー：赤色（Pantone 1788c）</p>
+                                        <p class="text-slate-700 font-medium">2レッスン連続受講の大人クラスに使用。</p>
+                                    </div>
+                                </div>
+
+                                <!-- 大人 3レッスン受講：青色 Pantone 640c -->
+                                <div class="bg-white rounded-2xl border-2 border-blue-300 p-4 shadow-xs flex flex-col justify-between space-y-3">
+                                    <div class="text-sm font-black text-slate-950">11:00〜12:30</div>
+                                </div>
+                                <div class="bg-emerald-50 rounded-lg p-2 border border-emerald-200">
+                                    <div class="text-xs font-black text-emerald-800">3部</div>
+                                    <div class="text-sm font-black text-slate-950">13:30〜15:00</div>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 border border-emerald-200 flex items-center">
+                                <div>
+                                    <span class="text-emerald-900 font-black">👦👧 対象（A〜F班）：</span>
+                                    レギュラー大人 10歳〜／子供 5〜9歳、プライベート・貸切 3歳〜
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 text-white">
+                                            3レッスン受講
+                                        </span>
+                                        <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-blue-100 text-blue-900 border border-blue-300">
+                                            青色
+                                        </span>
+                                    </div>
+
+                                    <div class="relative bg-white rounded-xl p-2 border border-slate-200 overflow-hidden select-none">
+                                        <svg viewBox="0 0 560 260" class="w-full h-auto block" role="img" aria-label="大人ゼッケン 青色（3レッスン受講）">
+                                            <rect width="560" height="260" fill="#ffffff" />
+                                            <g transform="translate(36, 18)">
+                                                <rect x="-16" y="72" width="22" height="14" fill="#1e293b" />
+                                                <rect x="-12" y="75" width="8" height="8" fill="#94a3b8" />
+                                                <rect x="-16" y="146" width="22" height="14" fill="#1e293b" />
+                                                <rect x="-12" y="149" width="8" height="8" fill="#94a3b8" />
+                                                <rect x="184" y="72" width="24" height="14" fill="#1e293b" />
+                                                <rect x="184" y="146" width="24" height="14" fill="#1e293b" />
+                                                <path d="M22,8 L56,0 L56,24 C56,56 134,56 134,24 L134,0 L168,8 L178,42 L178,196 Q178,214 160,214 L30,214 Q12,214 12,196 L12,42 Z"
+                                                      fill="#0284c7" stroke="#0f172a" stroke-width="5" stroke-linejoin="round" />
+                                                <text x="58" y="84" font-family="sans-serif" font-size="12" font-weight="900" fill="#ffffff">GRANSNOW</text>
+                                                <text x="64" y="96" font-family="sans-serif" font-size="8" font-weight="700" fill="#ffffff">OKUIBUKI</text>
+                                                <g transform="translate(142, 174)" stroke="#bae6fd" stroke-width="4" stroke-linecap="round" opacity="0.85">
+                                                    <line x1="0" y1="-26" x2="0" y2="26" />
+                                                    <line x1="-22" y1="-13" x2="22" y2="13" />
+                                                    <line x1="-22" y1="13" x2="22" y2="-13" />
+                                                </g>
+                                            </g>
+                                            <g transform="translate(304, 18)">
+                                                <text x="95" y="-4" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#0f172a">後</text>
+                                                <rect x="-16" y="72" width="22" height="14" fill="#1e293b" />
+                                                <rect x="-12" y="75" width="8" height="8" fill="#94a3b8" />
+                                                <rect x="-16" y="146" width="22" height="14" fill="#1e293b" />
+                                                <rect x="-12" y="149" width="8" height="8" fill="#94a3b8" />
+                                                <rect x="184" y="72" width="24" height="14" fill="#1e293b" />
+                                                <rect x="184" y="146" width="24" height="14" fill="#1e293b" />
+                                                <path d="M12,8 L178,8 L178,196 Q178,214 160,214 L30,214 Q12,214 12,196 Z"
+                                                      fill="#0284c7" stroke="#0f172a" stroke-width="5" stroke-linejoin="round" />
+                                                <path d="M44,8 Q95,46 146,8" fill="none" stroke="#0f172a" stroke-width="5" />
+                                                <g transform="translate(95, 76)" stroke="#0f172a" stroke-width="4" stroke-linecap="round">
+                                                    <line x1="0" y1="-22" x2="0" y2="22" />
+                                                    <line x1="-19" y1="-11" x2="19" y2="11" />
+                                                    <line x1="-19" y1="11" x2="19" y2="-11" />
+                                                </g>
+                                                <text x="95" y="116" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="900" fill="#0f172a">GRANSNOW</text>
+                                                <text x="95" y="128" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="700" fill="#0f172a">OKUIBUKI</text>
+                                                <g transform="translate(142, 174)" stroke="#bae6fd" stroke-width="4" stroke-linecap="round" opacity="0.85">
+                                                    <line x1="0" y1="-26" x2="0" y2="26" />
+                                                    <line x1="-22" y1="-13" x2="22" y2="13" />
+                                                    <line x1="-22" y1="13" x2="22" y2="-13" />
+                                                </g>
+                                            </g>
+                                        </svg>
+                                    </div>
+
+                                    <div class="space-y-1 text-sm">
+                                        <p class="font-extrabold text-blue-800">カラー：青色（Pantone 640c）</p>
+                                        <p class="text-slate-700 font-medium">3レッスン連続受講の大人クラスに使用。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. 新 子供ゼッケン（Jr） -->
+                        <div class="space-y-3 pt-2 border-t border-sky-200">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="text-base sm:text-lg font-extrabold text-slate-950 flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-emerald-700 text-white text-xs sm:text-sm">子供 Jr</span>
+                                    <span>新 子供ゼッケン（Jr）</span>
+                                </h4>
+                                <span class="text-xs sm:text-sm font-bold text-slate-600">※胸元に番号枠あり・前後デザイン</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <!-- 子供 1レッスンのみ受講：緑 Pantone 382c -->
+                                <div class="bg-white rounded-2xl border-2 border-lime-400 p-4 shadow-xs flex flex-col justify-between space-y-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold bg-lime-500 text-slate-950">
+                                            1レッスンのみ受講
+                                        </span>
+                                        <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-lime-100 text-lime-900 border border-lime-300">
+                                            緑
+                                        </span>
+                                    </div>
+
+                                    <div class="relative bg-white rounded-xl p-2 border border-slate-200 overflow-hidden select-none">
+                                        <svg viewBox="0 0 560 260" class="w-full h-auto block" role="img" aria-label="子供ゼッケン 緑（1レッスンのみ受講）">
+                                            <rect width="560" height="260" fill="#ffffff" />
+                                            <g transform="translate(36, 18)">
+                                                <rect x="-14" y="80" width="20" height="12" fill="#1e293b" />
+                                                <rect x="-14" y="152" width="20" height="12" fill="#1e293b" />
+                                                <rect x="184" y="80" width="22" height="12" fill="#1e293b" />
+                                                <rect x="184" y="152" width="22" height="12" fill="#1e293b" />
+                                                <path d="M10,20 L54,6 C62,48 128,48 136,6 L180,20 L170,196 Q168,212 150,212 L40,212 Q22,212 20,196 Z"
+                                                      fill="#84cc16" stroke="#15803d" stroke-width="4.5" stroke-linejoin="round" />
+                                                <rect x="28" y="64" width="62" height="36" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="2.5" />
+                                                <text x="102" y="84" font-family="sans-serif" font-size="10" font-weight="900" fill="#ffffff">GRANSNOW</text>
+                                                <circle cx="72" cy="146" r="14" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+                                                <rect x="64" y="126" width="16" height="8" rx="2" fill="#dc2626" />
+                                                <circle cx="126" cy="152" r="13" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+                                                <path d="M114,142 Q126,130 138,142 Z" fill="#ec4899" />
+                                            </g>
+                                            <g transform="translate(304, 18)">
+                                                <rect x="-14" y="80" width="20" height="12" fill="#1e293b" />
+                                                <rect x="-14" y="152" width="20" height="12" fill="#1e293b" />
+                                                <rect x="184" y="80" width="22" height="12" fill="#1e293b" />
+                                                <rect x="184" y="152" width="22" height="12" fill="#1e293b" />
+                                                <path d="M10,20 L54,6 L136,6 L180,20 L170,196 Q168,212 150,212 L40,212 Q22,212 20,196 Z"
+                                                      fill="#84cc16" stroke="#15803d" stroke-width="4.5" stroke-linejoin="round" />
+                                                <text x="122" y="28" font-family="sans-serif" font-size="14" font-weight="800" fill="#0f172a">Jr</text>
+                                                <path d="M52,6 Q95,44 138,6" fill="none" stroke="#15803d" stroke-width="4" />
+                                                <g transform="translate(95, 118)" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round">
+                                                    <line x1="0" y1="-18" x2="0" y2="18" />
+                                                    <line x1="-15" y1="-9" x2="15" y2="9" />
+                                                    <line x1="-15" y1="9" x2="15" y2="-9" />
+                                                </g>
+                                                <text x="95" y="152" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="900" fill="#ffffff">GRANSNOW</text>
+                                                <text x="95" y="163" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#ffffff">OKUIBUKI</text>
+                                            </g>
+                                        </svg>
+                                    </div>
+
+                                    <div class="space-y-1 text-sm">
+                                        <p class="font-extrabold text-lime-800">カラー：緑（Pantone 382c）</p>
+                                        <p class="text-slate-700 font-medium">1部のみなど単発受講のキッズ・Jrクラスに使用。</p>
+                                    </div>
+                                </div>
+
+                                <!-- 子供 2レッスン受講：水色 Pantone 311c -->
+                                <div class="bg-white rounded-2xl border-2 border-sky-300 p-4 shadow-xs flex flex-col justify-between space-y-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-400 text-slate-950">
+                                            2レッスン受講
+                                        </span>
+                                        <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-sky-100 text-sky-900 border border-sky-300">
+                                            水色
+                                        </span>
+                                    </div>
+
+                                    <div class="relative bg-white rounded-xl p-2 border border-slate-200 overflow-hidden select-none">
+                                        <svg viewBox="0 0 560 260" class="w-full h-auto block" role="img" aria-label="子供ゼッケン 水色（2レッスン受講）">
+                                            <rect width="560" height="260" fill="#ffffff" />
+                                            <g transform="translate(36, 18)">
+                                                <rect x="-14" y="80" width="20" height="12" fill="#1e293b" />
+                                                <rect x="-14" y="152" width="20" height="12" fill="#1e293b" />
+                                                <rect x="184" y="80" width="22" height="12" fill="#1e293b" />
+                                                <rect x="184" y="152" width="22" height="12" fill="#1e293b" />
+                                                <path d="M10,20 L54,6 C62,48 128,48 136,6 L180,20 L170,196 Q168,212 150,212 L40,212 Q22,212 20,196 Z"
+                                                      fill="#38bdf8" stroke="#0f172a" stroke-width="4.5" stroke-linejoin="round" />
+                                                <rect x="28" y="64" width="62" height="36" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="2.5" />
+                                                <text x="102" y="84" font-family="sans-serif" font-size="10" font-weight="900" fill="#ffffff">GRANSNOW</text>
+                                                <circle cx="72" cy="146" r="14" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+                                                <rect x="64" y="126" width="16" height="8" rx="2" fill="#dc2626" />
+                                                <circle cx="126" cy="152" r="13" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+                                                <path d="M114,142 Q126,130 138,142 Z" fill="#ec4899" />
+                                            </g>
+                                            <g transform="translate(304, 18)">
+                                                <rect x="-14" y="80" width="20" height="12" fill="#1e293b" />
+                                                <rect x="-14" y="152" width="20" height="12" fill="#1e293b" />
+                                                <rect x="184" y="80" width="22" height="12" fill="#1e293b" />
+                                                <rect x="184" y="152" width="22" height="12" fill="#1e293b" />
+                                                <path d="M10,20 L54,6 L136,6 L180,20 L170,196 Q168,212 150,212 L40,212 Q22,212 20,196 Z"
+                                                      fill="#38bdf8" stroke="#0f172a" stroke-width="4.5" stroke-linejoin="round" />
+                                                <text x="122" y="28" font-family="sans-serif" font-size="14" font-weight="800" fill="#0f172a">Jr</text>
+                                                <path d="M52,6 Q95,44 138,6" fill="none" stroke="#0f172a" stroke-width="4" />
+                                                <g transform="translate(95, 118)" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round">
+                                                    <line x1="0" y1="-18" x2="0" y2="18" />
+                                                    <line x1="-15" y1="-9" x2="15" y2="9" />
+                                                    <line x1="-15" y1="9" x2="15" y2="-9" />
+                                                </g>
+                                                <text x="95" y="152" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="900" fill="#ffffff">GRANSNOW</text>
+                                                <text x="95" y="163" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#ffffff">OKUIBUKI</text>
+                                            </g>
+                                        </svg>
+                                    </div>
+
+                                    <div class="space-y-1 text-sm">
+                                        <p class="font-extrabold text-sky-800">カラー：水色（Pantone 311c）</p>
+                                        <p class="text-slate-700 font-medium">2レッスン連続受講のキッズ・Jrクラスに使用。</p>
+                                    </div>
+                                </div>
+
+                                <!-- 子供 3レッスン受講：濃いピンク Pantone 805c -->
+                                <div class="bg-white rounded-2xl border-2 border-pink-400 p-4 shadow-xs flex flex-col justify-between space-y-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold bg-pink-500 text-white">
+                                            3レッスン受講
+                                        </span>
+                                        <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-pink-100 text-pink-900 border border-pink-300">
+                                            濃いピンク
+                                        </span>
+                                    </div>
+
+                                    <div class="relative bg-white rounded-xl p-2 border border-slate-200 overflow-hidden select-none">
+                                        <svg viewBox="0 0 560 260" class="w-full h-auto block" role="img" aria-label="子供ゼッケン 濃いピンク（3レッスン受講）">
+                                            <rect width="560" height="260" fill="#ffffff" />
+                                            <g transform="translate(36, 18)">
+                                                <rect x="-14" y="80" width="20" height="12" fill="#1e293b" />
+                                                <rect x="-14" y="152" width="20" height="12" fill="#1e293b" />
+                                                <rect x="184" y="80" width="22" height="12" fill="#1e293b" />
+                                                <rect x="184" y="152" width="22" height="12" fill="#1e293b" />
+                                                <path d="M10,20 L54,6 C62,48 128,48 136,6 L180,20 L170,196 Q168,212 150,212 L40,212 Q22,212 20,196 Z"
+                                                      fill="#ec6f8c" stroke="#be185d" stroke-width="4.5" stroke-linejoin="round" />
+                                                <rect x="28" y="64" width="62" height="36" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="2.5" />
+                                                <text x="102" y="84" font-family="sans-serif" font-size="10" font-weight="900" fill="#ffffff">GRANSNOW</text>
+                                                <circle cx="72" cy="146" r="14" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+                                                <rect x="64" y="126" width="16" height="8" rx="2" fill="#dc2626" />
+                                                <circle cx="126" cy="152" r="13" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+                                                <path d="M114,142 Q126,130 138,142 Z" fill="#be185d" />
+                                            </g>
+                                            <g transform="translate(304, 18)">
+                                                <rect x="-14" y="80" width="20" height="12" fill="#1e293b" />
+                                                <rect x="-14" y="152" width="20" height="12" fill="#1e293b" />
+                                                <rect x="184" y="80" width="22" height="12" fill="#1e293b" />
+                                                <rect x="184" y="152" width="22" height="12" fill="#1e293b" />
+                                                <path d="M10,20 L54,6 L136,6 L180,20 L170,196 Q168,212 150,212 L40,212 Q22,212 20,196 Z"
+                                                      fill="#ec6f8c" stroke="#be185d" stroke-width="4.5" stroke-linejoin="round" />
+                                                <text x="122" y="28" font-family="sans-serif" font-size="14" font-weight="800" fill="#0f172a">Jr</text>
+                                                <path d="M52,6 Q95,44 138,6" fill="none" stroke="#be185d" stroke-width="4" />
+                                                <g transform="translate(95, 118)" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round">
+                                                    <line x1="0" y1="-18" x2="0" y2="18" />
+                                                    <line x1="-15" y1="-9" x2="15" y2="9" />
+                                                    <line x1="-15" y1="9" x2="15" y2="-9" />
+                                                </g>
+                                                <text x="95" y="152" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="900" fill="#ffffff">GRANSNOW</text>
+                                                <text x="95" y="163" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#ffffff">OKUIBUKI</text>
+                                            </g>
+                                        </svg>
+                                    </div>
+
+                                    <div class="space-y-1 text-sm">
+                                        <p class="font-extrabold text-pink-800">カラー：濃いピンク（Pantone 805c）</p>
+                                        <p class="text-slate-700 font-medium">3レッスン連続受講のキッズ・Jrクラスに使用。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- サブタブC：スキー受講判別表（スタッフ用） -->
+                <div id="info-panel-ski" class="info-subpanel hidden space-y-4">
+                    <h3 class="text-lg sm:text-xl font-black text-slate-950">🎿 スキー受講判別表（スタッフ用）</h3>
+                    <div class="overflow-x-auto rounded-2xl border-2 border-slate-300">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead class="bg-sky-900 text-white font-extrabold">
+                                <tr>
+                                    <th class="p-3 border border-sky-800">レベル</th>
+                                    <th class="p-3 border border-sky-800">リフト券有無</th>
+                                    <th class="p-3 border border-sky-800">現在のレベル</th>
+                                    <th class="p-3 border border-sky-800">所持資格</th>
+                                    <th class="p-3 border border-sky-800">目安</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 font-medium text-slate-900">
+                                <tr class="bg-amber-50/70">
+                                    <td class="p-3 font-black border border-slate-200">A</td>
+                                    <td class="p-3 border border-slate-200">必要なし</td>
+                                    <td class="p-3 border border-slate-200">・初めて／ハの字が作れない</td>
+                                    <td class="p-3 border border-slate-200">—</td>
+                                    <td class="p-3 border border-slate-200">初めての受講・基本姿勢から</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-black border border-slate-200">B</td>
+                                    <td class="p-3 border border-slate-200">必要なし</td>
+                                    <td class="p-3 border border-slate-200">・滑ったことはあるが止まれない／ハの字が作れる／A経験済</td>
+                                    <td class="p-3 border border-slate-200">—</td>
+                                    <td class="p-3 border border-slate-200">ハの字を作れる・自然に止まる斜面で停止可能</td>
+                                </tr>
+                                <tr class="bg-sky-50/60">
+                                    <td class="p-3 font-black border border-slate-200">C</td>
+                                    <td class="p-3 border border-slate-200">トンネル券 or リフト券</td>
+                                    <td class="p-3 border border-slate-200">・ハの字でまっすぐ滑って停止できる</td>
+                                    <td class="p-3 border border-slate-200">Jr.グリーン</td>
+                                    <td class="p-3 border border-slate-200">緩斜面でハの字停止・ビギナー/ルーキーズ途中停止</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-black border border-slate-200">D</td>
+                                    <td class="p-3 border border-slate-200">リフト券必要（回数券不可）</td>
+                                    <td class="p-3 border border-slate-200">・ハの字でしっかりターン／リフトに1人で乗れる</td>
+                                    <td class="p-3 border border-slate-200">セミブロンズ / Jr.イエロー / SAJ5・4級</td>
+                                    <td class="p-3 border border-slate-200">1人でリフト乗降・曲がりたい所で曲がれる・シュテム</td>
+                                </tr>
+                                <tr class="bg-sky-50/60">
+                                    <td class="p-3 font-black border border-slate-200">E</td>
+                                    <td class="p-3 border border-slate-200">リフト券必要</td>
+                                    <td class="p-3 border border-slate-200">・緩斜面で平行にして滑れる</td>
+                                    <td class="p-3 border border-slate-200">ブロンズ / セミシルバー / Jr.ブロンズ・シルバー / SAJ2・3級</td>
+                                    <td class="p-3 border border-slate-200">緩斜面でいつでもパラレル・ロングターン</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-black border border-slate-200">F</td>
+                                    <td class="p-3 border border-slate-200">リフト券必要</td>
+                                    <td class="p-3 border border-slate-200">・どんな斜面でもパラレルロング／ショートターン</td>
+                                    <td class="p-3 border border-slate-200">シルバー / セミゴールド / Jr.ゴールド / SAJ1級</td>
+                                    <td class="p-3 border border-slate-200">急斜面でもパラレルでショート・ロングターン可能</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- サブタブD：スノーボード受講判別表（スタッフ用） -->
+                <div id="info-panel-board" class="info-subpanel hidden space-y-4">
+                    <h3 class="text-lg sm:text-xl font-black text-slate-950">🏂 スノーボード受講判別表（スタッフ用）</h3>
+                    <div class="overflow-x-auto rounded-2xl border-2 border-slate-300">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead class="bg-indigo-900 text-white font-extrabold">
+                                <tr>
+                                    <th class="p-3 border border-indigo-800">レベル</th>
+                                    <th class="p-3 border border-indigo-800">リフト券有無</th>
+                                    <th class="p-3 border border-indigo-800">現在のレベル</th>
+                                    <th class="p-3 border border-indigo-800">所持資格</th>
+                                    <th class="p-3 border border-indigo-800">目安</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 font-medium text-slate-900">
+                                <tr class="bg-amber-50/70">
+                                    <td class="p-3 font-black border border-slate-200">A</td>
+                                    <td class="p-3 border border-slate-200">必要なし</td>
+                                    <td class="p-3 border border-slate-200">・初めて／1人で滑れない</td>
+                                    <td class="p-3 border border-slate-200">—</td>
+                                    <td class="p-3 border border-slate-200">自分で立ち上がって滑り出すのが難しい</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-black border border-slate-200">B</td>
+                                    <td class="p-3 border border-slate-200">必要なし</td>
+                                    <td class="p-3 border border-slate-200">・1人で横滑りできる／木の葉ができない／A経験済</td>
+                                    <td class="p-3 border border-slate-200">—</td>
+                                    <td class="p-3 border border-slate-200">自分で立って横滑りできる（止まれなくてもOK）</td>
+                                </tr>
+                                <tr class="bg-indigo-50/50">
+                                    <td class="p-3 font-black border border-slate-200">C</td>
+                                    <td class="p-3 border border-slate-200">トンネル券 or リフト券</td>
+                                    <td class="p-3 border border-slate-200">・横滑りでしっかり止まれる／木の葉ができる</td>
+                                    <td class="p-3 border border-slate-200">—</td>
+                                    <td class="p-3 border border-slate-200">2〜3ターンまで・トゥ/ヒールの横滑り・木の葉</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-black border border-slate-200">D</td>
+                                    <td class="p-3 border border-slate-200">リフト券必要</td>
+                                    <td class="p-3 border border-slate-200">・緩斜面で連続ターン（4回以上）／リフトに1人で乗れる</td>
+                                    <td class="p-3 border border-slate-200">JSBA5級</td>
+                                    <td class="p-3 border border-slate-200">補助なしでリフト乗降・コースをターンで下れる</td>
+                                </tr>
+                                <tr class="bg-indigo-50/50">
+                                    <td class="p-3 font-black border border-slate-200">E</td>
+                                    <td class="p-3 border border-slate-200">リフト券必要</td>
+                                    <td class="p-3 border border-slate-200">・急斜面でロングターン／緩斜面でショートターン</td>
+                                    <td class="p-3 border border-slate-200">JSBA4級</td>
+                                    <td class="p-3 border border-slate-200">ロングターンがダイナミックコースでも滑れる</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-black border border-slate-200">F</td>
+                                    <td class="p-3 border border-slate-200">リフト券必要</td>
+                                    <td class="p-3 border border-slate-200">・どんな斜面でもロング／ショートターン</td>
+                                    <td class="p-3 border border-slate-200">JSBA3級</td>
+                                    <td class="p-3 border border-slate-200">全斜面で安定した連続ターンが可能</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------ -->
+        <!-- 2.5 スタッフの心構え・新人研修マニュアル   -->
+        <!-- ------------------------------------------ -->
+        <section id="section-mindset" class="main-section hidden space-y-6">
+            <div class="bg-white rounded-3xl shadow-sm border-2 border-slate-200 p-4 sm:p-7 space-y-6">
+                <div class="border-b-2 border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 flex items-center gap-2.5">
+                            <span class="px-3 py-1.5 rounded-2xl bg-rose-100 text-rose-950 border-2 border-rose-300">💡</span>
+                            スタッフの心構え・新人研修マニュアル（2026-27）
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-700 mt-1.5 font-medium">
+                            BLOSSOM SKI SNOWBOARD SCHOOL［新人研修用マニュアル］
+                        </p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-950 border border-rose-300 text-xs sm:text-sm font-black self-start sm:self-center">
+                        モットー：より楽しく安全に
+                    </span>
+                </div>
+
+                <!-- □ はじめに -->
+                <div class="rounded-2xl border-2 border-sky-200 bg-sky-50/60 p-5 space-y-2.5">
+                    <h3 class="text-lg sm:text-xl font-black text-sky-950">□ はじめに</h3>
+                    <p class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed">
+                        ようこそブロッサムスキースノーボードスクールへ。<br />
+                        当スクールでの活動を始める方、私たちのスクールを選んで頂き誠にありがとうございます。皆様はスノースポーツに長けており、誰よりもその素晴らしさや楽しさを沢山経験されたと思います。これからは皆様がお客様に還元していく立場となります。気構えて難しく考える必要はありませんが、新しくスタッフに従事してくださる方へは大切なお願いと手順が御座います。まずは我々のモットーである<strong>「より楽しく安全に」</strong>を感じていただけるように皆様と力を合わせて、楽しくスノースポーツを盛り上げていきましょう！
+                    </p>
+                    <p class="text-right text-sm sm:text-base font-black text-slate-950 pt-1">
+                        スクール校長　吉村有希菜
+                    </p>
+                </div>
+
+                <!-- □ スクール活動で必要な8つの心構え -->
+                <div class="rounded-3xl border-4 border-rose-500 bg-rose-50/70 p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-rose-200 pb-3">
+                        <h3 class="text-lg sm:text-xl font-black text-rose-950">□ スクール活動で必要な8つの心構え</h3>
+                        <span class="text-xs sm:text-sm font-bold text-rose-900">
+                            ＊詳しくは「ブロッサムで働くために学んでほしい事柄（OJT）」参考
+                        </span>
+                    </div>
+                    <ol class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm sm:text-base font-bold text-slate-950">
+                        <li class="bg-white rounded-xl p-3.5 border border-rose-200">1. 常に笑顔で対応を。第一印象は3秒ほどで決まります。</li>
+                        <li class="bg-white rounded-xl p-3.5 border border-rose-200">2. 身なり態度もお手本となります。言葉使いは丁寧を心がけましょう。</li>
+                        <li class="bg-white rounded-xl p-3.5 border border-rose-200">3. お客様は我々の活動を常に見ています。特にゲレンデではより注目の的です。</li>
+                        <li class="bg-white rounded-xl p-3.5 border border-rose-200">4. アルバイトも社員もお客様にとっては同じ扱いです。</li>
+                        <li class="bg-white rounded-xl p-3.5 border border-rose-200">5. 応対はお客様の立場に合せ、良き相談相手になって下さい。</li>
+                        <li class="bg-white rounded-xl p-3.5 border border-rose-200">6. 迅速な行動も大切ですが、第一に安全を心がけてください。</li>
+                        <li class="bg-white rounded-xl p-3.5 border border-rose-200">7. お客様、インストラクターの皆さま共に楽しんで活動ください。</li>
+                        <li class="bg-white rounded-xl p-3.5 border border-rose-200">8. お客様には時間を買って頂いています。大切な時間は守って下さい。</li>
+                    </ol>
+                </div>
+
+                <!-- □ スクールレッスンについて ＆ □ スクール営業活動スケジュール -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/50 p-5 space-y-2.5">
+                        <h3 class="text-lg sm:text-xl font-black text-emerald-950">□ スクールレッスンについて</h3>
+                        <p class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed">
+                            スクールのレッスンは主にレギュラーレッスンを主体としています。1日に3回（1回90分）行い、お客様は自由にお選び楽しんで頂いております。客層は幅広く5歳児から80歳ぐらいの方まで、レベルも初めての方からエキスパートのお客様までご利用頂いております。<br />
+                            種目も全国的に珍しい<strong>スキー・スノーボード・テレマークスキー</strong>と3種類の部門を同じスクールで開講しています。特に人気のレッスンはスキー・スノーボードの初心・初級者レッスンです（シーズンを通して1万人ほどご利用）。<br />
+                            まず経験のないスタッフは最初に指導の現場を見て頂きます。独り立ちしてレッスンが出来るようになるまで、<strong>約3日間（3レッスンの見学とアシスト）</strong>の現場トレーニングと、専任コーチによる指導と研修を一定時間受けて頂きます。
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl border-2 border-amber-200 bg-amber-50/50 p-5 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <h3 class="text-lg sm:text-xl font-black text-amber-950">□ スクール営業活動スケジュール</h3>
+                            <span class="text-xs font-bold text-amber-900">＊時間ごとの業務内容は下記参照</span>
+                        </div>
+                        <div class="bg-white rounded-xl border border-amber-200 p-3.5 text-sm font-bold text-slate-900 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
+                            <div><span class="text-amber-900 font-black">08:00</span> スキー場リフト営業開始、スクール受付開始</div>
+                            <div><span class="text-amber-900 font-black">08:45</span> ミィーティング</div>
+                            <div><span class="text-amber-900 font-black">09:00</span> 1回目のレッスン開始（90分）</div>
+                            <div><span class="text-amber-900 font-black">10:30</span> レッスン終了</div>
+                            <div><span class="text-amber-900 font-black">10:45</span> ミィーティング</div>
+                            <div><span class="text-amber-900 font-black">11:00</span> 2回目のレッスン開始（90分）</div>
+                            <div><span class="text-amber-900 font-black">12:30</span> レッスン終了</div>
+                            <div><span class="text-amber-900 font-black">13:15</span> ミィーティング</div>
+                            <div><span class="text-amber-900 font-black">13:30</span> 3回目のレッスン開始（90分）</div>
+                            <div><span class="text-amber-900 font-black">15:00</span> レッスン終了</div>
+                            <div><span class="text-amber-900 font-black">15:15</span> ミィーティング</div>
+                            <div><span class="text-amber-900 font-black">15:30</span> スタッフ研修開始（約1時間）</div>
+                            <div><span class="text-amber-900 font-black">16:30</span> スタッフ研修終了</div>
+                            <div><span class="text-amber-900 font-black">17:00</span> スキー場リフト営業終了</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1日の流れ・業務詳細（営業開始前〜レッスン開始〜終了） -->
+                <div class="space-y-4">
+                    <!-- □ 営業開始前の準備作業 -->
+                    <div class="rounded-2xl border-2 border-slate-300 bg-slate-50 p-5 space-y-3">
+                        <h3 class="text-lg sm:text-xl font-black text-slate-950">□ 営業開始前の準備作業（07:15 控室集合 / 07:30 タイムカード打刻）</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm text-slate-900">
+                            <div class="bg-white rounded-xl p-4 border border-slate-200 space-y-1.5">
+                                <div class="font-black text-sky-900">【就業前準備】</div>
+                                <p class="font-medium leading-relaxed">
+                                    ① 自分の道具チェック（レッスン用スキー・ボードを指定の場所へ）<br />
+                                    ② 身なりチェック（ウエアのポケットなどきちんと閉める／＊鏡で自分をチェック／＊気候に合わせてウエアで体温調整する）
+                                </p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border border-slate-200 space-y-1.5">
+                                <div class="font-black text-sky-900">【受付の準備作業】</div>
+                                <p class="font-medium leading-relaxed">
+                                    ① 受付カウンター周辺清掃（前・内側の掃除機、整頓）<br />
+                                    ② 受付準備・天候チェック（同意書・料金表・申込用紙・筆記用具、受付可否と天候確認）<br />
+                                    ③ レジ開設作業（金庫受取・釣銭入金・確認サイン）<br />
+                                    ④ 予約確認（端末通信確認・当日予約入力 ＊必ず2名で行う）
+                                </p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border border-slate-200 space-y-1.5">
+                                <div class="font-black text-sky-900">【ゲレンデ作業】</div>
+                                <p class="font-medium leading-relaxed">
+                                    ① ポールバーン下部のネット張（ピステドリル持参・最低2名、ゲレンデは端を歩く）<br />
+                                    ② レッスンパークの確保（安全確保優先）<br />
+                                    ③ 集合場所の確保（コーン区切り・看板設置）<br />
+                                    ④ ゲレンデチェック（雪質・傾斜等）<br />
+                                    ⑤ 清掃（控室・お手洗い・導線・ゴミ拾い等）<br />
+                                    ⑥ 安全ミーティング（チェック報告と記録）
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- □ 営業開始からの作業（受付～集合） -->
+                    <div class="rounded-2xl border-2 border-slate-300 bg-slate-50 p-5 space-y-3">
+                        <h3 class="text-lg sm:text-xl font-black text-slate-950">□ 営業開始からの作業（08:00 受付開始 ～ 08:50 集合場所でお迎え）</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-900">
+                            <div class="bg-white rounded-xl p-4 border border-slate-200 space-y-1.5">
+                                <div class="font-black text-emerald-900">【08:00 受付作業】</div>
+                                <p class="font-medium leading-relaxed">
+                                    ① 受付（繁忙期は積極的にヘルプ、クラス判別表参照）<br />
+                                    ② 電話対応（予約・問合せ・ゲレンデ/天候情報）<br />
+                                    ③ 指導手配（クラスごとの定員や配置、トラブル時は校長へ連絡）<br />
+                                    ④ ゲレンデ作業（レッスンパーク把握・雪質/滑りチェック）<br />
+                                    ⑤ ポールバーン設置作業（ピステドリル持参、分担してテキパキと）
+                                </p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border border-slate-200 space-y-1.5">
+                                <div class="font-black text-emerald-900">【08:50 クラス分け作業】</div>
+                                <p class="font-medium leading-relaxed">
+                                    ① 明るくはっきりした声であいさつ・笑顔で自己紹介<br />
+                                    ② 各担当コーチは安全な場所に自分のお客様を集める<br />
+                                    ③ お客様の体調・服装・用具・リフト券チェック<br />
+                                    ④ レッスンパークの確保（一般のお客様との線引きを明確に）
+                                </p>
+                            </div>
+                        </div>
+                        <div class="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-3.5 text-sm font-bold text-slate-900">
+                            <span class="text-amber-900 font-black">POINT!!</span>
+                            特に初心・初級者はバーン選び（斜度・広さ・導線）が良いと上達スピードが速くなります。第一に安全確保で、休憩しながら会話も弾ませ、気配りのある楽しいレッスンを目指しましょう。
+                        </div>
+                    </div>
+
+                    <!-- □ レッスン開始 -->
+                    <div class="rounded-2xl border-2 border-slate-300 bg-slate-50 p-5 space-y-3">
+                        <h3 class="text-lg sm:text-xl font-black text-slate-950">□ レッスン開始（09:00 / 11:00 / 13:30）</h3>
+                        <div class="bg-white rounded-xl p-4 border border-slate-200 text-sm font-medium text-slate-900 space-y-2 leading-relaxed">
+                            <p><strong>① 準備体操：</strong>クラスごとに楽しい体操（子供は並んで楽しみながら）。</p>
+                            <p><strong>② ベルト乗車：</strong>適度な間隔を空けてコーチ先頭で乗車。降りたらすぐ前へ移動し人数確認。</p>
+                            <p><strong>③ リフト乗車：</strong>乗り方・降り方を説明。初めての方は係に申告しコーチが先に乗車（または降り場で指示）。乗車後必ず安全バーをおろし、降り場前でバーを上げ板を縦に揃える。</p>
+                            <p><strong>④ リフト降車：</strong>椅子に手を添えライン上でお尻を上げてまっすぐ滑る。降りたらすぐ横へ移動して集合・人数確認。</p>
+                            <p><strong>⑤ 滑走：</strong>集合は必ずゲレンデの端へ。滑り出す前に上方確認・手を挙げて滑走。初心者は短く、上級者は長く、できるだけ沢山滑走させる。</p>
+                        </div>
+                        <div class="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-3.5 text-sm font-bold text-slate-900">
+                            <span class="text-amber-900 font-black">POINT!!</span>
+                            同じクラスでもレベル差がある場合は下のお客様のペースに合わせ、無理な場合は下のクラスへ編入してください。言葉数が減ってきたら疲労のサインなので表情をよく観察しましょう。
+                        </div>
+                    </div>
+
+                    <!-- □ レッスン終了 -->
+                    <div class="rounded-2xl border-2 border-slate-300 bg-slate-50 p-5 space-y-3">
+                        <h3 class="text-lg sm:text-xl font-black text-slate-950">□ レッスン終了（10:30 / 12:30 / 15:00 ※10分前には集合場所へ）</h3>
+                        <div class="bg-white rounded-xl p-4 border border-slate-200 text-sm font-medium text-slate-900 space-y-2 leading-relaxed">
+                            <p><strong>① 集合：</strong>クラスごとに集合し、人数・道具・落とし物・体調を確認。</p>
+                            <p><strong>② 伝達：</strong>子供の場合はご両親へレッスン内容と次の課題を伝え、レストランでの休憩も案内。</p>
+                            <p><strong>③ 解散：</strong>単発終了はゼッケン回収（連続受講はそのまま）。子供はゼッケン回収後に必ずご両親へ引き渡し（お迎えが来ない時は受付へ連れて行き呼び出し依頼）。次回受講者へは集合時間（10分前集合）を案内。</p>
+                        </div>
+                        <div class="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-3.5 text-sm font-bold text-slate-900">
+                            <span class="text-amber-900 font-black">POINT!!</span>
+                            終了時間を必ず守ってください（時間を買って頂いています）。感謝の気持ちでお別れをしましょう。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- □ 休憩について / □ 研修について / □ 最後に -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="rounded-2xl border-2 border-indigo-200 bg-indigo-50/50 p-4 space-y-1.5">
+                        <h4 class="text-base sm:text-lg font-black text-indigo-950">□ 休憩について</h4>
+                        <p class="text-sm font-medium text-slate-900 leading-relaxed">
+                            過酷な環境での運動・接客のため定刻通り行動し、しっかり休憩を取ってください。休憩場所はスクール控室とし、お客様の見える範囲でのたばこや不要な立ち話は控え、プロの自覚を持って行動しましょう。
+                        </p>
+                    </div>
+                    <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/50 p-4 space-y-1.5">
+                        <h4 class="text-base sm:text-lg font-black text-emerald-950">□ 研修について</h4>
+                        <p class="text-sm font-medium text-slate-900 leading-relaxed">
+                            1日のレッスン終了後、休憩を取ってからスキー／ボード／テレマークそれぞれの研修コーチからスキルアップ研修を受けます。レッスン後の疲れた状態での研修ですので、無理をせずできる範囲でチャレンジしてください。
+                        </p>
+                    </div>
+                    <div class="rounded-2xl border-2 border-rose-200 bg-rose-50/50 p-4 space-y-1.5">
+                        <h4 class="text-base sm:text-lg font-black text-rose-950">□ 最後に</h4>
+                        <p class="text-sm font-medium text-slate-900 leading-relaxed">
+                            ベテランでも最初は未経験からのスタートです。焦ってマニュアル通り進めるよりも、お客様と楽しみながら行うほうが良いレッスンに導けます。先輩のコーチングを参考に自分のレッスンを組み立て、ブロッサムで活躍されることを期待しています！
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------ -->
+        <!-- 3. 検定項目                                -->
+        <!-- ------------------------------------------ -->
+        <section id="section-tests" class="main-section hidden space-y-6">
+            <div class="bg-white rounded-3xl shadow-sm border-2 border-slate-200 p-4 sm:p-7 space-y-6">
+                <div class="border-b-2 border-slate-200 pb-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 flex items-center gap-2.5">
+                            <span class="px-3 py-1.5 rounded-2xl bg-amber-100 text-amber-950 border-2 border-amber-300">🏅</span>
+                            検定項目・メダル基準表
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-700 mt-1.5 font-medium">
+                            「国際スキー技術検定」と「ジュニア国際スキー技術検定」をタブで切り替えて各メダルの検定項目を確認できます
+                        </p>
+                    </div>
+
+                    <!-- 検定タブ切替 -->
+                    <div class="flex items-center gap-2 flex-wrap" role="tablist" aria-label="検定種別タブ">
+                        <button type="button" onclick="switchTestTab('intl')" data-test-tab="intl"
+                            class="test-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-600 text-white shadow-xs transition">
+                            🏅 国際スキー技術検定
+                        </button>
+                        <button type="button" onclick="switchTestTab('junior')" data-test-tab="junior"
+                            class="test-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-sky-50 border border-slate-300 transition">
+                            🌟 ジュニア国際スキー技術検定
+                        </button>
+                        <button type="button" onclick="switchTestTab('jsba')" data-test-tab="jsba"
+                            class="test-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-indigo-50 border border-slate-300 transition">
+                            🏂 JSBA検定（バッジテスト）
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 検定タブ1：国際スキー技術検定 -->
+                <div id="test-panel-intl" class="test-subpanel space-y-5">
+                    <div class="rounded-2xl border-2 border-amber-300 bg-amber-50/50 p-4 sm:p-5 space-y-2">
+                        <h3 class="text-lg sm:text-xl font-black text-slate-950">国際スキー技術検定（大人・一般）</h3>
+                        <p class="text-sm font-bold text-slate-800">
+                            ・斜面条件目安：急斜面（20〜30度）／中斜面（10〜20度・ナチュラルバーン）／緩斜面（4〜10度・整地・長さ100m）<br />
+                            ・ブロンズ／セミブロンズは滑走回数2回目安、料金：ゴールド・セミゴールド 3,000円／その他 2,500円（認定料別途）
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="rounded-2xl border-2 border-yellow-400 bg-white p-4 space-y-2 shadow-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-base sm:text-lg font-black text-slate-950">🥇 ゴールド</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-yellow-200 text-yellow-950">合格 70点以上</span>
+                            </div>
+                            <p class="text-sm font-extrabold text-sky-900">検定種目：ロングターン / ショートターン / 総合滑降</p>
+                            <p class="text-xs sm:text-sm text-slate-700 font-medium">急斜面〜中斜面での高いコントロールと総合滑走力が求められます。</p>
+                        </div>
+
+                        <div class="rounded-2xl border-2 border-amber-300 bg-white p-4 space-y-2 shadow-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-base sm:text-lg font-black text-slate-950">🏅 セミゴールド</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-100 text-amber-950">合格 60点以上</span>
+                            </div>
+                            <p class="text-sm font-extrabold text-sky-900">検定種目：ロングターン / ショートターン / 総合滑降</p>
+                            <p class="text-xs sm:text-sm text-slate-700 font-medium">ゴールド基準に向けた安定したターン弧と総合滑降を評価します。</p>
+                        </div>
+
+                        <div class="rounded-2xl border-2 border-slate-400 bg-white p-4 space-y-2 shadow-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-base sm:text-lg font-black text-slate-950">🥈 シルバー</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-slate-200 text-slate-900">合格 70点以上</span>
+                            </div>
+                            <p class="text-sm font-extrabold text-sky-900">検定種目：シュテムターン / ロングターン / ショートターン</p>
+                            <p class="text-xs sm:text-sm text-slate-700 font-medium">中斜面（ナチュラルバーン等）での確実なターン切り替えを確認します。</p>
+                        </div>
+
+                        <div class="rounded-2xl border-2 border-slate-300 bg-white p-4 space-y-2 shadow-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-base sm:text-lg font-black text-slate-950">🥈 セミシルバー</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-slate-100 text-slate-900">合格 60点以上</span>
+                            </div>
+                            <p class="text-sm font-extrabold text-sky-900">検定種目：シュテムターン / ロングターン / ショートターン</p>
+                            <p class="text-xs sm:text-sm text-slate-700 font-medium">シルバー基準に向けた各種ターンの安定性とリズムを評価します。</p>
+                        </div>
+
+                        <div class="rounded-2xl border-2 border-orange-400 bg-white p-4 space-y-2 shadow-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-base sm:text-lg font-black text-slate-950">🥉 ブロンズ</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-orange-200 text-orange-950">合格 70点以上</span>
+                            </div>
+                            <p class="text-sm font-extrabold text-sky-900">検定種目：ロングターン（または選択種目）</p>
+                            <p class="text-xs sm:text-sm text-slate-700 font-medium">緩斜面（整地）での安定したターン動作と姿勢維持を確認します。</p>
+                        </div>
+
+                        <div class="rounded-2xl border-2 border-orange-300 bg-white p-4 space-y-2 shadow-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-base sm:text-lg font-black text-slate-950">🥉 セミブロンズ</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-orange-100 text-orange-950">合格 60点以上</span>
+                            </div>
+                            <p class="text-sm font-extrabold text-sky-900">検定種目：プルークボーゲン</p>
+                            <p class="text-xs sm:text-sm text-slate-700 font-medium">緩斜面でプルークボーゲンによる速度コントロール・停止を評価します。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 検定タブ2：ジュニア国際スキー技術検定 -->
+                <div id="test-panel-junior" class="test-subpanel hidden space-y-5">
+                    <div class="rounded-2xl border-2 border-sky-300 bg-sky-50/50 p-4 sm:p-5 space-y-2">
+                        <h3 class="text-lg sm:text-xl font-black text-slate-950">ジュニア国際スキー技術検定</h3>
+                        <p class="text-sm font-bold text-slate-800">
+                            ・合格点：各メダル60点以上（各1回滑走・幅30m以上・整地バーン）<br />
+                            ・斜面目安：急斜面（15〜25度・150m）／中斜面（10〜15度・100m）／緩斜面（4〜10度・50m）、料金：ゴールド 2,500円／その他 2,000円
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="rounded-2xl border-2 border-yellow-400 bg-white p-4 space-y-2 shadow-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-base sm:text-lg font-black text-slate-950">🥇 ジュニア ゴールド</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-yellow-200 text-yellow-950">合格 60点以上</span>
+                            </div>
+                            <p class="text-sm font-extrabold text-sky-900">検定種目：パラレルターン（ロング／ショート）</p>
+                            <p class="text-xs sm:text-sm text-slate-700 font-medium">急斜面〜中斜面での安定したパラレルターンを評価します。</p>
+                        </div>
+
+                        <div class="rounded-2xl border-2 border-slate-400 bg-white p-4 space-y-2 shadow-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-base sm:text-lg font-black text-slate-950">🥈 ジュニア シルバー</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-slate-200 text-slate-900">合格 60点以上</span>
+                            </div>
+                            <p class="text-sm font-extrabold text-sky-900">検定種目：シュテムターン／パラレルターン導入</p>
+                            <p class="text-xs sm:text-sm text-slate-700 font-medium">中斜面でのスムーズなターン切り替えと板の平行操作を確認します。</p>
+                        </div>
+
+                        <div class="rounded-2xl border-2 border-orange-400 bg-white p-4 space-y-2 shadow-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-base sm:text-lg font-black text-slate-950">🥉 ジュニア ブロンズ</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-orange-200 text-orange-950">合格 60点以上</span>
+                            </div>
+                            <p class="text-sm font-extrabold text-sky-900">検定種目：プルークボーゲン（リズム変化）</p>
+                            <p class="text-xs sm:text-sm text-slate-700 font-medium">中〜緩斜面での連続したプルークボーゲンと速度調整を評価します。</p>
+                        </div>
+
+                        <div class="rounded-2xl border-2 border-amber-300 bg-white p-4 space-y-2 shadow-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-base sm:text-lg font-black text-slate-950">🟨 ジュニア イエロー</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-200 text-amber-950">合格 60点以上</span>
+                            </div>
+                            <p class="text-sm font-extrabold text-sky-900">検定種目：プルークボーゲン（連続ターン）</p>
+                            <p class="text-xs sm:text-sm text-slate-700 font-medium">緩斜面でハの字を維持したまま左右へ連続ターンできるかを評価します。</p>
+                        </div>
+
+                        <div class="rounded-2xl border-2 border-emerald-400 bg-white p-4 space-y-2 shadow-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-base sm:text-lg font-black text-slate-950">🟩 ジュニア グリーン</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-200 text-emerald-950">合格 60点以上</span>
+                            </div>
+                            <p class="text-sm font-extrabold text-sky-900">検定種目：滑りだして、停止ができる</p>
+                            <p class="text-xs sm:text-sm text-slate-700 font-medium">基本姿勢から滑り出し、希望する場所でしっかり止まれるかを評価します。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 検定タブ3：JSBA検定（バッジテスト） -->
+                <div id="test-panel-jsba" class="test-subpanel hidden space-y-6">
+                    <div class="rounded-2xl border-2 border-indigo-300 bg-indigo-50/60 p-4 sm:p-5 space-y-2">
+                        <h3 class="text-lg sm:text-xl font-black text-slate-950">JSBA スノーボードバッジテスト（1級〜5級）実施要項・料金表</h3>
+                        <p class="text-sm font-bold text-slate-800">
+                            「スキルチェック式」と「レッスンチェック式」の2種類の受験方式があります。会員証の提示条件や受験料・公認料を以下で確認してください。
+                        </p>
+                    </div>
+
+                    <!-- 表1：スキルチェック式 / レッスンチェック式 比較表 -->
+                    <div class="overflow-x-auto rounded-2xl border-2 border-teal-600 shadow-xs">
+                        <table class="w-full text-left border-collapse text-sm sm:text-base">
+                            <thead>
+                                <tr class="bg-teal-600 text-white font-black">
+                                    <th class="p-3.5 border border-teal-700 w-32 sm:w-40">項目</th>
+                                    <th class="p-3.5 border border-teal-700">スキルチェック式</th>
+                                    <th class="p-3.5 border border-teal-700">レッスンチェック式</th>
+                                </tr>
+                            </thead>
+                            <tbody class="font-medium text-slate-900">
+                                <!-- 申し込み受付 -->
+                                <tr class="bg-teal-50/70">
+                                    <td class="p-3.5 bg-teal-600 text-white font-black border border-teal-700 align-top" rowspan="2">
+                                        申し込み受付
+                                    </td>
+                                    <td class="p-3.5 border border-teal-200 align-top">
+                                        各校の開催スケジュールを確認し各校に申し込み、受験料をお支払いください。
+                                    </td>
+                                    <td class="p-3.5 border border-teal-200 align-top">
+                                        各校の運営スケジュールを確認し、各校にお申込みください。<br />
+                                        <span class="font-bold text-teal-950">※レッスン申込時にバッジテストの希望を申し出てください。</span><br />
+                                        （レッスン中、インストラクターより勧められることもあります）
+                                    </td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="p-3.5 border border-teal-200 font-bold text-slate-900" colspan="2">
+                                        JSBA会員の方は会員証をご提示ください。<br />
+                                        <span class="text-rose-700">※1・2級受験者はJSBA会員証（Web会員証・カード会員証・仮会員証のいずれか）の提示がないと受験できません。</span><br />
+                                        <span class="text-rose-700">※1級受験者は2級所持の証明書（認定証・合格証）の提示がないと受験できません。</span>
+                                    </td>
+                                </tr>
+
+                                <!-- 事前講習 -->
+                                <tr class="bg-teal-50/70">
+                                    <td class="p-3.5 bg-teal-600 text-white font-black border border-teal-700 align-top">
+                                        事前講習
+                                    </td>
+                                    <td class="p-3.5 border border-teal-200 align-top">
+                                        受験する級のテスト要領と技術アドバイスが受けられます。（約2時間・別途有料）<br />
+                                        <span class="font-bold text-teal-950">※各級受験に際し、最低1回受講する義務があります。</span>
+                                    </td>
+                                    <td class="p-3.5 border border-teal-200 align-top">
+                                        レッスンが事前講習に相当します。
+                                    </td>
+                                </tr>
+
+                                <!-- 検定 -->
+                                <tr class="bg-white">
+                                    <td class="p-3.5 bg-teal-600 text-white font-black border border-teal-700 align-top">
+                                        検定
+                                    </td>
+                                    <td class="p-3.5 border border-teal-200 align-top">
+                                        規定の検定種目を各1回滑走し、2名以上の検定員で判定します。
+                                    </td>
+                                    <td class="p-3.5 border border-teal-200 align-top">
+                                        レッスン（2時間程度）の中で、一定の技術に達しているか、インストラクター（所定の検定員資格保持者）1名以上で判定します。<br />
+                                        <span class="text-xs sm:text-sm font-bold text-slate-700">※2時間以上を連続で受講する場合もあります。</span>
+                                    </td>
+                                </tr>
+
+                                <!-- 合格発表 -->
+                                <tr class="bg-teal-50/70">
+                                    <td class="p-3.5 bg-teal-600 text-white font-black border border-teal-700 align-top">
+                                        合格発表
+                                    </td>
+                                    <td class="p-3.5 border border-teal-200 space-y-1 font-bold text-slate-900" colspan="2">
+                                        <div>・合格者は公認料を支払い、合格書・認定証を受け取りましょう。</div>
+                                        <div>・認定証の交付：3〜5級は当日スクールにて交付、1〜2級は後日JSBAより発行します。</div>
+                                        <div>・不合格の場合は事前講習終了証明書を受け取り（スキルチェック式のみ）、次回のために検定員にアドバイスを聞いてみましょう。</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 表2：受験級別 受験料・公認料一覧 -->
+                    <div class="overflow-x-auto rounded-2xl border-2 border-teal-600 shadow-xs">
+                        <table class="w-full text-left border-collapse text-sm sm:text-base">
+                            <thead>
+                                <tr class="bg-teal-600 text-white font-black">
+                                    <th class="p-3.5 border border-teal-700 w-32 sm:w-40">受験級</th>
+                                    <th class="p-3.5 border border-teal-700">受験料（会員）</th>
+                                    <th class="p-3.5 border border-teal-700">受験料（非会員）</th>
+                                    <th class="p-3.5 border border-teal-700">公認料（合格後にかかります）</th>
+                                </tr>
+                            </thead>
+                            <tbody class="font-bold text-slate-900 divide-y divide-teal-200">
+                                <tr class="bg-teal-50/70">
+                                    <td class="p-3.5 font-black text-slate-950 border border-teal-200">1級</td>
+                                    <td class="p-3.5 border border-teal-200">¥2,500<span class="block text-xs sm:text-sm font-medium text-slate-700">（税込 ¥2,750）</span></td>
+                                    <td class="p-3.5 border border-teal-200 text-slate-500">—</td>
+                                    <td class="p-3.5 border border-teal-200">¥2,500<span class="block text-xs sm:text-sm font-medium text-slate-700">（税込 ¥2,750）</span></td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="p-3.5 font-black text-slate-950 border border-teal-200">2級</td>
+                                    <td class="p-3.5 border border-teal-200">¥2,500<span class="block text-xs sm:text-sm font-medium text-slate-700">（税込 ¥2,750）</span></td>
+                                    <td class="p-3.5 border border-teal-200 text-slate-500">—</td>
+                                    <td class="p-3.5 border border-teal-200">¥2,500<span class="block text-xs sm:text-sm font-medium text-slate-700">（税込 ¥2,750）</span></td>
+                                </tr>
+                                <tr class="bg-teal-50/70">
+                                    <td class="p-3.5 font-black text-slate-950 border border-teal-200">3級</td>
+                                    <td class="p-3.5 border border-teal-200">¥1,500<span class="block text-xs sm:text-sm font-medium text-slate-700">（税込 ¥1,650）</span></td>
+                                    <td class="p-3.5 border border-teal-200">¥2,000<span class="block text-xs sm:text-sm font-medium text-slate-700">（税込 ¥2,200）</span></td>
+                                    <td class="p-3.5 border border-teal-200">¥1,000<span class="block text-xs sm:text-sm font-medium text-slate-700">（税込 ¥1,100）</span></td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="p-3.5 font-black text-slate-950 border border-teal-200">4級</td>
+                                    <td class="p-3.5 border border-teal-200">¥1,000<span class="block text-xs sm:text-sm font-medium text-slate-700">（税込 ¥1,100）</span></td>
+                                    <td class="p-3.5 border border-teal-200">¥1,500<span class="block text-xs sm:text-sm font-medium text-slate-700">（税込 ¥1,650）</span></td>
+                                    <td class="p-3.5 border border-teal-200">¥1,000<span class="block text-xs sm:text-sm font-medium text-slate-700">（税込 ¥1,100）</span></td>
+                                </tr>
+                                <tr class="bg-teal-50/70">
+                                    <td class="p-3.5 font-black text-slate-950 border border-teal-200">5級</td>
+                                    <td class="p-3.5 border border-teal-200">¥1,000<span class="block text-xs sm:text-sm font-medium text-slate-700">（税込 ¥1,100）</span></td>
+                                    <td class="p-3.5 border border-teal-200">¥1,500<span class="block text-xs sm:text-sm font-medium text-slate-700">（税込 ¥1,650）</span></td>
+                                    <td class="p-3.5 border border-teal-200">¥1,000<span class="block text-xs sm:text-sm font-medium text-slate-700">（税込 ¥1,100）</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------ -->
+        <!-- 4. マニュアル                              -->
+        <!-- ------------------------------------------ -->
+        <section id="section-manuals" class="main-section hidden space-y-6">
+            <div class="bg-white rounded-3xl shadow-sm border-2 border-slate-200 p-4 sm:p-7 space-y-6">
+                <div class="border-b-2 border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 flex items-center gap-2.5">
+                            <span class="px-3 py-1.5 rounded-2xl bg-indigo-100 text-indigo-950 border-2 border-indigo-300">📖</span>
+                            スクールマニュアル（詳細ガイド）
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-700 mt-1.5 font-medium">
+                            レッスンマニュアル（スキーA/B/C班）と業務マニュアル（受付・勤務日報・レジ返金）を確認できます
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button type="button" onclick="switchManualGroup('lesson')" id="manual-group-lesson"
+                            class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-indigo-700 text-white shadow-xs transition">
+                            レッスンマニュアル
+                        </button>
+                        <button type="button" onclick="switchManualGroup('operations')" id="manual-group-operations"
+                            class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-indigo-50 border border-slate-300 transition">
+                            業務マニュアル
+                        </button>
+                    </div>
+                </div>
+
+                <div id="manual-cards-container" class="space-y-5">
+                    <!-- JSで詳細描画 -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 通知トースト -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+    <script>
+        // アプリケーション状態管理
+        let activeMainSection = 'shift';
+        let currentManualGroup = 'lesson';
+        let isEditMode = false;
+        let selectedShiftDates = [];
+        let shiftSubmissions = [];
+        let shiftCalendarYear = new Date().getFullYear();
+        let shiftCalendarMonth = new Date().getMonth(); // 0-indexed
+        let isShiftScheduleUnlocked = false;
+        const SHIFT_SCHEDULE_PASS_KEY = 'blossom_fulltime_schedule_pass';
+        const DEFAULT_SHIFT_SCHEDULE_PASS = 'blossom2026';
+
+        // マニュアルデータ（元の構成・記載内容）
+        const MANUAL_ITEMS = {
+            lesson: [
+                {
+                    title: 'スキーA班（初めて・止まれない）指導マニュアル',
+                    tag: 'レッスンマニュアル｜スキーA班',
+                    body: `【目標】
+・道具の扱いと平地歩行に慣れ、緩斜面でプルーク（ハの字）を作って安全に停止できるようになる。
+
+【指導ステップ】
+1. 挨拶・安全確認・ゼッケン確認（名前呼び・体調や経験の有無をヒアリング）
+2. 準備体操・ブーツの履き方・板の着脱（片足ずつ練習し転び方・起き上がり方を先に伝える）
+3. 平地での片足滑走・カニ歩き・方向転換
+4. 緩斜面での直滑降 → 自然停止（基本姿勢：すねをブーツ前に軽く当て、両手は前へ）
+5. プルークスタンス（ハの字）づくり → ゆっくり滑って停止まで
+
+【注意ポイント】
+・幼児や低学年は一度に長く説明せず、短い言葉と実演でテンポよく進める。
+・連続受講のお客様には、終了時に次回B班またはC班へ進むことを分かりやすく伝える。`
+                },
+                {
+                    title: 'スキーB班（ハの字が作れる・緩斜面滑走）指導マニュアル',
+                    tag: 'レッスンマニュアル｜スキーB班',
+                    body: `【目標】
+・プルーク姿勢を維持したまま、緩斜面でスピードをコントロールし、確実に停止・簡単な方向転換ができるようになる。
+
+【指導ステップ】
+1. レベル確認（ハの字の維持と停止ができるかを緩斜面でチェック）
+2. プルークでのスピード調整（ハの字の開き具合・角付けで減速〜停止を反復）
+3. 視線と体重移動を使った緩やかな方向転換（プルークターンの導入）
+4. コース状況に応じた停止練習（合図に合わせて安全に止まる練習）
+
+【注意ポイント】
+・後傾姿勢になりやすいため、ブーツのベロにすねが触れている感覚をこまめに確認する。
+・次の部も連続受講する方には、次回クラス（BまたはC班）を終了時に必ず案内する。`
+                },
+                {
+                    title: 'スキーC班（ハの字停止・ターン導入〜リフト準備）指導マニュアル',
+                    tag: 'レッスンマニュアル｜スキーC班',
+                    body: `【目標】
+・緩斜面〜ビギナーコースで連続したプルークターンを行い、リフト乗降に向けた安全動作を身につける。
+
+【指導ステップ】
+1. プルークでの直滑降・停止・単発ターンの確認
+2. 左右連続のプルークターン（外足への荷重と目線の送り方を指導）
+3. リフト乗降の事前練習（ストックの持ち方・並び方・降りた後の移動方法）
+4. チケット確認（C班はトンネル券またはリフト券が必要／D班進級時はリフト券必須）
+
+【注意ポイント】
+・リフト乗車前には必ず人数・チケット有無・ゴーグルや手袋の装着を再確認する。
+・終了10分前には集合場所へ戻り、お迎え保護者への引き渡しと次回班の案内を行う。`
+                }
+            ],
+            operations: [
+                {
+                    title: 'スクール受付1日の流れ（朝〜夕方・翌日準備）',
+                    tag: '業務マニュアル｜受付業務',
+                    body: `【朝　立ち上げ作業 ～ 受付開始(8:00)】
+□ 事務所から金庫を受け取り、レジにお金を入れる
+□ 受付PC起動（受付chrome、Teamsを開く）
+□ Web予約用紙の印刷（別紙説明有）
+　・時間ごとにスキー・ボードを分けておく
+　・2レッスン以上のお客様で予約用紙が複数の場合、まとめておく
+□ ホワイトボードの確認、入力（別紙説明有）
+　・プライベート・貸切レッスン申込書確認、入力確認
+　・各時間のスキー・ボードにWEB予約人数の入力
+　・出勤者の変更がないか確認
+□ 用意するもの：レッスン申込書／メモ、リフト券メモ／ボールペン／班分け表と同意書／掲示板など／kids名札とマジックペン
+□ 受付周り整理、掃除、アルコール消毒
+
+【夕方（13：30～15：00）】
+□ レッスン申込書をスキー・ボードでそれぞれ番号順に並べる
+□ 勤務日報の入力
+□ Web予約のキャンセル作業
+□ ホワイトボードのリセット
+　・勤務日報が入力済みか確認してからリセットする
+　・翌日の出勤者の入力／翌日のプライベートと貸切レッスンの入力
+□ 事務所の出勤者マグネットを翌日分に変更する
+
+【夕方（15：00～）】
+□ ドロアーのお金を金庫の赤い袋にすべて入れる
+□ クレジットの日計を出す（黒い端末にて 集計→全取引→日計）
+□ Web予約の与信確定（キャンセル分を再度確認 → すべて選択 → 一括確定 → 印刷）
+□ 事務所に提出（提出物：金庫・レッスン申込書・Web予約与信確定表(1枚)・クレジット日計(2枚)）
+　※4部がある場合も同様に進める（4部の返金対応は事務所に報告後、対応する）
+□ 15日と月末：クレジットカード会社用の青い封筒にクレジットカード売上表の署名入りのみ入れてチケット売り場に提出
+　[会社名] 奥伊吹観光株式会社
+　[店舗名] グランスノー奥伊吹ブロッサムスキースノーボードスクール
+　[住所] 〒521-0301 滋賀県米原市甲津原530番地
+　[端末番号] 99662-510-91047（黒い端末横に貼ってある番号）
+　[枚数] 記入
+□ レシート（加盟店控え）の並べ替え（種類ごとに分けてクリップでとめて足元棚の袋へ保管）
+□ 売上集計を行う（夕方集計Kシステム作業 → 勤務日報“売上”に合計入力 → “総売上”自動入力確認 → “受講数”当日行をコピーしデスクトップ“売上集計26-27”へペースト・上書き保存）
+
+【翌日の準備】
+□ 翌日分のWeb予約表を印刷
+□ 同じ名前の予約者に番号を振り、合計金額を記入してまとめておく`
+                },
+                {
+                    title: '勤務日報マニュアル（当日用入力方法・受付専用）',
+                    tag: '業務マニュアル｜勤務日報',
+                    body: `【当日用入力方法】
+・“氏名”の左セルに数式入力済み、スタッフ名を入力するセルに入力規則を設定済み
+　→ 上記、消去しないように！
+・“当日用”の氏名欄に直接スタッフ名を入力する（一部でも可）
+・候補が表示されるので、該当者を選択するとフルネーム（常勤は★マーク）が自動入力される
+・日報は左側がスキーレッスン、右側がボードレッスンに分かれているので注意
+・受付/その他は1番左側
+・左のマスに文字（レベル、プラ、貸切、フリー、研修など…）
+・右のマスにレッスンをした人数（必ず半角数字で）
+　→ 2人以上で1班を担当した場合、メイン1名に人数、その他“補”（補助）
+　　 もしくは担当した人数をわけて入力（例：A13 → A6 と A7）
+・研修に入った人は、“A研”と入力
+
+【以下 受付のみ】
+・総受講者数がホワイトボードのスキーのページ下部の総合計、プライベート・貸切の合計人数と一致するか確認する
+　→ 日報の入力が半角数字でないと反映されません
+・総売上には日報の売上ページ、当日分の全体金額が自動入力されます
+・下記の数式を入力済みのため、毎月1日に列記号のみ以下の通り変更してください
+　=SUMIF('売上'!F4:F, TODAY(), '売上'!I4:I)
+　　12月：F / I
+　　1月 ：K / N
+　　2月 ：P / S
+　　3月 ：U / X
+・その他、天候や現地・電話でのレッスン断り数など記入してください
+・入力後、自動保存されます`
+                },
+                {
+                    title: 'レジ返金マニュアル（現金・クレジット・コード決済）',
+                    tag: '業務マニュアル｜レジ返金方法',
+                    body: `【〇 必要なもの】
+・全ての会計：レッスンの申し込み書控え
+・現金以外：ピンクのレシート、取引に利用したカードおよび端末を持ってきてもらう
+
+【〇 共通手順】
+1. スマレジの下部のタブで「取引履歴」を選択する
+2. 当日の「月」を選択 → 「日」付を選択
+3. レシートの時間を照らし合わせて取引を選択する
+4. 商品など内容を確認して、下までスクロールして「キャンセル」を押す
+
+【〇 現金の場合】
+・訂正・返金伝票を記入して、サインしてもらう
+・お客様に差額を返金する
+・正しい内容の会計をレジで行う
+・レッスンの申込書は、スクール保管のものと控えを重ねて正しい内容に訂正する
+
+【〇 クレジットカード類の場合】
+（※会計の一部のみ返金の場合：システム上、全額返金後に訂正後の内容で再度会計を行うことの了承を得る）
+・表示されている番号をピンクのレシートの伝票番号と一致するか確認する
+・一致すればそのまま進んで、カードおよび端末に全額返金する
+・正しい内容の会計をレジで行う
+・レッスンの申込書は、スクール保管のものと控えを重ねて正しい内容に訂正する
+
+【〇 コード類の場合】
+（※会計の一部のみ返金の場合：システム上、全額返金後に訂正後の内容で再度会計を行うことの了承を得る）
+・表示されている番号をピンクのレシートの取引通番と一致するか確認する
+・一致すればそのまま進んで、注文番号を入力して端末に全額返金する
+・正しい内容の会計をレジで行う
+・レッスンの申込書は、スクール保管のものと控えを重ねて正しい内容に訂正する`
+                }
+            ]
+        };
+
+        /**
+         * トースト通知を表示する
+         */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const colors = {
+                success: 'bg-emerald-700 text-white border-emerald-900',
+                warn: 'bg-amber-500 text-slate-950 border-amber-700',
+                info: 'bg-slate-900 text-white border-sky-500'
+            };
+            const badge = document.createElement('div');
+            badge.className = `pointer-events-auto px-4 py-3 rounded-2xl border-2 shadow-lg text-sm font-extrabold transition-opacity duration-300 ${colors[type] || colors.info}`;
+            badge.textContent = message;
+            container.appendChild(badge);
+
+            setTimeout(() => {
+                badge.style.opacity = '0';
+                setTimeout(() => badge.remove(), 300);
+            }, 2600);
+        }
+
+        /**
+         * 文字サイズモードを切り替える（normal / large / xlarge）
+         */
+        function setFontSizeMode(mode) {
+            const validModes = ['normal', 'large', 'xlarge'];
+            const targetMode = validModes.includes(mode) ? mode : 'large';
+            document.documentElement.setAttribute('data-font-size', targetMode);
+
+            document.querySelectorAll('.font-size-btn').forEach((btn) => {
+                const isActive = btn.getAttribute('data-font-btn') === targetMode;
+                btn.className = isActive
+                    ? 'font-size-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-sky-500 text-slate-950 shadow transition'
+                    : 'font-size-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-200 hover:bg-slate-700 transition';
+            });
+
+            try {
+                localStorage.setItem('blossom_font_size_mode', targetMode);
+            } catch (e) {
+                // ストレージ制限時は無視
+            }
+        }
+
+        /**
+         * マニュアル編集モードを切り替える
+         */
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const btn = document.getElementById('edit-mode-toggle');
+            const label = document.getElementById('edit-mode-label');
+
+            if (btn) {
+                btn.className = isEditMode
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 border-2 border-emerald-600 shadow transition flex items-center gap-1.5'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-amber-500 shadow transition flex items-center gap-1.5';
+            }
+            if (label) {
+                label.textContent = `編集モード：${isEditMode ? 'ON' : 'OFF'}`;
+            }
+
+            syncShiftScheduleUi();
+            renderManualCards();
+            showToast(`編集モードを${isEditMode ? 'ON' : 'OFF'}にしました`, 'info');
+        }
+
+        /**
+         * 保存されている常勤スケジュール用パスワードを取得する
+         */
+        function getShiftSchedulePassword() {
+            try {
+                const saved = localStorage.getItem(SHIFT_SCHEDULE_PASS_KEY);
+                if (saved && saved.trim()) return saved.trim();
+            } catch (e) {
+                // ストレージ利用不可時はデフォルトを使用
+            }
+            return DEFAULT_SHIFT_SCHEDULE_PASS;
+        }
+
+        /**
+         * 常勤スケジュール用パスワードを保存する
+         */
+        function saveShiftSchedulePassword() {
+            const input = document.getElementById('shift-schedule-new-password');
+            const nextPass = (input?.value || '').trim();
+            if (!nextPass) {
+                showToast('新しいパスワードを入力してください', 'warn');
+                return;
+            }
+            try {
+                localStorage.setItem(SHIFT_SCHEDULE_PASS_KEY, nextPass);
+            } catch (e) {
+                // ストレージ利用不可時は無視
+            }
+            if (input) input.value = '';
+            showToast('常勤スケジュール用パスワードを更新しました', 'success');
+        }
+
+        /**
+         * 常勤スケジュール閲覧のパスワード認証を行う
+         */
+        function unlockShiftSchedule() {
+            const input = document.getElementById('shift-schedule-password-input');
+            const msgEl = document.getElementById('shift-schedule-auth-message');
+            const entered = (input?.value || '').trim();
+            const expected = getShiftSchedulePassword();
+
+            if (!entered) {
+                if (msgEl) msgEl.textContent = 'パスワードを入力してください。';
+                showToast('パスワードを入力してください', 'warn');
+                return;
+            }
+
+            if (entered === expected) {
+                isShiftScheduleUnlocked = true;
+                if (msgEl) msgEl.textContent = '';
+                if (input) input.value = '';
+                syncShiftScheduleUi();
+                reloadShiftScheduleSheet();
+                showToast('常勤スタッフ認証が完了しました', 'success');
+            } else {
+                if (msgEl) msgEl.textContent = 'パスワードが正しくありません。';
+                showToast('パスワードが正しくありません', 'warn');
+            }
+        }
+
+        /**
+         * 常勤スケジュール表示をロックする
+         */
+        function lockShiftSchedule() {
+            isShiftScheduleUnlocked = false;
+            const iframe1 = document.getElementById('shift-schedule-iframe-1');
+            const iframe2 = document.getElementById('shift-schedule-iframe-2');
+            if (iframe1) iframe1.src = 'about:blank';
+            if (iframe2) iframe2.src = 'about:blank';
+            syncShiftScheduleUi();
+            showToast('スケジュール表示をロックしました', 'info');
+        }
+
+        /**
+         * 常勤スケジュール表示・ロック・編集モードのUI状態を同期する
+         */
+        function syncShiftScheduleUi() {
+            const lockPanel = document.getElementById('shift-schedule-lock-panel');
+            const sheetPanel = document.getElementById('shift-schedule-sheet-panel');
+            const unlockedActions = document.getElementById('shift-schedule-unlocked-actions');
+            const passwordConfig = document.getElementById('shift-schedule-password-config');
+
+            if (lockPanel) {
+                lockPanel.classList.toggle('hidden', isShiftScheduleUnlocked);
+            }
+            if (sheetPanel) {
+                sheetPanel.classList.toggle('hidden', !isShiftScheduleUnlocked);
+            }
+            if (unlockedActions) {
+                unlockedActions.classList.toggle('hidden', !isShiftScheduleUnlocked);
+                unlockedActions.classList.toggle('flex', isShiftScheduleUnlocked);
+            }
+            if (passwordConfig) {
+                passwordConfig.classList.toggle('hidden', !isEditMode);
+            }
+        }
+
+        /**
+         * 送信済みシフト一覧を描画する
+         */
+        function renderShiftSubmissions() {
+            const container = document.getElementById('shift-submissions-container');
+            const countBadge = document.getElementById('shift-submitted-count');
+            if (countBadge) countBadge.textContent = `送信済み：${shiftSubmissions.length}件`;
+            if (!container) return;
+
+            if (shiftSubmissions.length === 0) {
+                container.innerHTML = `
+                    <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 text-sm font-bold text-slate-600 col-span-full">
+                        まだ送信されたシフトはありません。上のフォームから名前・日付・備考を入力して送信してください。
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = shiftSubmissions.map((item) => `
+                <article class="rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="text-base sm:text-lg font-black text-slate-950">${item.name}</span>
+                        <span class="text-xs font-bold text-slate-500">登録：${item.sentAt}</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${item.dates.map((d) => `
+                            <span class="px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-950 border border-sky-300 text-xs font-extrabold">${d}</span>
+                        `).join('')}
+                    </div>
+                    <p class="text-sm font-bold text-slate-800 bg-white rounded-xl p-3 border border-slate-200 whitespace-pre-line">
+                        ${item.remarks}
+                    </p>
+                </article>
+            `).join('');
+        }
+
+        /**
+         * 常勤スケジュールスプレッドシート（2件）を再読み込みする
+         */
+        function reloadShiftScheduleSheet() {
+            if (!isShiftScheduleUnlocked) return;
+            const iframe1 = document.getElementById('shift-schedule-iframe-1');
+            const iframe2 = document.getElementById('shift-schedule-iframe-2');
+            const ts = Date.now();
+            if (iframe1) {
+                const baseSrc1 = iframe1.getAttribute('data-sheet-preview-src') || 'https://docs.google.com/spreadsheets/d/1lSfTpIUr1dtJZq7ajPWIiTRZObP9ZZ5SGTMEr_YBxMU/preview';
+                iframe1.src = `${baseSrc1}?t=${ts}`;
+            }
+            if (iframe2) {
+                const baseSrc2 = iframe2.getAttribute('data-sheet-preview-src') || 'https://docs.google.com/spreadsheets/d/1cT-D-elepBtIgX9xiy5cdwRSOEAJG6MIEfD6ofQSOsE/preview';
+                iframe2.src = `${baseSrc2}?t=${ts}`;
+            }
+        }
+
+        /**
+         * カレンダーの表示月を切り替える（delta: -1 前月 / +1 翌月）
+         */
+        function changeShiftCalendarMonth(delta) {
+            const nextDate = new Date(shiftCalendarYear, shiftCalendarMonth + delta, 1);
+            shiftCalendarYear = nextDate.getFullYear();
+            shiftCalendarMonth = nextDate.getMonth();
+            renderShiftDateChips();
+        }
+
+        /**
+         * シフト日付選択カレンダーを描画する
+         */
+        function renderShiftDateChips() {
+            const container = document.getElementById('shift-date-chips');
+            const monthLabel = document.getElementById('shift-calendar-month-label');
+            if (!container) return;
+
+            if (monthLabel) {
+                monthLabel.textContent = `${shiftCalendarYear}年${shiftCalendarMonth + 1}月`;
+            }
+
+            const firstDay = new Date(shiftCalendarYear, shiftCalendarMonth, 1);
+            const lastDay = new Date(shiftCalendarYear, shiftCalendarMonth + 1, 0);
+            const startWeekday = firstDay.getDay();
+            const daysInMonth = lastDay.getDate();
+
+            const cellsHtml = [];
+
+            // 月初までの空白セル
+            for (let blank = 0; blank < startWeekday; blank++) {
+                cellsHtml.push('<div class="p-2 rounded-xl bg-slate-100/50 border border-transparent"></div>');
+            }
+
+            // 当月の各日セル
+            for (let day = 1; day <= daysInMonth; day++) {
+                const mm = String(shiftCalendarMonth + 1).padStart(2, '0');
+                const dd = String(day).padStart(2, '0');
+                const iso = `${shiftCalendarYear}-${mm}-${dd}`;
+                const weekday = new Date(shiftCalendarYear, shiftCalendarMonth, day).getDay();
+                const isSelected = selectedShiftDates.includes(iso);
+                const isSunday = weekday === 0;
+                const isSaturday = weekday === 6;
+
+                let btnClass = '';
+                if (isSelected) {
+                    btnClass = 'py-2.5 px-1 rounded-xl border-2 border-sky-700 bg-sky-700 text-white font-black text-xs sm:text-sm shadow-xs transition text-center';
+                } else if (isSunday) {
+                    btnClass = 'py-2.5 px-1 rounded-xl border-2 border-rose-200 bg-rose-50 text-rose-800 hover:border-rose-400 font-extrabold text-xs sm:text-sm transition text-center';
+                } else if (isSaturday) {
+                    btnClass = 'py-2.5 px-1 rounded-xl border-2 border-sky-200 bg-sky-50 text-sky-900 hover:border-sky-400 font-extrabold text-xs sm:text-sm transition text-center';
+                } else {
+                    btnClass = 'py-2.5 px-1 rounded-xl border-2 border-slate-200 bg-white text-slate-900 hover:border-sky-400 font-extrabold text-xs sm:text-sm transition text-center';
+                }
+
+                cellsHtml.push(`
+                    <button type="button" onclick="toggleShiftDate('${iso}')" class="${btnClass}">
+                        <div>${day}</div>
+                    </button>
+                `);
+            }
+
+            container.innerHTML = cellsHtml.join('');
+            updateSelectedDatesDisplay();
+        }
+
+        /**
+         * 日付の選択状態を切り替える（複数選択可）
+         */
+        function toggleShiftDate(isoDate) {
+            if (!isoDate) return;
+            const idx = selectedShiftDates.indexOf(isoDate);
+            if (idx >= 0) {
+                selectedShiftDates.splice(idx, 1);
+            } else {
+                selectedShiftDates.push(isoDate);
+                selectedShiftDates.sort();
+            }
+            renderShiftDateChips();
+        }
+
+        /**
+         * 選択中の日付をすべて解除する
+         */
+        function clearSelectedShiftDates() {
+            selectedShiftDates = [];
+            renderShiftDateChips();
+        }
+
+        /**
+         * 選択中日付の表示を更新する
+         */
+        function updateSelectedDatesDisplay() {
+            const countEl = document.getElementById('selected-dates-count');
+            const dispEl = document.getElementById('selected-dates-display');
+            if (countEl) countEl.textContent = String(selectedShiftDates.length);
+            if (dispEl) {
+                dispEl.textContent = selectedShiftDates.length > 0
+                    ? selectedShiftDates.join('、 ')
+                    : '未選択';
+            }
+        }
+
+        /**
+         * シフト送信処理
+         */
+        function handleShiftSubmit(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('shift-staff-name');
+            const remarksInput = document.getElementById('shift-remarks');
+            const msgEl = document.getElementById('shift-form-message');
+
+            const staffName = (nameInput?.value || '').trim();
+            const remarks = (remarksInput?.value || '').trim();
+
+            if (!staffName) {
+                if (msgEl) msgEl.textContent = '氏名を入力してください。';
+                showToast('氏名を入力してください', 'warn');
+                return;
+            }
+            if (selectedShiftDates.length === 0) {
+                if (msgEl) msgEl.textContent = '出勤希望日を1日以上選択してください。';
+                showToast('出勤希望日を1日以上選択してください', 'warn');
+                return;
+            }
+
+            const now = new Date();
+            const sentAt = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+            shiftSubmissions.unshift({
+                id: Date.now(),
+                name: staffName,
+                dates: [...selectedShiftDates],
+                remarks: remarks || '（備考なし）',
+                sentAt
+            });
+
+            if (msgEl) {
+                msgEl.textContent = `${staffName}さんのシフト（${selectedShiftDates.length}日分）を送信しました。`;
+            }
+            showToast(`${staffName}さんのシフトを送信しました`, 'success');
+
+            if (nameInput) nameInput.value = '';
+            if (remarksInput) remarksInput.value = '';
+            selectedShiftDates = [];
+            renderShiftDateChips();
+            renderShiftSubmissions();
+        }
+
+        /**
+         * 基本情報内のサブタブを切り替える（overview / bibs / ski / board）
+         */
+        function switchInfoSubtab(tabKey) {
+            const validTabs = ['overview', 'bibs', 'ski', 'board'];
+            const target = validTabs.includes(tabKey) ? tabKey : 'overview';
+
+            validTabs.forEach((key) => {
+                const panel = document.getElementById(`info-panel-${key}`);
+                if (panel) {
+                    panel.classList.toggle('hidden', key !== target);
+                }
+            });
+
+            document.querySelectorAll('.info-subtab-btn').forEach((btn) => {
+                const isActive = btn.getAttribute('data-info-tab') === target;
+                btn.className = isActive
+                    ? 'info-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-700 text-white shadow-xs transition'
+                    : 'info-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-sky-50 border border-slate-300 transition';
+            });
+        }
+
+        /**
+         * メインセクション（タブ）を切り替える
+         */
+        function switchMainSection(sectionKey) {
+            const validSections = ['shift', 'info', 'mindset', 'tests', 'manuals'];
+            const targetSection = validSections.includes(sectionKey) ? sectionKey : 'shift';
+            activeMainSection = targetSection;
+
+            validSections.forEach((key) => {
+                const secEl = document.getElementById(`section-${key}`);
+                if (secEl) {
+                    secEl.classList.toggle('hidden', key !== targetSection);
+                }
+            });
+
+            const activeColors = {
+                shift: 'bg-sky-700 text-white border-sky-800',
+                info: 'bg-emerald-700 text-white border-emerald-800',
+                mindset: 'bg-rose-700 text-white border-rose-800',
+                tests: 'bg-amber-600 text-white border-amber-700',
+                manuals: 'bg-indigo-700 text-white border-indigo-800'
+            };
+
+            document.querySelectorAll('.main-nav-btn').forEach((btn) => {
+                const tabKey = btn.getAttribute('data-section-tab');
+                const isActive = tabKey === targetSection;
+                btn.className = isActive
+                    ? `main-nav-btn flex-1 min-w-[120px] px-3 py-2.5 rounded-xl text-sm sm:text-base font-extrabold ${activeColors[tabKey] || 'bg-sky-700 text-white border-sky-800'} shadow-sm border-2 transition flex items-center justify-center gap-1.5 shrink-0`
+                    : 'main-nav-btn flex-1 min-w-[120px] px-3 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-slate-100 text-slate-900 hover:bg-slate-200 border-2 border-slate-200 transition flex items-center justify-center gap-1.5 shrink-0';
+            });
+        }
+
+        /**
+         * 検定項目内のサブタブを切り替える（intl / junior / jsba）
+         */
+        function switchTestTab(tabKey) {
+            const validTabs = ['intl', 'junior', 'jsba'];
+            const target = validTabs.includes(tabKey) ? tabKey : 'intl';
+
+            validTabs.forEach((key) => {
+                const panel = document.getElementById(`test-panel-${key}`);
+                if (panel) {
+                    panel.classList.toggle('hidden', key !== target);
+                }
+            });
+
+            document.querySelectorAll('.test-tab-btn').forEach((btn) => {
+                const isActive = btn.getAttribute('data-test-tab') === target;
+                btn.className = isActive
+                    ? 'test-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-600 text-white shadow-xs transition'
+                    : 'test-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-sky-50 border border-slate-300 transition';
+            });
+        }
+
+        /**
+         * マニュアル種別を切り替える（lesson / operations）
+         */
+        function switchManualGroup(groupKey) {
+            currentManualGroup = groupKey === 'operations' ? 'operations' : 'lesson';
+
+            const lessonBtn = document.getElementById('manual-group-lesson');
+            const opsBtn = document.getElementById('manual-group-operations');
+            if (lessonBtn) {
+                lessonBtn.className = currentManualGroup === 'lesson'
+                    ? 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-indigo-700 text-white shadow-xs transition'
+                    : 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-indigo-50 border border-slate-300 transition';
+            }
+            if (opsBtn) {
+                opsBtn.className = currentManualGroup === 'operations'
+                    ? 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-indigo-700 text-white shadow-xs transition'
+                    : 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-indigo-50 border border-slate-300 transition';
+            }
+
+            renderManualCards();
+        }
+
+        /**
+         * マニュアル一覧を描画する
+         */
+        function renderManualCards() {
+            const container = document.getElementById('manual-cards-container');
+            if (!container) return;
+
+            const items = MANUAL_ITEMS[currentManualGroup] || [];
+            container.innerHTML = items.map((item, idx) => `
+                <article class="rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 p-4 sm:p-6 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-200 pb-2.5">
+                        <h3 class="text-lg sm:text-xl font-black text-slate-950">${item.title}</h3>
+                        <span class="px-3 py-1 rounded-full bg-indigo-200 text-indigo-950 text-xs font-extrabold">${item.tag}</span>
+                    </div>
+                    ${isEditMode ? `
+                        <textarea onchange="MANUAL_ITEMS['${currentManualGroup}'][${idx}].body = this.value"
+                            rows="10"
+                            class="w-full rounded-xl border-2 border-indigo-400 bg-white p-3.5 text-sm sm:text-base font-medium text-slate-950 leading-relaxed focus:outline-none">${item.body}</textarea>
+                    ` : `
+                        <div class="bg-white rounded-xl border border-indigo-200 p-4 text-sm sm:text-base font-medium text-slate-900 whitespace-pre-line leading-relaxed">${item.body}</div>
+                    `}
+                </article>
+            `).join('');
+        }
+
+        // 初期起動時の初期化
+        document.addEventListener('DOMContentLoaded', () => {
+            let savedMode = 'large';
+            try {
+                const stored = localStorage.getItem('blossom_font_size_mode');
+                if (stored) savedMode = stored;
+            } catch (e) {
+                // ストレージ利用不可時はデフォルト「大きめ」を使用
+            }
+            setFontSizeMode(savedMode);
+            syncShiftScheduleUi();
+            renderShiftDateChips();
+            renderShiftSubmissions();
+            renderManualCards();
+            switchTestTab('intl');
+            switchMainSection(activeMainSection);
+        });
+    </script>
+</body>
+</html>
