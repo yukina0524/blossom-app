@@ -1313,6 +1313,670 @@
         </section>
 
         <!-- ------------------------------------------ -->
+        <!-- 3. 検定項目（国際 / ジュニア / JSBA）       -->
+        <!-- ------------------------------------------ -->
+        <section id="section-tests" class="main-section hidden space-y-6">
+            <div class="bg-white rounded-3xl shadow-sm border-2 border-slate-200 p-4 sm:p-7 space-y-6">
+                <div class="border-b-2 border-slate-200 pb-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 flex items-center gap-2.5">
+                            <span class="px-3 py-1.5 rounded-2xl bg-amber-100 text-amber-950 border-2 border-amber-300">🏅</span>
+                            検定項目（国際スキー・ジュニア・JSBA）
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-700 mt-1.5 font-medium">
+                            各検定の種目・合格基準・受験資格・料金一覧を確認できます
+                        </p>
+                    </div>
+
+                    <!-- 検定サブタブ -->
+                    <div class="flex items-center gap-2 flex-wrap" role="tablist" aria-label="検定項目タブ切替">
+                        <button type="button" onclick="switchTestTab('intl')" data-test-tab="intl"
+                            class="test-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-600 text-white shadow-xs transition">
+                            🌍 国際スキー技術検定
+                        </button>
+                        <button type="button" onclick="switchTestTab('junior')" data-test-tab="junior"
+                            class="test-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-sky-50 border border-slate-300 transition">
+                            🧒 ジュニア検定
+                        </button>
+                        <button type="button" onclick="switchTestTab('jsba')" data-test-tab="jsba"
+                            class="test-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-sky-50 border border-slate-300 transition">
+                            🏂 JSBA検定（バッジテスト）
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 国際スキー技術検定 -->
+                <div id="test-panel-intl" class="space-y-5">
+                    <div class="rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="text-base sm:text-lg font-black text-amber-950">
+                                ★ 採点基準はすべて共通！違いは「合格点」だけです
+                            </div>
+                            <p class="text-sm sm:text-base font-bold text-slate-900">
+                                「セミ」が付いている級も種目・採点基準は同じです。<br class="hidden sm:inline" />
+                                <span class="inline-block px-2 py-0.5 rounded bg-amber-200 text-amber-950 font-black mr-1">通常：70点以上</span>
+                                <span class="inline-block px-2 py-0.5 rounded bg-sky-200 text-sky-950 font-black">セミ：60点以上</span>
+                            </p>
+                        </div>
+                        <a href="https://youtu.be/uR7onf879Fw?list=PLKKogBifIE5kxcjTTu-rpdfq7eUdAdOQ9&t=4"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-black shadow-xs transition shrink-0 self-start sm:self-center">
+                            <span>▶</span>
+                            <span>国際スキー技術検定 参考動画を見る（YouTube）</span>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- ゴールド / セミゴールド -->
+                        <div class="rounded-2xl border-2 border-amber-400 bg-amber-50/40 p-4 space-y-3">
+                            <div class="flex items-center justify-between gap-2 border-b border-amber-200 pb-2">
+                                <h3 class="text-lg font-black text-slate-950">🥇 ゴールド／セミゴールド</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2 text-xs font-black">
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950">ゴールド：70点以上</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-200 text-amber-950">セミゴールド：60点以上</span>
+                            </div>
+                            <div class="space-y-2 text-xs sm:text-sm text-slate-900">
+                                <div class="bg-white rounded-xl p-2.5 border border-amber-200 space-y-1">
+                                    <div class="font-black text-amber-950">[パラレルターン・ロング]</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>パラレル操作ができている</li>
+                                        <li>左右のターン弧のバランス及び弧の大きさが滑降状況にあっている</li>
+                                        <li>リズミカルなスキー操作ができている</li>
+                                        <li>安定したポジションでスキー操作を行っている</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-amber-200 space-y-1">
+                                    <div class="font-black text-amber-950">[パラレルターン・ショート]</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>パラレル操作ができている</li>
+                                        <li>左右のターン弧のバランス及び弧の大きさが滑走状況にあっている</li>
+                                        <li>リズミカルなスキー操作ができている</li>
+                                        <li>安定したポジションでスキー操作を行っている</li>
+                                        <li>斜面の変化に応じたスキー操作及びスピードのコントロールができている</li>
+                                        <li>積極的なスキー操作を行っている</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-amber-200 space-y-1">
+                                    <div class="font-black text-amber-950">[総合滑降]</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>2つのターン種目を行っている</li>
+                                        <li>斜面にあったターン種目の使い分けができている</li>
+                                        <li>斜面の変化に応じたスキー操作及びスピードのコントロールができている</li>
+                                        <li>安定したポジションでスキー操作を行っている</li>
+                                        <li>積極的なスキー操作を行っている</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- シルバー / セミシルバー -->
+                        <div class="rounded-2xl border-2 border-slate-400 bg-slate-50 p-4 space-y-3">
+                            <div class="flex items-center justify-between gap-2 border-b border-slate-300 pb-2">
+                                <h3 class="text-lg font-black text-slate-950">🥈 シルバー／セミシルバー</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2 text-xs font-black">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-700 text-white">シルバー：70点以上</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-900">セミシルバー：60点以上</span>
+                            </div>
+                            <div class="space-y-2 text-xs sm:text-sm text-slate-900">
+                                <div class="bg-white rounded-xl p-2.5 border border-slate-200 space-y-1">
+                                    <div class="font-black text-slate-950">[シュテムターン]</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>開きだし操作が明確である</li>
+                                        <li>開きだし引き寄せの動作が無駄なくスムーズに行われている</li>
+                                        <li>引き寄せ後の山回りが安定している</li>
+                                        <li>ターン弧が条件に合っている</li>
+                                        <li>スピードのコントロールができているか</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-slate-200 space-y-1">
+                                    <div class="font-black text-slate-950">[パラレルターン・ロング]</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>パラレル操作ができている</li>
+                                        <li>左右のターン弧のバランス及び弧の大きさが滑降状況にあっている</li>
+                                        <li>リズミカルなスキー操作ができている</li>
+                                        <li>安定したポジションでスキー操作を行っている</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-slate-200 space-y-1">
+                                    <div class="font-black text-slate-950">[パラレルターン・ショート]</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>パラレル操作ができている</li>
+                                        <li>左右のターン弧のバランス及び弧の大きさが滑走状況にあっている</li>
+                                        <li>リズミカルなスキー操作ができている</li>
+                                        <li>安定したポジションでスキー操作を行っている</li>
+                                        <li>斜面の変化に応じたスキー操作及びスピードのコントロールができている</li>
+                                        <li>積極的なスキー操作を行っている</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ブロンズ / セミブロンズ -->
+                        <div class="rounded-2xl border-2 border-orange-300 bg-orange-50/40 p-4 space-y-3">
+                            <div class="flex items-center justify-between gap-2 border-b border-orange-200 pb-2">
+                                <h3 class="text-lg font-black text-slate-950">🥉 ブロンズ／セミブロンズ</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2 text-xs font-black">
+                                <span class="px-2.5 py-1 rounded-lg bg-orange-500 text-white">ブロンズ：70点以上</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-orange-200 text-orange-950">セミブロンズ：60点以上</span>
+                            </div>
+                            <div class="space-y-2 text-xs sm:text-sm text-slate-900">
+                                <div class="bg-white rounded-xl p-2.5 border border-orange-200 space-y-1">
+                                    <div class="font-black text-orange-950">[プルークボーゲン]</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>適度なプルークを保っている</li>
+                                        <li>弧の大きさが条件に合っている</li>
+                                        <li>安定したポジションでスキー操作を行っている</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-orange-200 space-y-1">
+                                    <div class="font-black text-orange-950">[シュテムターン]</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>開きだし操作が明確である</li>
+                                        <li>引き寄せ後の山回りが安定している</li>
+                                        <li>ターン弧が条件に合っている</li>
+                                        <li>安定したポジションでスキー操作を行っている</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-orange-200 space-y-1">
+                                    <div class="font-black text-orange-950">[基礎パラレルターン]</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>パラレル操作ができている</li>
+                                        <li>左右のターン弧のバランス及び弧の大きさが滑降状況にあっている</li>
+                                        <li>リズミカルなスキー操作ができている</li>
+                                        <li>安定したポジションでスキー操作を行っている</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ジュニアスキー技術検定 -->
+                <div id="test-panel-junior" class="hidden space-y-5">
+                    <div class="rounded-2xl border-2 border-emerald-300 bg-emerald-50/70 p-4 sm:p-5 space-y-1.5">
+                        <div class="text-base sm:text-lg font-black text-emerald-950">
+                            🧒 ジュニア国際スキー技術検定（SIA公認・Jr. 6段階）
+                        </div>
+                        <p class="text-sm font-bold text-slate-900">
+                            小学生以下を対象とした国際スキー技術検定です。グリーンからゴールドまで、上達に合わせてステップアップできます。各級の種目・斜面・採点基準は以下の通りです。
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Jr. ゴールド -->
+                        <div class="rounded-2xl border-2 border-amber-400 bg-amber-50/40 p-4 space-y-3 shadow-xs">
+                            <div class="flex items-center justify-between gap-2 border-b border-amber-200 pb-2">
+                                <h3 class="text-lg font-black text-slate-950">🥇 Jr. ゴールド</h3>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-black">上級</span>
+                            </div>
+                            <div class="text-xs font-extrabold text-amber-950 bg-amber-100/80 rounded-lg px-2.5 py-1 inline-block">
+                                合格目安：70点以上／100点満点
+                            </div>
+                            <div class="space-y-2 text-xs sm:text-sm text-slate-900">
+                                <div class="bg-white rounded-xl p-2.5 border border-amber-200 space-y-1">
+                                    <div class="font-black text-amber-950">[パラレルターン・ロング]</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>パラレル操作ができている</li>
+                                        <li>左右のターン弧のバランス及び弧の大きさが滑走状況にあっている</li>
+                                        <li>スピードのコントロールができている</li>
+                                        <li>ターンの切り替え動作の運動は問わない</li>
+                                        <li>ストックの使用は問わない</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-amber-200 space-y-1">
+                                    <div class="font-black text-amber-950">[基礎パラレルターン・ショート]</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>パラレル操作ができているか</li>
+                                        <li>左右のターン弧のバランス及び弧の大きさが滑走状況にあっている</li>
+                                        <li>ゆったりとした小さなリズミカルなターン</li>
+                                        <li>スピードコントロールができている</li>
+                                        <li>ストックの使用は問わない</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-amber-200 space-y-1">
+                                    <div class="font-black text-amber-950">[総合滑降]</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>斜面全体を使用すものとする</li>
+                                        <li>リズム変化ができている</li>
+                                        <li>パラレル操作ができている</li>
+                                        <li>スピーディーなターンができている</li>
+                                        <li>安定して停止するものとする</li>
+                                        <li>ストックの使用は問わない</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jr. シルバー -->
+                        <div class="rounded-2xl border-2 border-slate-400 bg-slate-50 p-4 space-y-3 shadow-xs">
+                            <div class="flex items-center justify-between gap-2 border-b border-slate-300 pb-2">
+                                <h3 class="text-lg font-black text-slate-950">🥈 Jr. シルバー</h3>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-slate-700 text-white text-xs font-black">中上級</span>
+                            </div>
+                            <div class="text-xs font-extrabold text-slate-900 bg-slate-200/80 rounded-lg px-2.5 py-1 inline-block">
+                                合格目安：70点以上／100点満点
+                            </div>
+                            <div class="space-y-2 text-xs sm:text-sm text-slate-900">
+                                <div class="bg-white rounded-xl p-2.5 border border-slate-200 space-y-1">
+                                    <div class="font-black text-slate-950">[パラレルターン・ロング]</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>パラレル操作ができている</li>
+                                        <li>左右のターン弧のバランス及び弧の大きさが滑走状況にあっている</li>
+                                        <li>スピードのコントロールができている</li>
+                                        <li>ターンの切り替え動作の運動は問わない</li>
+                                        <li>ストックの使用は問わない</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-slate-200 space-y-1">
+                                    <div class="font-black text-slate-950">[基礎パラレルターン・ショート]</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>パラレル操作ができているか</li>
+                                        <li>左右のターン弧のバランス及び弧の大きさが滑走状況にあっている</li>
+                                        <li>ゆったりとした小さなリズミカルなターン</li>
+                                        <li>スピードコントロールができている</li>
+                                        <li>ストックの使用は問わない</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jr. ブロンズ -->
+                        <div class="rounded-2xl border-2 border-orange-300 bg-orange-50/40 p-4 space-y-3 shadow-xs">
+                            <div class="flex items-center justify-between gap-2 border-b border-orange-200 pb-2">
+                                <h3 class="text-lg font-black text-slate-950">🥉 Jr. ブロンズ</h3>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-orange-500 text-white text-xs font-black">中級</span>
+                            </div>
+                            <div class="text-xs font-extrabold text-orange-950 bg-orange-100/80 rounded-lg px-2.5 py-1 inline-block">
+                                合格目安：60点以上／100点満点
+                            </div>
+                            <div class="space-y-2 text-xs sm:text-sm text-slate-900">
+                                <div class="bg-white rounded-xl p-2.5 border border-orange-200 space-y-1">
+                                    <div class="font-black text-orange-950">採点基準</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>パラレルで操作で来ている</li>
+                                        <li>左右のターン弧のバランス及び弧の大きさが滑走状況にあっている</li>
+                                        <li>スピードのコントロールができている</li>
+                                        <li>ターンの切り替え動作の運動は問わない</li>
+                                        <li>ストックの使用は問わない</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jr. レッド -->
+                        <div class="rounded-2xl border-2 border-rose-400 bg-rose-50/40 p-4 space-y-3 shadow-xs">
+                            <div class="flex items-center justify-between gap-2 border-b border-rose-200 pb-2">
+                                <h3 class="text-lg font-black text-slate-950">❤️ Jr. レッド</h3>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-rose-500 text-white text-xs font-black">初中級</span>
+                            </div>
+                            <div class="space-y-2 text-xs sm:text-sm text-slate-900">
+                                <div class="bg-white rounded-xl p-2.5 border border-rose-200 space-y-1">
+                                    <div class="font-black text-rose-950">採点基準</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>プルークが大小することは問わない</li>
+                                        <li>明確な開きだし動作は必要としない</li>
+                                        <li>ターン弧が滑走状況にあっている</li>
+                                        <li>スピードのコントロールができている</li>
+                                        <li>ターンの切り替え動作の運動は問わない</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jr. イエロー -->
+                        <div class="rounded-2xl border-2 border-yellow-400 bg-yellow-50/50 p-4 space-y-3 shadow-xs">
+                            <div class="flex items-center justify-between gap-2 border-b border-yellow-200 pb-2">
+                                <h3 class="text-lg font-black text-slate-950">💛 Jr. イエロー</h3>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-yellow-300 text-slate-950 text-xs font-black">初級</span>
+                            </div>
+                            <div class="text-xs font-extrabold text-yellow-950 bg-yellow-100 rounded-lg px-2.5 py-1 inline-block">
+                                条件：1人でリフト乗降できること
+                            </div>
+                            <div class="space-y-2 text-xs sm:text-sm text-slate-900">
+                                <div class="bg-white rounded-xl p-2.5 border border-yellow-200 space-y-1">
+                                    <div class="font-black text-yellow-950">採点基準</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>プルークの形を保っている</li>
+                                        <li>ごく浅い弧で構わない</li>
+                                        <li>切り替え動作の運動は問わない</li>
+                                        <li>安定して停止ができる</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jr. グリーン -->
+                        <div class="rounded-2xl border-2 border-emerald-400 bg-emerald-50/50 p-4 space-y-3 shadow-xs">
+                            <div class="flex items-center justify-between gap-2 border-b border-emerald-200 pb-2">
+                                <h3 class="text-lg font-black text-slate-950">💚 Jr. グリーン</h3>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-500 text-white text-xs font-black">入門</span>
+                            </div>
+                            <div class="text-xs font-extrabold text-emerald-950 bg-emerald-100 rounded-lg px-2.5 py-1 inline-block">
+                                リフト不要（緩斜面・ベルト可）
+                            </div>
+                            <div class="space-y-2 text-xs sm:text-sm text-slate-900">
+                                <div class="bg-white rounded-xl p-2.5 border border-emerald-200 space-y-1">
+                                    <div class="font-black text-emerald-950">採点基準</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>直滑降またはプルークの滑降とする</li>
+                                        <li>安定して停止ができる</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ジュニアスキー技術検定 -->
+                <div id="test-panel-junior" class="hidden space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="rounded-2xl border-2 border-amber-400 bg-amber-50/40 p-4 space-y-2">
+                            <div class="flex items-center justify-between gap-2 border-b border-amber-200 pb-1.5">
+                                <h3 class="text-base font-black text-slate-950">Jr. ゴールド</h3>
+                                <span class="px-2 py-0.5 rounded bg-amber-200 text-amber-950 text-xs font-black">上級</span>
+                            </div>
+                            <p class="text-sm font-bold text-slate-800">中〜急斜面でのパラレルターン（ロング・ショート）</p>
+                            <p class="text-xs font-medium text-slate-600">リズム変化とスピードコントロールができ、どんな斜面でも安全に滑走できること。</p>
+                        </div>
+                        <div class="rounded-2xl border-2 border-slate-400 bg-slate-50 p-4 space-y-2">
+                            <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-1.5">
+                                <h3 class="text-base font-black text-slate-950">Jr. シルバー</h3>
+                                <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-900 text-xs font-black">中上級</span>
+                            </div>
+                            <p class="text-sm font-bold text-slate-800">中斜面での安定したパラレルターン・ロングターン</p>
+                            <p class="text-xs font-medium text-slate-600">板を平行に揃えた状態で安定した連続ターンができること。</p>
+                        </div>
+                        <div class="rounded-2xl border-2 border-orange-300 bg-orange-50/40 p-4 space-y-2">
+                            <div class="flex items-center justify-between gap-2 border-b border-orange-200 pb-1.5">
+                                <h3 class="text-base font-black text-slate-950">Jr. ブロンズ</h3>
+                                <span class="px-2 py-0.5 rounded bg-orange-200 text-orange-950 text-xs font-black">中級</span>
+                            </div>
+                            <p class="text-sm font-bold text-slate-800">緩斜面でのパラレル・シュテムターン</p>
+                            <p class="text-xs font-medium text-slate-600">ターン弧の途中で板を揃え、スムーズにスピード調整できること。</p>
+                        </div>
+                        <div class="rounded-2xl border-2 border-yellow-400 bg-yellow-50/50 p-4 space-y-2">
+                            <div class="flex items-center justify-between gap-2 border-b border-yellow-200 pb-1.5">
+                                <h3 class="text-base font-black text-slate-950">Jr. イエロー</h3>
+                                <span class="px-2 py-0.5 rounded bg-yellow-200 text-yellow-950 text-xs font-black">初級</span>
+                            </div>
+                            <p class="text-sm font-bold text-slate-800">プルークボーゲンで連続ターン＋1人でリフト乗降</p>
+                            <p class="text-xs font-medium text-slate-600">緩斜面で左右にコントロールしながら曲がって止まれること。</p>
+                        </div>
+                        <div class="rounded-2xl border-2 border-emerald-400 bg-emerald-50/50 p-4 space-y-2">
+                            <div class="flex items-center justify-between gap-2 border-b border-emerald-200 pb-1.5">
+                                <h3 class="text-base font-black text-slate-950">Jr. グリーン</h3>
+                                <span class="px-2 py-0.5 rounded bg-emerald-200 text-emerald-950 text-xs font-black">入門</span>
+                            </div>
+                            <p class="text-sm font-bold text-slate-800">緩斜面でハの字（プルーク）でまっすぐ滑って停止</p>
+                            <p class="text-xs font-medium text-slate-600">自分でハの字を作って安全にブレーキ・停止ができること。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ジュニアスキー技術検定 -->
+                <div id="test-panel-junior" class="hidden space-y-5">
+                    <div class="rounded-2xl border-2 border-emerald-300 bg-emerald-50/70 p-4 sm:p-5 space-y-1.5">
+                        <div class="text-base sm:text-lg font-black text-emerald-950">
+                            🧒 ジュニア国際スキー技術検定（SIA公認・Jr. 5段階）
+                        </div>
+                        <p class="text-sm font-bold text-slate-900">
+                            小学生以下を対象とした国際スキー技術検定です。グリーンからゴールドまで、上達に合わせてステップアップできます。各級の種目・斜面・採点基準は以下の通りです。
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Jr. ゴールド -->
+                        <div class="rounded-2xl border-2 border-amber-400 bg-amber-50/40 p-4 space-y-3 shadow-xs">
+                            <div class="flex items-center justify-between gap-2 border-b border-amber-200 pb-2">
+                                <h3 class="text-lg font-black text-slate-950">🥇 Jr. ゴールド</h3>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-black">上級</span>
+                            </div>
+                            <div class="text-xs font-extrabold text-amber-950 bg-amber-100/80 rounded-lg px-2.5 py-1 inline-block">
+                                合格目安：70点以上／100点満点
+                            </div>
+                            <div class="space-y-2 text-xs sm:text-sm text-slate-900">
+                                <div class="bg-white rounded-xl p-2.5 border border-amber-200 space-y-1">
+                                    <div class="font-black text-amber-950">[パラレルターン・ロング]</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>パラレル操作ができている</li>
+                                        <li>左右のターン弧のバランス及び弧の大きさが滑走状況にあっている</li>
+                                        <li>スピードのコントロールができている</li>
+                                        <li>ターンの切り替え動作の運動は問わない</li>
+                                        <li>ストックの使用は問わない</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-amber-200 space-y-1">
+                                    <div class="font-black text-amber-950">[基礎パラレルターン・ショート]</div>
+                                    <ul class="list-disc pl-4 space-y-0.5 font-medium">
+                                        <li>パラレル操作ができているか</li>
+                                        <li>左右のターン弧のバランス及び弧の大きさが滑走状況にあっている</li>
+                                        <li>ゆったりとした小さなリズミカルなターン</li>
+                                        <li>スピードコントロールができている</li>
+                                        <li>ストックの使用は問わない</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-amber-200 space-y-1">
+                                    <div class="font-black text-amber-950">[総合滑降]</div>
+                                    <p class="font-medium text-slate-600">（続きがあれば送ってください）</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jr. シルバー -->
+                        <div class="rounded-2xl border-2 border-slate-400 bg-slate-50 p-4 space-y-3 shadow-xs">
+                            <div class="flex items-center justify-between gap-2 border-b border-slate-300 pb-2">
+                                <h3 class="text-lg font-black text-slate-950">🥈 Jr. シルバー</h3>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-slate-700 text-white text-xs font-black">中上級</span>
+                            </div>
+                            <div class="text-xs font-extrabold text-slate-900 bg-slate-200/80 rounded-lg px-2.5 py-1 inline-block">
+                                合格目安：70点以上／100点満点
+                            </div>
+                            <div class="space-y-2 text-xs sm:text-sm text-slate-900">
+                                <div class="bg-white rounded-xl p-2.5 border border-slate-200">
+                                    <div class="font-black text-slate-950">① パラレルターン ロング（中斜面）</div>
+                                    <p class="font-medium mt-0.5">板を平行に揃えた状態でスムーズな荷重移動を行い、安定した連続ターン。</p>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-slate-200">
+                                    <div class="font-black text-slate-950">② シュテムターン または パラレルターン（中斜面）</div>
+                                    <p class="font-medium mt-0.5">方向づけとスピード調整を確実に行い、滑らかな連続ターンで中斜面を下る。</p>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-slate-200">
+                                    <div class="font-black text-slate-950">③ 採点・評価ポイント</div>
+                                    <p class="font-medium mt-0.5">両スキーの平行性、谷足（外足）への確実な荷重、安定した上体と目線。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jr. ブロンズ -->
+                        <div class="rounded-2xl border-2 border-orange-300 bg-orange-50/40 p-4 space-y-3 shadow-xs">
+                            <div class="flex items-center justify-between gap-2 border-b border-orange-200 pb-2">
+                                <h3 class="text-lg font-black text-slate-950">🥉 Jr. ブロンズ</h3>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-orange-500 text-white text-xs font-black">中級</span>
+                            </div>
+                            <div class="text-xs font-extrabold text-orange-950 bg-orange-100/80 rounded-lg px-2.5 py-1 inline-block">
+                                合格目安：60点以上／100点満点
+                            </div>
+                            <div class="space-y-2 text-xs sm:text-sm text-slate-900">
+                                <div class="bg-white rounded-xl p-2.5 border border-orange-200">
+                                    <div class="font-black text-orange-950">① シュテムターン（緩〜中斜面）</div>
+                                    <p class="font-medium mt-0.5">プルークからの踏み替えや開き出しで板を揃え、スムーズな連続ターン。</p>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-orange-200">
+                                    <div class="font-black text-orange-950">② プルークボーゲン（緩斜面）</div>
+                                    <p class="font-medium mt-0.5">左右均等にハの字を保ち、スピードをコントロールしながら安定した連続ターン。</p>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-orange-200">
+                                    <div class="font-black text-orange-950">③ 採点・評価ポイント</div>
+                                    <p class="font-medium mt-0.5">ターン弧の途中で板を揃える意識、適切なスピード制御、安全な停止。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jr. イエロー -->
+                        <div class="rounded-2xl border-2 border-yellow-400 bg-yellow-50/50 p-4 space-y-3 shadow-xs">
+                            <div class="flex items-center justify-between gap-2 border-b border-yellow-200 pb-2">
+                                <h3 class="text-lg font-black text-slate-950">💛 Jr. イエロー</h3>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-yellow-300 text-slate-950 text-xs font-black">初級</span>
+                            </div>
+                            <div class="text-xs font-extrabold text-yellow-950 bg-yellow-100 rounded-lg px-2.5 py-1 inline-block">
+                                条件：1人でリフト乗降できること
+                            </div>
+                            <div class="space-y-2 text-xs sm:text-sm text-slate-900">
+                                <div class="bg-white rounded-xl p-2.5 border border-yellow-200">
+                                    <div class="font-black text-yellow-950">① プルークボーゲン連続ターン（緩斜面）</div>
+                                    <p class="font-medium mt-0.5">ハの字のスタンスで左右にコントロールしながら連続して曲がる。</p>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-yellow-200">
+                                    <div class="font-black text-yellow-950">② 指定位置での停止</div>
+                                    <p class="font-medium mt-0.5">目印や先生の指示した場所で、安全にブレーキをかけて確実に止まれる。</p>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-yellow-200">
+                                    <div class="font-black text-yellow-950">③ 採点・評価ポイント</div>
+                                    <p class="font-medium mt-0.5">基本姿勢（ひざを曲げる）、外足への体重移動、リフトの安全な乗降。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jr. グリーン -->
+                        <div class="rounded-2xl border-2 border-emerald-400 bg-emerald-50/50 p-4 space-y-3 shadow-xs">
+                            <div class="flex items-center justify-between gap-2 border-b border-emerald-200 pb-2">
+                                <h3 class="text-lg font-black text-slate-950">💚 Jr. グリーン</h3>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-500 text-white text-xs font-black">入門</span>
+                            </div>
+                            <div class="text-xs font-extrabold text-emerald-950 bg-emerald-100 rounded-lg px-2.5 py-1 inline-block">
+                                リフト不要（緩斜面・ベルト可）
+                            </div>
+                            <div class="space-y-2 text-xs sm:text-sm text-slate-900">
+                                <div class="bg-white rounded-xl p-2.5 border border-emerald-200">
+                                    <div class="font-black text-emerald-950">① プルーク（ハの字）直滑降から停止</div>
+                                    <p class="font-medium mt-0.5">緩斜面で自分でハの字を作り、まっすぐ滑って安全にブレーキ・停止する。</p>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-emerald-200">
+                                    <div class="font-black text-emerald-950">② 基本姿勢の維持</div>
+                                    <p class="font-medium mt-0.5">板の上にバランスよく立ち、前を見て滑ることができる。</p>
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-emerald-200">
+                                    <div class="font-black text-emerald-950">③ 採点・評価ポイント</div>
+                                    <p class="font-medium mt-0.5">怖がらずに前を向く姿勢、自分の力でハの字を広げて止まる動作。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JSBA検定（バッジテスト） -->
+                <div id="test-panel-jsba" class="hidden space-y-5">
+                    <div class="rounded-2xl border-2 border-teal-200 bg-teal-50/60 p-4 text-sm font-bold text-teal-950">
+                        公認・認定スクールで実施され、級によって課題・斜面指定および受験資格が変わります。
+                    </div>
+
+                    <!-- 種目カード -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="rounded-2xl border-2 border-teal-400 bg-white p-4 space-y-2.5 shadow-xs">
+                            <div class="flex items-center justify-between gap-2 border-b border-teal-100 pb-2">
+                                <h3 class="text-lg font-black text-slate-950">1級</h3>
+                                <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-950 text-xs font-black">2級合格・会員登録必須</span>
+                            </div>
+                            <ul class="text-sm font-bold text-slate-900 space-y-1 list-disc pl-5">
+                                <li>フリーライディング（中急斜面）</li>
+                                <li>ベーシックカーブ ロング（中斜面・4回転目安）</li>
+                                <li>カービングターン ショート（中斜面）</li>
+                            </ul>
+                            <div class="pt-2 border-t border-slate-100 text-xs font-extrabold text-teal-900">
+                                受験料（会員）：2,750円／非会員：—<br />
+                                公認料（合格後）：3,300円（税込）
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl border-2 border-sky-400 bg-white p-4 space-y-2.5 shadow-xs">
+                            <div class="flex items-center justify-between gap-2 border-b border-sky-100 pb-2">
+                                <h3 class="text-lg font-black text-slate-950">2級</h3>
+                                <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-950 text-xs font-black">JSBA会員登録必須</span>
+                            </div>
+                            <ul class="text-sm font-bold text-slate-900 space-y-1 list-disc pl-5">
+                                <li>フリーライディング（中急斜面）</li>
+                                <li>ベーシックカーブ ロング（中斜面・4〜5回転目安）</li>
+                                <li>カービングターン ショート（中斜面）</li>
+                            </ul>
+                            <div class="pt-2 border-t border-slate-100 text-xs font-extrabold text-sky-900">
+                                受験料（会員）：2,750円／非会員：—<br />
+                                公認料（合格後）：3,300円（税込）
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl border-2 border-indigo-300 bg-white p-4 space-y-2.5 shadow-xs">
+                            <div class="flex items-center justify-between gap-2 border-b border-indigo-100 pb-2">
+                                <h3 class="text-lg font-black text-slate-950">3〜5級</h3>
+                                <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-950 text-xs font-black">非会員でも受験可</span>
+                            </div>
+                            <ul class="text-sm font-bold text-slate-900 space-y-1 list-disc pl-5">
+                                <li>連続ターン（緩斜面〜）</li>
+                                <li>停止動作（5級はノーズドロップから停止など）</li>
+                                <li>講習内判定あり</li>
+                            </ul>
+                            <div class="pt-2 border-t border-slate-100 text-xs font-extrabold text-indigo-900">
+                                3級：会員1,650円／非会員2,200円（公認料1,100円）<br />
+                                4・5級：会員1,100円／非会員1,650円（公認料1,100円）
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 料金一覧表 -->
+                    <div class="space-y-2">
+                        <h3 class="text-base sm:text-lg font-black text-slate-950">『バッジテストの受験料』</h3>
+                        <div class="overflow-x-auto rounded-2xl border-2 border-teal-500 bg-white">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead class="bg-teal-600 text-white font-black">
+                                    <tr>
+                                        <th class="p-3 border border-teal-700">受験級</th>
+                                        <th class="p-3 border border-teal-700">受験料（会員）</th>
+                                        <th class="p-3 border border-teal-700">受験料（非会員）</th>
+                                        <th class="p-3 border border-teal-700">公認料（合格後にかかります）</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-teal-100 font-bold text-slate-900">
+                                    <tr class="bg-teal-50/40">
+                                        <td class="p-3 font-black border border-teal-100">1級</td>
+                                        <td class="p-3 border border-teal-100">2,750円(税込)</td>
+                                        <td class="p-3 border border-teal-100">—</td>
+                                        <td class="p-3 border border-teal-100">3,300円(税込)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-black border border-teal-100">2級</td>
+                                        <td class="p-3 border border-teal-100">2,750円(税込)</td>
+                                        <td class="p-3 border border-teal-100">—</td>
+                                        <td class="p-3 border border-teal-100">3,300円(税込)</td>
+                                    </tr>
+                                    <tr class="bg-teal-50/40">
+                                        <td class="p-3 font-black border border-teal-100">3級</td>
+                                        <td class="p-3 border border-teal-100">1,650円(税込)</td>
+                                        <td class="p-3 border border-teal-100">2,200円(税込)</td>
+                                        <td class="p-3 border border-teal-100">1,100円(税込)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-black border border-teal-100">4級</td>
+                                        <td class="p-3 border border-teal-100">1,100円(税込)</td>
+                                        <td class="p-3 border border-teal-100">1,650円(税込)</td>
+                                        <td class="p-3 border border-teal-100">1,100円(税込)</td>
+                                    </tr>
+                                    <tr class="bg-teal-50/40">
+                                        <td class="p-3 font-black border border-teal-100">5級</td>
+                                        <td class="p-3 border border-teal-100">1,100円(税込)</td>
+                                        <td class="p-3 border border-teal-100">1,650円(税込)</td>
+                                        <td class="p-3 border border-teal-100">1,100円(税込)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------ -->
         <!-- 3.5 SIA（アルペンスキー・レベルⅠ〜Ⅳ）     -->
         <!-- ------------------------------------------ -->
         <section id="section-sia" class="main-section hidden space-y-6">
@@ -1489,6 +2153,52 @@
         </section>
 
         <!-- ------------------------------------------ -->
+        <!-- 3.8 マニュアル（指導要領・業務マニュアル）   -->
+        <!-- ------------------------------------------ -->
+        <section id="section-manuals" class="main-section hidden space-y-6">
+            <div class="bg-white rounded-3xl shadow-sm border-2 border-slate-200 p-4 sm:p-7 space-y-6">
+                <div class="border-b-2 border-slate-200 pb-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 flex items-center gap-2.5">
+                            <span class="px-3 py-1.5 rounded-2xl bg-indigo-100 text-indigo-950 border-2 border-indigo-300">📖</span>
+                            マニュアル（指導要領・業務マニュアル）
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-700 mt-1.5 font-medium">
+                            スキー・スノーボードの各班指導法、受付業務・勤務日報・レジ返金のマニュアルを確認できます
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button type="button" id="manual-group-lesson" onclick="switchManualGroup('lesson')"
+                            class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-indigo-700 text-white shadow-xs transition">
+                            🎿 レッスン指導法
+                        </button>
+                        <button type="button" id="manual-group-operations" onclick="switchManualGroup('operations')"
+                            class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-indigo-50 border border-slate-300 transition">
+                            🏢 業務・受付マニュアル
+                        </button>
+                    </div>
+                </div>
+
+                <!-- レッスン指導法サブタブ（スキー / ボード） -->
+                <div id="lesson-manual-subtabs" class="flex items-center gap-2 flex-wrap">
+                    <button type="button" id="lesson-sport-ski" onclick="switchLessonSportTab('ski')"
+                        class="px-4 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-sky-700 text-white shadow-xs transition flex items-center gap-1.5">
+                        <span>🎿</span><span>スキー指導法（A・B・C班）</span>
+                    </button>
+                    <button type="button" id="lesson-sport-board" onclick="switchLessonSportTab('board')"
+                        class="px-4 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-slate-100 text-slate-900 hover:bg-indigo-50 border border-slate-300 transition flex items-center gap-1.5">
+                        <span>🏂</span><span>ボード指導法（A・B班）</span>
+                    </button>
+                </div>
+
+                <!-- マニュアルカード描画エリア -->
+                <div id="manual-cards-container" class="space-y-6">
+                    <!-- JSで描画 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------ -->
         <!-- 4. 英語（レッスン英語フレーズ・単語集）     -->
         <!-- ------------------------------------------ -->
         <section id="section-english" class="main-section hidden space-y-6">
@@ -1558,6 +2268,13 @@
                 </div>
                 <div id="english-show-kana" class="text-lg sm:text-2xl font-bold text-purple-700">
                     ストップ
+                </div>
+                <div class="pt-1">
+                    <button type="button" onclick="speakEnglishShowCard()"
+                        class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-amber-500 text-base sm:text-lg font-black shadow-sm transition active:scale-95">
+                        <span>🔊</span>
+                        <span>音声を聞く</span>
+                    </button>
                 </div>
                 <div id="english-show-ja" class="text-2xl sm:text-3xl font-extrabold text-slate-700 pt-2 border-t-2 border-slate-200">
                     止まってください
@@ -1755,6 +2472,31 @@
                             detail: '例「C班の方こちらになります」※笑顔で！\nこの時点で上下の班と連携をとっておく。'
                         },
                         {
+                            step: '2. ブーツ/服装/体調チェック',
+                            item: '・ブーツの締めつけ具合\n・パンツの裾確認（ポケットを締める／裾の巻き込み防止）\n・ソックスの弛み・ヨレ確認、トイレ確認',
+                            detail: 'ブーツの隙間に自分の人差し指が入らないくらい。締めた後子供に確認し、体調・リフト券（トンネル券含む）も確認する。'
+                        },
+                        {
+                            step: '3. 保護者の方へ連絡',
+                            item: '・終了時間の10分前に来て頂くよう案内\n・レッスン場所、見学される方への注意事項、自己紹介',
+                            detail: '大きな声で解散時間を伝える。トンネル（ベルト）使用時はその旨も案内。'
+                        },
+                        {
+                            step: '4. 体操・基本確認',
+                            item: '・整列・自己紹介・準備体操（足首・膝・股関節をほぐす）\n・3つのお約束（①ストックは振り回さない ②トイレは教えてね ③危険な場所へ行かない）\n・フラットな斜面でプルークのスタンスと停止動作の再確認',
+                            detail: '前班からの習熟差があるため、全員が安全に止まれるか最初に必ずチェックする。'
+                        },
+                        {
+                            step: '5. プルークボーゲン導入（方向づけ）',
+                            item: '・斜滑降（斜めに滑る）で外足荷重の感覚をつかむ\n・外足にしっかり体重を乗せ、内足を軽くしてスキーを回旋させる\n・目線は進行方向へ向ける（足元を見ない）',
+                            detail: '「曲がりたい方の反対の足（外足）をギュッと押すよ！」など分かりやすい声かけと手本を見せる。'
+                        },
+                        {
+                            step: '6. 連続ターン・ベルト/緩斜面滑走',
+                            item: '・大きな緩やかな弧で左右交互に連続ターン\n・コーンや目印を使って「ここで曲がる・ここで止まる」の練習\n・スピードが上がりすぎないようハの字の開き幅でコントロール',
+                            detail: '※20〜40分に1回目安で休憩。列の最後尾まで目が届くよう安全位置で指導する。'
+                        },
+                        {
                             step: '7. 解散',
                             item: '・一列に並ばせる → あいさつ「ありがとうございました」\n・ゼッケン回収（保護者の方がいる子供のみ）\n・コメント（次のクラス、今日の出来具合）',
                             detail: 'Dクラス案内時は「自力でのリフト乗降り（補助なし）とリフト券購入が必要」と説明。リフト練習希望の場合はプライベート・貸切レッスンを案内する。'
@@ -1816,6 +2558,12 @@
 □ ホワイトボードの確認、入力（別紙説明有）
 □ 用意するもの：レッスン申込書／メモ、リフト券メモ／ボールペン／班分け表と同意書／掲示板など／kids名札とマジックペン
 □ 受付周り整理、掃除、アルコール消毒
+□ 電話対応・当日予約入力（必ず2名でダブルチェック）
+
+【日中（8:00 ～ 13:30）】
+□ 各部開始15分前に受付締切 → 申込書をスキー・ボード別／班別に集計
+□ ホワイトボードへ人数・担当インストラクターを記入・共有
+□ キャンセル・変更が出た場合は速やかにWeb予約管理画面とホワイトボードを更新
 
 【夕方（13：30～15：00）】
 □ レッスン申込書をスキー・ボードでそれぞれ番号順に並べる
@@ -1828,7 +2576,8 @@
 □ クレジットの日計を出す（黒い端末にて 集計→全取引→日計）
 □ Web予約の与信確定（キャンセル分を再度確認 → 一括確定 → 印刷）
 □ 事務所に提出（提出物：金庫・レッスン申込書・Web予約与信確定表(1枚)・クレジット日計(2枚)）
-□ 売上集計を行う`
+□ 売上集計を行う
+□ 翌日の申込書・ゼッケン・掲示物の補充とPCシャットダウン`
                 },
                 {
                     title: '勤務日報マニュアル（当日用入力方法・受付専用）',
@@ -1841,7 +2590,12 @@
 ・日報は左側がスキーレッスン、右側がボードレッスンに分かれているので注意
 ・左のマスに文字（レベル、プラ、貸切、フリー、研修など…）
 ・右のマスにレッスンをした人数（必ず半角数字で）
-・研修に入った人は、“A研”と入力`
+・研修に入った人は、“A研”と入力
+
+【入力時の注意点】
+・入力漏れ・人数違いがないか、最後にホワイトボードと申込書枚数を照合する
+・プライベート（プラ）・貸切は担当スタッフ名と生徒人数を正確に入力する
+・間違えて数式セルを消してしまった場合は、すぐに「元に戻す（Ctrl+Z）」を押すか常勤スタッフへ報告する`
                 },
                 {
                     title: 'レジ返金マニュアル（現金・クレジット・コード決済）',
@@ -1856,60 +2610,156 @@
 1. スマレジの下部のタブで「取引履歴」を選択する
 2. 当日の「月」を選択 → 「日」付を選択
 3. レシートの時間を照らし合わせて取引を選択する
-4. 商品など内容を確認して、下までスクロールして「キャンセル」を押す`
+4. 商品など内容を確認して、下までスクロールして「キャンセル」を押す
+
+【〇 決済方法別の注意】
+・現金：スマレジ取消後、ドロアーから金額をお客様へお返しし、申込書控えに「返金済」とサインを記入
+・クレジット／電子マネー：スマレジ取消後、必ず決済端末側でも取消（返品）処理を行い、控レシートを保管
+・コード決済（PayPay等）：スマレジ取消後、管理画面・端末側で返金完了を確認する`
                 }
             ]
         };
 
         /**
-         * トースト通知を表示する
+         * 特大英語カードの英文を音声で読み上げる（Web Speech API）
          */
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            if (!container) return;
+        function speakEnglishShowCard() {
+            const item = currentEnglishShowList[currentEnglishShowIndex];
+            if (!item || !item.en) return;
 
-            const colors = {
-                success: 'bg-emerald-600 text-white border-emerald-700',
-                warn: 'bg-amber-400 text-slate-950 border-amber-600',
-                info: 'bg-slate-800 text-white border-slate-900'
-            };
-
-            const toast = document.createElement('div');
-            toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border-2 shadow-lg text-xs sm:text-sm font-black transition-opacity duration-300 ${colors[type] || colors.info}`;
-            toast.textContent = message;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                setTimeout(() => toast.remove(), 300);
-            }, 2600);
-        }
-
-        /**
-         * 文字サイズモードを切り替える（normal / large / xlarge）
-         */
-        function setFontSizeMode(mode) {
-            const validModes = ['normal', 'large', 'xlarge'];
-            const target = validModes.includes(mode) ? mode : 'large';
-            document.documentElement.setAttribute('data-font-size', target);
-
-            try {
-                localStorage.setItem('blossom_font_size_mode', target);
-            } catch (e) {
-                // ストレージ利用不可時は無視
+            if (!('speechSynthesis' in window)) {
+                showToast('このブラウザは音声読み上げに対応していません', 'warn');
+                return;
             }
 
+            try {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(item.en);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            } catch (e) {
+                showToast('音声の再生に失敗しました', 'warn');
+            }
+        }
+
+        // ==========================================
+        // 共通ユーティリティ（文字サイズ・トースト）
+        // ==========================================
+        function setFontSizeMode(mode) {
+            const validModes = ['normal', 'large', 'xlarge'];
+            const nextMode = validModes.includes(mode) ? mode : 'large';
+            document.documentElement.setAttribute('data-font-size', nextMode);
+            try {
+                localStorage.setItem('blossom_font_size_mode', nextMode);
+            } catch (e) {
+                // 無視
+            }
             document.querySelectorAll('.font-size-btn').forEach((btn) => {
-                const isActive = btn.getAttribute('data-font-btn') === target;
+                const isActive = btn.getAttribute('data-font-btn') === nextMode;
                 btn.className = isActive
                     ? 'font-size-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-sky-500 text-slate-950 shadow transition'
                     : 'font-size-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-200 hover:bg-slate-700 transition';
             });
         }
 
-        /**
-         * 常勤スケジュール閲覧パスワード（兼・編集モードパスワード）を取得する
-         */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const colorClass = type === 'warn'
+                ? 'bg-amber-500 text-slate-950 border-amber-700'
+                : (type === 'error'
+                    ? 'bg-rose-600 text-white border-rose-800'
+                    : 'bg-slate-900 text-white border-sky-500');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border-2 shadow-xl text-sm font-extrabold transition-all duration-300 ${colorClass}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ==========================================
+        // メインタブ・サブタブ切替
+        // ==========================================
+        function switchMainSection(sectionKey) {
+            activeMainSection = sectionKey;
+            document.querySelectorAll('.main-section').forEach((sec) => {
+                sec.classList.toggle('hidden', sec.id !== `section-${sectionKey}`);
+            });
+            document.querySelectorAll('.main-nav-btn').forEach((btn) => {
+                const isActive = btn.getAttribute('data-section-tab') === sectionKey;
+                btn.className = isActive
+                    ? 'main-nav-btn flex-1 min-w-[120px] px-3 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-sky-700 text-white shadow-sm border-2 border-sky-800 transition flex items-center justify-center gap-1.5 shrink-0'
+                    : 'main-nav-btn flex-1 min-w-[120px] px-3 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-slate-100 text-slate-900 hover:bg-sky-50 border-2 border-slate-200 transition flex items-center justify-center gap-1.5 shrink-0';
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchEnrollmentTab(tabKey) {
+            document.querySelectorAll('.enroll-tab-btn').forEach((btn) => {
+                const isActive = btn.getAttribute('data-enroll-tab') === tabKey;
+                btn.className = isActive
+                    ? 'enroll-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-700 text-white shadow-xs transition'
+                    : 'enroll-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-teal-50 border border-slate-300 transition';
+            });
+            const panels = ['whiteboard', 'telemark', 'private'];
+            panels.forEach((key) => {
+                const el = document.getElementById(`enroll-panel-${key}`);
+                if (!el) return;
+                el.classList.toggle('hidden', tabKey !== 'all' && tabKey !== key);
+            });
+        }
+
+        function reloadSingleEnrollmentSheet(iframeId) {
+            const iframe = document.getElementById(iframeId);
+            if (!iframe) return;
+            const base = iframe.getAttribute('data-sheet-preview-src') || iframe.src;
+            iframe.src = base;
+            showToast('シートを再読み込みしました');
+        }
+
+        function reloadEnrollmentSheets() {
+            ['enroll-iframe-whiteboard', 'enroll-iframe-telemark', 'enroll-iframe-private'].forEach((id) => {
+                const iframe = document.getElementById(id);
+                if (iframe) {
+                    const base = iframe.getAttribute('data-sheet-preview-src') || iframe.src;
+                    iframe.src = base;
+                }
+            });
+            showToast('すべての入校状況シートを更新しました');
+        }
+
+        function switchInfoSubtab(tabKey) {
+            document.querySelectorAll('.info-subtab-btn').forEach((btn) => {
+                const isActive = btn.getAttribute('data-info-tab') === tabKey;
+                btn.className = isActive
+                    ? 'info-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-700 text-white shadow-xs transition'
+                    : 'info-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-sky-50 border border-slate-300 transition';
+            });
+            document.querySelectorAll('.info-subpanel').forEach((panel) => {
+                panel.classList.toggle('hidden', panel.id !== `info-panel-${tabKey}`);
+            });
+        }
+
+        function switchTestTab(tabKey) {
+            document.querySelectorAll('.test-tab-btn').forEach((btn) => {
+                const isActive = btn.getAttribute('data-test-tab') === tabKey;
+                btn.className = isActive
+                    ? 'test-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-600 text-white shadow-xs transition'
+                    : 'test-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-sky-50 border border-slate-300 transition';
+            });
+            ['intl', 'junior', 'jsba'].forEach((key) => {
+                const panel = document.getElementById(`test-panel-${key}`);
+                if (panel) panel.classList.toggle('hidden', key !== tabKey);
+            });
+        }
+
+        // ==========================================
+        // 編集モード・常勤スケジュール認証・GAS設定
+        // ==========================================
         function getShiftSchedulePassword() {
             try {
                 return localStorage.getItem(SHIFT_SCHEDULE_PASS_KEY) || DEFAULT_SHIFT_SCHEDULE_PASS;
@@ -1918,73 +2768,22 @@
             }
         }
 
-        /**
-         * 常勤スケジュール閲覧パスワードを保存する
-         */
         function saveShiftSchedulePassword() {
             const input = document.getElementById('shift-schedule-new-password');
-            const newPass = (input?.value || '').trim();
-            if (!newPass) {
+            const nextPass = input ? input.value.trim() : '';
+            if (!nextPass) {
                 showToast('新しいパスワードを入力してください', 'warn');
                 return;
             }
             try {
-                localStorage.setItem(SHIFT_SCHEDULE_PASS_KEY, newPass);
-                if (input) input.value = '';
-                showToast('パスワードを更新しました', 'success');
+                localStorage.setItem(SHIFT_SCHEDULE_PASS_KEY, nextPass);
             } catch (e) {
-                showToast('パスワードの保存に失敗しました', 'warn');
+                // 無視
             }
+            if (input) input.value = '';
+            showToast('パスワードを保存しました');
         }
 
-        /**
-         * 常勤スケジュール表示UIのロック状態を同期する
-         */
-        function syncShiftScheduleUi() {
-            const lockPanel = document.getElementById('shift-schedule-lock-panel');
-            const sheetPanel = document.getElementById('shift-schedule-sheet-panel');
-            const unlockedActions = document.getElementById('shift-schedule-unlocked-actions');
-            const passConfig = document.getElementById('shift-schedule-password-config');
-
-            if (lockPanel) lockPanel.classList.toggle('hidden', isShiftScheduleUnlocked);
-            if (sheetPanel) sheetPanel.classList.toggle('hidden', !isShiftScheduleUnlocked);
-            if (unlockedActions) {
-                unlockedActions.classList.toggle('hidden', !isShiftScheduleUnlocked);
-                unlockedActions.classList.toggle('flex', isShiftScheduleUnlocked);
-            }
-            if (passConfig) passConfig.classList.toggle('hidden', !isEditMode);
-        }
-
-        /**
-         * 常勤スケジュールをパスワード認証で解除して表示する
-         */
-        function unlockShiftSchedule() {
-            const input = document.getElementById('shift-schedule-password-input');
-            const msgEl = document.getElementById('shift-schedule-auth-message');
-            const entered = (input?.value || '').trim();
-            const expected = getShiftSchedulePassword();
-
-            if (!entered) {
-                if (msgEl) msgEl.textContent = 'パスワードを入力してください。';
-                return;
-            }
-
-            if (entered === expected) {
-                isShiftScheduleUnlocked = true;
-                if (input) input.value = '';
-                if (msgEl) msgEl.textContent = '';
-                syncShiftScheduleUi();
-                reloadShiftScheduleSheet();
-                showToast('スケジュールを表示しました', 'success');
-            } else {
-                if (msgEl) msgEl.textContent = 'パスワードが一致しません。';
-                showToast('パスワードが一致しません', 'warn');
-            }
-        }
-
-        /**
-         * GAS Webhook URLを取得する
-         */
         function getShiftGasWebhookUrl() {
             try {
                 return localStorage.getItem(SHIFT_GAS_WEBHOOK_KEY) || DEFAULT_SHIFT_GAS_WEBHOOK_URL;
@@ -1993,280 +2792,201 @@
             }
         }
 
-        /**
-         * GAS Webhook URLを保存する
-         */
         function saveShiftGasWebhookUrl() {
             const input = document.getElementById('shift-gas-webhook-input');
-            const url = (input?.value || '').trim();
+            const url = input ? input.value.trim() : '';
             try {
                 localStorage.setItem(SHIFT_GAS_WEBHOOK_KEY, url);
-                showToast('GASウェブアプリURLを保存しました', 'success');
             } catch (e) {
-                showToast('URLの保存に失敗しました', 'warn');
+                // 無視
             }
+            showToast('GAS Webhook URLを保存しました');
         }
 
-        /**
-         * GAS Webhook URL設定欄の表示を同期する
-         */
         function syncShiftGasWebhookUi() {
-            const configBox = document.getElementById('shift-gas-webhook-config');
             const input = document.getElementById('shift-gas-webhook-input');
-            if (configBox) configBox.classList.toggle('hidden', !isEditMode);
             if (input) input.value = getShiftGasWebhookUrl();
         }
 
-        /**
-         * マニュアル編集モードを切り替える（ONにするときはパスワード認証を表示）
-         */
+        function syncShiftScheduleUi() {
+            const lockPanel = document.getElementById('shift-schedule-lock-panel');
+            const sheetPanel = document.getElementById('shift-schedule-sheet-panel');
+            const actions = document.getElementById('shift-schedule-unlocked-actions');
+            const iframe1 = document.getElementById('shift-schedule-iframe-1');
+            const iframe2 = document.getElementById('shift-schedule-iframe-2');
+
+            if (isShiftScheduleUnlocked) {
+                if (lockPanel) lockPanel.classList.add('hidden');
+                if (sheetPanel) sheetPanel.classList.remove('hidden');
+                if (actions) {
+                    actions.classList.remove('hidden');
+                    actions.classList.add('flex');
+                }
+                if (iframe1 && iframe1.src === 'about:blank') {
+                    iframe1.src = iframe1.getAttribute('data-sheet-preview-src');
+                }
+                if (iframe2 && iframe2.src === 'about:blank') {
+                    iframe2.src = iframe2.getAttribute('data-sheet-preview-src');
+                }
+            } else {
+                if (lockPanel) lockPanel.classList.remove('hidden');
+                if (sheetPanel) sheetPanel.classList.add('hidden');
+                if (actions) {
+                    actions.classList.add('hidden');
+                    actions.classList.remove('flex');
+                }
+                if (iframe1) iframe1.src = 'about:blank';
+                if (iframe2) iframe2.src = 'about:blank';
+            }
+        }
+
+        function unlockShiftSchedule() {
+            const input = document.getElementById('shift-schedule-password-input');
+            const msg = document.getElementById('shift-schedule-auth-message');
+            const val = input ? input.value.trim() : '';
+            if (val === getShiftSchedulePassword()) {
+                isShiftScheduleUnlocked = true;
+                if (msg) msg.textContent = '';
+                if (input) input.value = '';
+                syncShiftScheduleUi();
+                showToast('常勤スケジュールを表示しました');
+            } else {
+                if (msg) msg.textContent = 'パスワードが一致しません。';
+            }
+        }
+
+        function lockShiftSchedule() {
+            isShiftScheduleUnlocked = false;
+            syncShiftScheduleUi();
+            showToast('常勤スケジュールをロックしました');
+        }
+
+        function reloadShiftScheduleSheet() {
+            const iframe1 = document.getElementById('shift-schedule-iframe-1');
+            const iframe2 = document.getElementById('shift-schedule-iframe-2');
+            if (iframe1) iframe1.src = iframe1.getAttribute('data-sheet-preview-src');
+            if (iframe2) iframe2.src = iframe2.getAttribute('data-sheet-preview-src');
+            showToast('2つのスケジュールを再読み込みしました');
+        }
+
         function toggleEditMode() {
             if (isEditMode) {
                 isEditMode = false;
                 applyEditModeUi();
-                showToast('編集モードをOFFにしました', 'info');
-                return;
+                showToast('編集モードをOFFにしました');
+            } else {
+                const modal = document.getElementById('edit-mode-auth-modal');
+                const input = document.getElementById('edit-mode-password-input');
+                const msg = document.getElementById('edit-mode-auth-message');
+                if (msg) msg.textContent = '';
+                if (input) input.value = '';
+                if (modal) modal.classList.remove('hidden');
+                if (input) setTimeout(() => input.focus(), 50);
             }
-            openEditModeAuthModal();
         }
 
-        /**
-         * 編集モードのUI表示を同期する
-         */
-        function applyEditModeUi() {
-            const btn = document.getElementById('edit-mode-toggle');
-            const label = document.getElementById('edit-mode-label');
-
-            if (btn) {
-                btn.className = isEditMode
-                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 border-2 border-emerald-600 shadow transition flex items-center gap-1.5'
-                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-amber-500 shadow transition flex items-center gap-1.5';
-            }
-            if (label) {
-                label.textContent = `編集モード：${isEditMode ? 'ON' : 'OFF'}`;
-            }
-
-            syncShiftScheduleUi();
-            syncShiftGasWebhookUi();
-            renderManualCards();
-        }
-
-        /**
-         * 編集モード用パスワード認証モーダルを開く
-         */
-        function openEditModeAuthModal() {
-            const modal = document.getElementById('edit-mode-auth-modal');
-            const input = document.getElementById('edit-mode-password-input');
-            const msgEl = document.getElementById('edit-mode-auth-message');
-            if (msgEl) msgEl.textContent = '';
-            if (input) input.value = '';
-            if (modal) modal.classList.remove('hidden');
-            setTimeout(() => input?.focus(), 50);
-        }
-
-        /**
-         * 編集モード用パスワード認証モーダルを閉じる
-         */
         function closeEditModeAuthModal() {
             const modal = document.getElementById('edit-mode-auth-modal');
             if (modal) modal.classList.add('hidden');
         }
 
-        /**
-         * 編集モード用パスワードを照合してONにする
-         */
         function submitEditModePassword() {
             const input = document.getElementById('edit-mode-password-input');
-            const msgEl = document.getElementById('edit-mode-auth-message');
-            const entered = (input?.value || '').trim();
-            const expected = getShiftSchedulePassword();
-
-            if (!entered) {
-                if (msgEl) msgEl.textContent = 'パスワードを入力してください。';
-                return;
-            }
-
-            if (entered === expected) {
-                closeEditModeAuthModal();
+            const msg = document.getElementById('edit-mode-auth-message');
+            const val = input ? input.value.trim() : '';
+            if (val === getShiftSchedulePassword()) {
                 isEditMode = true;
+                closeEditModeAuthModal();
                 applyEditModeUi();
-                showToast('編集モードをONにしました', 'success');
+                showToast('編集モードをONにしました');
             } else {
-                if (msgEl) msgEl.textContent = 'パスワードが一致しません。';
-                showToast('パスワードが一致しません', 'warn');
+                if (msg) msg.textContent = 'パスワードが正しくありません。';
             }
         }
 
-        /**
-         * 常勤スケジュール表示をロック（非表示）にする
-         */
-        function lockShiftSchedule() {
-            isShiftScheduleUnlocked = false;
-            ['shift-schedule-iframe-1', 'shift-schedule-iframe-2'].forEach((id) => {
-                const iframe = document.getElementById(id);
-                if (iframe) iframe.src = 'about:blank';
-            });
-            syncShiftScheduleUi();
-            showToast('スケジュールをロックしました', 'info');
-        }
+        function applyEditModeUi() {
+            const label = document.getElementById('edit-mode-label');
+            const btn = document.getElementById('edit-mode-toggle');
+            const gasCfg = document.getElementById('shift-gas-webhook-config');
+            const passCfg = document.getElementById('shift-schedule-password-config');
 
-        /**
-         * 2つのスプレッドシートiframeを再読み込みする
-         */
-        function reloadShiftScheduleSheet() {
-            ['shift-schedule-iframe-1', 'shift-schedule-iframe-2'].forEach((id) => {
-                const iframe = document.getElementById(id);
-                if (!iframe) return;
-                const baseSrc = iframe.getAttribute('data-sheet-preview-src') || '';
-                if (baseSrc) {
-                    const sep = baseSrc.includes('?') ? '&' : '?';
-                    iframe.src = `${baseSrc}${sep}_t=${Date.now()}`;
-                }
-            });
-        }
-
-        /**
-         * シフトカレンダーの表示月を切り替える（delta: -1 前月 / +1 翌月）
-         */
-        function changeShiftCalendarMonth(delta) {
-            const nextDate = new Date(shiftCalendarYear, shiftCalendarMonth + delta, 1);
-            shiftCalendarYear = nextDate.getFullYear();
-            shiftCalendarMonth = nextDate.getMonth();
-            renderShiftDateChips();
-        }
-
-        /**
-         * 選択中の出勤希望日をすべてクリアする
-         */
-        function clearSelectedShiftDates() {
-            selectedShiftDates = [];
-            renderShiftDateChips();
-            showToast('選択中の日付をクリアしました', 'info');
-        }
-
-        /**
-         * 選択中の日付表示を更新する
-         */
-        function updateSelectedDatesSummary() {
-            const countEl = document.getElementById('selected-dates-count');
-            const displayEl = document.getElementById('selected-dates-display');
-            if (countEl) countEl.textContent = String(selectedShiftDates.length);
-            if (displayEl) {
-                displayEl.textContent = selectedShiftDates.length > 0
-                    ? selectedShiftDates.join('、')
-                    : '未選択';
+            if (label) label.textContent = isEditMode ? '編集モード：ON' : '編集モード：OFF';
+            if (btn) {
+                btn.className = isEditMode
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 border-2 border-emerald-600 shadow transition flex items-center gap-1.5'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-amber-500 shadow transition flex items-center gap-1.5';
             }
+            if (gasCfg) gasCfg.classList.toggle('hidden', !isEditMode);
+            if (passCfg) passCfg.classList.toggle('hidden', !isEditMode);
         }
 
-        /**
-         * カレンダーの日付チップを描画する（月切替・複数選択対応）
-         */
+        // ==========================================
+        // シフト・出勤希望カレンダー＆送信
+        // ==========================================
         function renderShiftDateChips() {
             const container = document.getElementById('shift-date-chips');
-            const monthLabel = document.getElementById('shift-calendar-month-label');
+            const label = document.getElementById('shift-calendar-month-label');
             if (!container) return;
 
-            if (monthLabel) {
-                monthLabel.textContent = `${shiftCalendarYear}年${shiftCalendarMonth + 1}月`;
-            }
+            if (label) label.textContent = `${shiftCalendarYear}年${shiftCalendarMonth + 1}月`;
+            container.innerHTML = '';
 
-            const firstDayOfWeek = new Date(shiftCalendarYear, shiftCalendarMonth, 1).getDay();
+            const firstDay = new Date(shiftCalendarYear, shiftCalendarMonth, 1).getDay();
             const daysInMonth = new Date(shiftCalendarYear, shiftCalendarMonth + 1, 0).getDate();
-            const today = new Date();
-            const todayLabel = `${today.getMonth() + 1}/${today.getDate()}`;
 
-            const cells = [];
-
-            for (let i = 0; i < firstDayOfWeek; i++) {
-                cells.push('<div class="h-12 sm:h-14 rounded-xl bg-slate-100/60 border border-dashed border-slate-200"></div>');
+            for (let i = 0; i < firstDay; i++) {
+                const empty = document.createElement('div');
+                empty.className = 'p-2';
+                container.appendChild(empty);
             }
 
             for (let day = 1; day <= daysInMonth; day++) {
-                const dateObj = new Date(shiftCalendarYear, shiftCalendarMonth, day);
-                const dow = dateObj.getDay();
-                const label = `${shiftCalendarMonth + 1}/${day}`;
-                const isSelected = selectedShiftDates.includes(label);
-                const isToday = shiftCalendarYear === today.getFullYear() && shiftCalendarMonth === today.getMonth() && label === todayLabel;
-
-                let baseStyle = 'bg-white text-slate-900 border-slate-300 hover:border-sky-500 hover:bg-sky-50';
-                if (isSelected) {
-                    baseStyle = 'bg-sky-700 text-white border-sky-900 shadow-xs';
-                } else if (dow === 0) {
-                    baseStyle = 'bg-rose-50/70 text-rose-800 border-rose-200 hover:bg-rose-100';
-                } else if (dow === 6) {
-                    baseStyle = 'bg-sky-50/70 text-sky-900 border-sky-200 hover:bg-sky-100';
-                }
-
-                cells.push(`
-                    <button type="button" onclick="toggleShiftDate('${label}')"
-                        class="h-12 sm:h-14 px-1.5 py-1 rounded-xl border-2 text-xs sm:text-sm font-black transition flex flex-col items-center justify-center leading-tight ${baseStyle}">
-                        <span>${day}日</span>
-                        ${isToday ? `<span class="text-[10px] font-extrabold ${isSelected ? 'text-sky-200' : 'text-emerald-700'}">今日</span>` : ''}
-                    </button>
-                `);
+                const dateStr = `${shiftCalendarYear}/${shiftCalendarMonth + 1}/${day}`;
+                const isSelected = selectedShiftDates.includes(dateStr);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = String(day);
+                btn.onclick = () => toggleShiftDate(dateStr);
+                btn.className = isSelected
+                    ? 'py-2 rounded-xl text-sm font-black bg-sky-700 text-white border-2 border-sky-900 shadow-xs transition'
+                    : 'py-2 rounded-xl text-sm font-bold bg-white text-slate-900 hover:bg-sky-100 border border-slate-300 transition';
+                container.appendChild(btn);
             }
 
-            container.innerHTML = cells.join('');
-            updateSelectedDatesSummary();
+            const countEl = document.getElementById('selected-dates-count');
+            const dispEl = document.getElementById('selected-dates-display');
+            if (countEl) countEl.textContent = String(selectedShiftDates.length);
+            if (dispEl) dispEl.textContent = selectedShiftDates.length > 0 ? selectedShiftDates.join('、') : '未選択';
         }
 
-        /**
-         * 出勤希望日の選択/解除を切り替える
-         */
-        function toggleShiftDate(label) {
-            const idx = selectedShiftDates.indexOf(label);
-            if (idx >= 0) {
-                selectedShiftDates.splice(idx, 1);
-            } else {
-                selectedShiftDates.push(label);
-                selectedShiftDates.sort((a, b) => {
-                    const [ma, da] = a.split('/').map(Number);
-                    const [mb, db] = b.split('/').map(Number);
-                    return ma !== mb ? ma - mb : da - db;
-                });
+        function changeShiftCalendarMonth(delta) {
+            shiftCalendarMonth += delta;
+            if (shiftCalendarMonth > 11) {
+                shiftCalendarMonth = 0;
+                shiftCalendarYear += 1;
+            } else if (shiftCalendarMonth < 0) {
+                shiftCalendarMonth = 11;
+                shiftCalendarYear -= 1;
             }
             renderShiftDateChips();
         }
 
-        /**
-         * 送信済みシフト一覧を描画する
-         */
-        function renderShiftSubmissions() {
-            const container = document.getElementById('shift-submissions-container');
-            const countBadge = document.getElementById('shift-submitted-count');
-            if (countBadge) {
-                countBadge.textContent = `送信済み：${shiftSubmissions.length}件`;
+        function toggleShiftDate(dateStr) {
+            const idx = selectedShiftDates.indexOf(dateStr);
+            if (idx >= 0) {
+                selectedShiftDates.splice(idx, 1);
+            } else {
+                selectedShiftDates.push(dateStr);
+                selectedShiftDates.sort();
             }
-            if (!container) return;
-
-            if (shiftSubmissions.length === 0) {
-                container.innerHTML = `
-                    <div class="col-span-full rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm font-bold text-slate-600">
-                        まだシフト提出はありません。上のフォームから氏名・希望日・備考を入力して送信してください。
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = shiftSubmissions.map((item) => `
-                <article class="rounded-2xl border-2 border-sky-200 bg-white p-4 shadow-xs space-y-2.5">
-                    <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
-                        <div class="font-black text-base text-slate-950">${item.name}</div>
-                        <span class="text-xs font-bold text-slate-500">${item.sentAt}</span>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5">
-                        ${item.dates.map((d) => `<span class="px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-950 text-xs font-extrabold">${d}</span>`).join('')}
-                    </div>
-                    <p class="text-xs sm:text-sm font-bold text-slate-700 bg-slate-50 rounded-xl p-2.5 border border-slate-200">
-                        備考：${item.remarks}
-                    </p>
-                </article>
-            `).join('');
+            renderShiftDateChips();
         }
 
-        /**
-         * シフト送信処理（画面内記録 + GAS経由でLINEグループへ送信）
-         */
+        function clearSelectedShiftDates() {
+            selectedShiftDates = [];
+            renderShiftDateChips();
+        }
+
         async function handleShiftSubmit(event) {
             event.preventDefault();
             const nameInput = document.getElementById('shift-staff-name');
@@ -2274,479 +2994,221 @@
             const msgEl = document.getElementById('shift-form-message');
             const submitBtn = document.getElementById('shift-submit-btn');
 
-            const staffName = (nameInput?.value || '').trim();
-            const remarks = (remarksInput?.value || '').trim();
+            const name = nameInput ? nameInput.value.trim() : '';
+            const remarks = remarksInput ? remarksInput.value.trim() : '';
 
-            if (!staffName) {
+            if (!name) {
                 if (msgEl) msgEl.textContent = '氏名を入力してください。';
-                showToast('氏名を入力してください', 'warn');
                 return;
             }
             if (selectedShiftDates.length === 0) {
                 if (msgEl) msgEl.textContent = '出勤希望日を1日以上選択してください。';
-                showToast('出勤希望日を1日以上選択してください', 'warn');
                 return;
             }
 
             const now = new Date();
             const sentAt = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-            const shortSentAt = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-            const datesCopy = [...selectedShiftDates];
-            const webhookUrl = getShiftGasWebhookUrl();
-
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.textContent = '送信中...';
-            }
-
-            try {
-                if (webhookUrl) {
-                    await fetch(webhookUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({
-                            name: staffName,
-                            dates: datesCopy,
-                            remarks: remarks || 'なし',
-                            sentAt
-                        })
-                    });
-                }
-
-                shiftSubmissions.unshift({
-                    id: Date.now(),
-                    name: staffName,
-                    dates: datesCopy,
-                    remarks: remarks || '（備考なし）',
-                    sentAt: shortSentAt
-                });
-
-                const statusText = webhookUrl
-                    ? `${staffName}さんのシフト（${datesCopy.length}日分）を送信し、LINE通知リクエストを送りました。`
-                    : `${staffName}さんのシフト（${datesCopy.length}日分）を画面内に記録しました（GAS URL未設定）。`;
-
-                if (msgEl) msgEl.textContent = statusText;
-                showToast(`${staffName}さんのシフトを送信しました`, 'success');
-
-                if (nameInput) nameInput.value = '';
-                if (remarksInput) remarksInput.value = '';
-                selectedShiftDates = [];
-                renderShiftDateChips();
-                renderShiftSubmissions();
-            } catch (err) {
-                const errMsg = '送信中に通信エラーが発生しました。時間をおいて再度お試しください。';
-                if (msgEl) msgEl.textContent = errMsg;
-                showToast('送信エラーが発生しました', 'warn');
-            } finally {
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = '📤 シフトを送信する';
-                }
-            }
-        }
-
-        /**
-         * 基本情報内のサブタブを切り替える（overview / bibs / ski / board）
-         */
-        function switchInfoSubtab(tabKey) {
-            const validTabs = ['overview', 'bibs', 'ski', 'board'];
-            const target = validTabs.includes(tabKey) ? tabKey : 'overview';
-
-            validTabs.forEach((key) => {
-                const panel = document.getElementById(`info-panel-${key}`);
-                if (panel) {
-                    panel.classList.toggle('hidden', key !== target);
-                }
-            });
-
-            document.querySelectorAll('.info-subtab-btn').forEach((btn) => {
-                const isActive = btn.getAttribute('data-info-tab') === target;
-                btn.className = isActive
-                    ? 'info-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-700 text-white shadow-xs transition'
-                    : 'info-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-sky-50 border border-slate-300 transition';
-            });
-        }
-
-        /**
-         * メインセクション（タブ）を切り替える
-         */
-        function switchMainSection(sectionKey) {
-            const validSections = ['shift', 'enrollment', 'info', 'mindset', 'tests', 'sia', 'manuals', 'english'];
-            const targetSection = validSections.includes(sectionKey) ? sectionKey : 'shift';
-            activeMainSection = targetSection;
-
-            validSections.forEach((key) => {
-                const secEl = document.getElementById(`section-${key}`);
-                if (secEl) {
-                    secEl.classList.toggle('hidden', key !== targetSection);
-                }
-            });
-
-            const activeColors = {
-                shift: 'bg-sky-700 text-white border-sky-800',
-                enrollment: 'bg-teal-700 text-white border-teal-800',
-                info: 'bg-emerald-700 text-white border-emerald-800',
-                mindset: 'bg-rose-700 text-white border-rose-800',
-                tests: 'bg-amber-600 text-white border-amber-700',
-                sia: 'bg-blue-800 text-white border-blue-900',
-                manuals: 'bg-indigo-700 text-white border-indigo-800',
-                english: 'bg-purple-700 text-white border-purple-800'
+            const record = {
+                name,
+                dates: [...selectedShiftDates],
+                remarks: remarks || 'なし',
+                sentAt
             };
 
-            document.querySelectorAll('.main-nav-btn').forEach((btn) => {
-                const tabKey = btn.getAttribute('data-section-tab');
-                const isActive = tabKey === targetSection;
-                btn.className = isActive
-                    ? `main-nav-btn flex-1 min-w-[110px] px-3 py-2.5 rounded-xl text-sm sm:text-base font-extrabold ${activeColors[tabKey] || 'bg-sky-700 text-white border-sky-800'} shadow-sm border-2 transition flex items-center justify-center gap-1.5 shrink-0`
-                    : 'main-nav-btn flex-1 min-w-[110px] px-3 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-slate-100 text-slate-900 hover:bg-slate-200 border-2 border-slate-200 transition flex items-center justify-center gap-1.5 shrink-0';
-            });
-        }
+            if (submitBtn) submitBtn.disabled = true;
+            if (msgEl) msgEl.textContent = '送信中...';
 
-        /**
-         * 入校状況タブ内の表示切替（all / whiteboard / telemark / private）
-         */
-        function switchEnrollmentTab(tabKey) {
-            const validTabs = ['all', 'whiteboard', 'telemark', 'private'];
-            const target = validTabs.includes(tabKey) ? tabKey : 'all';
-
-            ['whiteboard', 'telemark', 'private'].forEach((key) => {
-                const panel = document.getElementById(`enroll-panel-${key}`);
-                if (panel) {
-                    panel.classList.toggle('hidden', target !== 'all' && key !== target);
+            const gasUrl = getShiftGasWebhookUrl();
+            if (gasUrl) {
+                try {
+                    await fetch(gasUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(record)
+                    });
+                } catch (e) {
+                    // ネットワークエラー時でも画面内一覧には残す
                 }
-            });
-
-            document.querySelectorAll('.enroll-tab-btn').forEach((btn) => {
-                const isActive = btn.getAttribute('data-enroll-tab') === target;
-                btn.className = isActive
-                    ? 'enroll-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-700 text-white shadow-xs transition'
-                    : 'enroll-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-teal-50 border border-slate-300 transition';
-            });
-        }
-
-        /**
-         * 入校状況の個別スプレッドシートを再読み込みする
-         */
-        function reloadSingleEnrollmentSheet(iframeId) {
-            const iframe = document.getElementById(iframeId);
-            if (!iframe) return;
-            const baseSrc = iframe.getAttribute('data-sheet-preview-src') || '';
-            if (baseSrc) {
-                const sep = baseSrc.includes('?') ? '&' : '?';
-                iframe.src = `${baseSrc}${sep}_t=${Date.now()}`;
             }
+
+            shiftSubmissions.unshift(record);
+            renderShiftSubmissions();
+            if (nameInput) nameInput.value = '';
+            if (remarksInput) remarksInput.value = '';
+            selectedShiftDates = [];
+            renderShiftDateChips();
+            if (msgEl) msgEl.textContent = 'シフト希望を送信しました！';
+            if (submitBtn) submitBtn.disabled = false;
+            showToast('シフト希望を送信しました');
         }
 
-        /**
-         * 入校状況の3つのスプレッドシートをすべて最新に更新する
-         */
-        function reloadEnrollmentSheets() {
-            ['enroll-iframe-whiteboard', 'enroll-iframe-telemark', 'enroll-iframe-private'].forEach((id) => {
-                reloadSingleEnrollmentSheet(id);
-            });
-            showToast('入校状況のシートをすべて更新しました', 'success');
+        function renderShiftSubmissions() {
+            const container = document.getElementById('shift-submissions-container');
+            const countEl = document.getElementById('shift-submitted-count');
+            if (countEl) countEl.textContent = `送信済み：${shiftSubmissions.length}件`;
+            if (!container) return;
+
+            if (shiftSubmissions.length === 0) {
+                container.innerHTML = '<div class="col-span-full rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 text-center text-sm font-bold text-slate-600">まだ送信されたシフトはありません</div>';
+                return;
+            }
+
+            container.innerHTML = shiftSubmissions.map((item) => `
+                <div class="rounded-2xl border-2 border-slate-200 bg-white p-4 space-y-2 shadow-xs">
+                    <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                        <span class="font-black text-slate-950 text-base">${item.name}</span>
+                        <span class="text-xs font-bold text-slate-500">${item.sentAt}</span>
+                    </div>
+                    <div class="text-xs sm:text-sm font-bold text-sky-900">
+                        希望日（${item.dates.length}日）：<span class="text-slate-800">${item.dates.join('、')}</span>
+                    </div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-700">
+                        備考：${item.remarks}
+                    </div>
+                </div>
+            `).join('');
         }
 
-        /**
-         * 検定項目内のサブタブを切り替える（intl / junior / jsba）
-         */
-        function switchTestTab(tabKey) {
-            const validTabs = ['intl', 'junior', 'jsba'];
-            const target = validTabs.includes(tabKey) ? tabKey : 'intl';
-
-            validTabs.forEach((key) => {
-                const panel = document.getElementById(`test-panel-${key}`);
-                if (panel) {
-                    panel.classList.toggle('hidden', key !== target);
-                }
-            });
-
-            document.querySelectorAll('.test-tab-btn').forEach((btn) => {
-                const isActive = btn.getAttribute('data-test-tab') === target;
-                btn.className = isActive
-                    ? 'test-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-600 text-white shadow-xs transition'
-                    : 'test-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-sky-50 border border-slate-300 transition';
-            });
-        }
-
-        /**
-         * マニュアル種別を切り替える（lesson / operations）
-         */
-        function switchManualGroup(groupKey) {
-            currentManualGroup = groupKey === 'operations' ? 'operations' : 'lesson';
-
+        // ==========================================
+        // マニュアル切替・描画
+        // ==========================================
+        function switchManualGroup(group) {
+            currentManualGroup = group;
             const lessonBtn = document.getElementById('manual-group-lesson');
             const opsBtn = document.getElementById('manual-group-operations');
-            const subtabsEl = document.getElementById('lesson-manual-subtabs');
+            const subtabs = document.getElementById('lesson-manual-subtabs');
 
             if (lessonBtn) {
-                lessonBtn.className = currentManualGroup === 'lesson'
+                lessonBtn.className = group === 'lesson'
                     ? 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-indigo-700 text-white shadow-xs transition'
                     : 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-indigo-50 border border-slate-300 transition';
             }
             if (opsBtn) {
-                opsBtn.className = currentManualGroup === 'operations'
+                opsBtn.className = group === 'operations'
                     ? 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-indigo-700 text-white shadow-xs transition'
                     : 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-indigo-50 border border-slate-300 transition';
             }
-            if (subtabsEl) {
-                subtabsEl.classList.toggle('hidden', currentManualGroup !== 'lesson');
-            }
-
+            if (subtabs) subtabs.classList.toggle('hidden', group !== 'lesson');
             renderManualCards();
         }
 
-        /**
-         * レッスンマニュアル内の競技タブを切り替える（ski / board）
-         */
-        function switchLessonSportTab(sportKey) {
-            currentLessonSport = sportKey === 'board' ? 'board' : 'ski';
+        function switchLessonSportTab(sport) {
+            currentLessonSport = sport;
             const skiBtn = document.getElementById('lesson-sport-ski');
             const boardBtn = document.getElementById('lesson-sport-board');
-
             if (skiBtn) {
-                skiBtn.className = currentLessonSport === 'ski'
+                skiBtn.className = sport === 'ski'
                     ? 'px-4 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-sky-700 text-white shadow-xs transition flex items-center gap-1.5'
-                    : 'px-4 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-slate-100 text-slate-900 hover:bg-sky-50 border border-slate-300 transition flex items-center gap-1.5';
+                    : 'px-4 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-slate-100 text-slate-900 hover:bg-indigo-50 border border-slate-300 transition flex items-center gap-1.5';
             }
             if (boardBtn) {
-                boardBtn.className = currentLessonSport === 'board'
+                boardBtn.className = sport === 'board'
                     ? 'px-4 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-indigo-700 text-white shadow-xs transition flex items-center gap-1.5'
                     : 'px-4 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-slate-100 text-slate-900 hover:bg-indigo-50 border border-slate-300 transition flex items-center gap-1.5';
             }
-
             renderManualCards();
         }
 
-        /**
-         * マニュアル一覧を描画する
-         */
         function renderManualCards() {
             const container = document.getElementById('manual-cards-container');
             if (!container) return;
 
-            const activeKey = currentManualGroup === 'lesson'
-                ? (currentLessonSport === 'board' ? 'lesson_board' : 'lesson_ski')
-                : 'operations';
-            const items = MANUAL_ITEMS[activeKey] || [];
+            const list = currentManualGroup === 'operations'
+                ? MANUAL_ITEMS.operations
+                : (currentLessonSport === 'board' ? MANUAL_ITEMS.lesson_board : MANUAL_ITEMS.lesson_ski);
 
-            container.innerHTML = items.map((item, idx) => {
-                const isSkyTheme = item.theme === 'sky';
-                const cardBorder = isSkyTheme ? 'border-sky-300 bg-sky-50/40' : 'border-indigo-200 bg-indigo-50/40';
-                const headerBorder = isSkyTheme ? 'border-sky-200' : 'border-indigo-200';
-                const badgeStyle = isSkyTheme ? 'bg-sky-200 text-sky-950' : 'bg-indigo-200 text-indigo-950';
-
-                // 表形式（PDF指導要領）＋ 開閉式PDFプレビュー＆別タブリンクの描画
-                if (Array.isArray(item.rows)) {
-                    const pdfWrapperId = `manual-pdf-wrapper-${activeKey}-${idx}`;
-                    const iframeId = `manual-pdf-iframe-${activeKey}-${idx}`;
-                    const hasPdf = Boolean(item.pdfPreviewUrl && item.pdfShareUrl);
-
-                    return `
-                        <article class="rounded-2xl border-2 ${cardBorder} p-4 sm:p-6 space-y-4">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b ${headerBorder} pb-3">
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <h3 class="text-lg sm:text-xl font-black text-slate-950">${item.title}</h3>
-                                    <span class="px-3 py-1 rounded-full ${badgeStyle} text-xs font-extrabold">${item.tag}</span>
-                                </div>
-                                ${hasPdf ? `
-                                    <div class="flex items-center gap-2 flex-wrap shrink-0">
-                                        <button type="button" onclick="toggleManualPdfViewer('${pdfWrapperId}', '${iframeId}')"
-                                            class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-sky-100 text-sky-950 border-2 border-sky-600 text-xs font-black transition">
-                                            👁 画面内でPDFを開閉
-                                        </button>
-                                        <a href="${item.pdfShareUrl}" target="_blank" rel="noopener noreferrer"
-                                            class="px-3.5 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-white text-xs font-black shadow-xs transition">
-                                            📄 PDFを開く（別タブ）
-                                        </a>
-                                    </div>
-                                ` : ''}
-                            </div>
-
-                            ${hasPdf ? `
-                                <div id="${pdfWrapperId}" class="hidden rounded-2xl border-2 border-sky-700 overflow-hidden bg-white shadow-xs space-y-2 p-2">
-                                    <div class="flex items-center justify-between px-2 py-1 text-xs font-bold text-slate-700">
-                                        <span>元のPDFプレビュー（スクロール・拡大可）</span>
-                                        <button type="button" onclick="reloadManualPdf('${iframeId}')"
-                                            class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-900 font-extrabold">
-                                            ↻ 再読み込み
-                                        </button>
-                                    </div>
-                                    <iframe id="${iframeId}"
-                                        src="about:blank"
-                                        data-pdf-preview-src="${item.pdfPreviewUrl}"
-                                        class="w-full h-[65vh] min-h-[440px] border-0 block bg-white rounded-xl"
-                                        title="${item.title} PDF"
-                                        loading="lazy"></iframe>
-                                </div>
-                            ` : ''}
-
-                            <div class="overflow-x-auto rounded-2xl border-2 border-sky-700 bg-white shadow-xs">
-                                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                                    <thead>
-                                        <tr class="bg-sky-800 text-white font-black">
-                                            <th class="p-3 border border-sky-900 w-36 sm:w-44">項目</th>
-                                            <th class="p-3 border border-sky-900">指導内容</th>
-                                            <th class="p-3 border border-sky-900">ポイント・補足・声かけ例</th>
+            container.innerHTML = list.map((item) => {
+                const tableHtml = Array.isArray(item.rows)
+                    ? `
+                        <div class="overflow-x-auto rounded-2xl border-2 border-slate-200 bg-white">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead class="bg-slate-900 text-white font-extrabold">
+                                    <tr>
+                                        <th class="p-3 border border-slate-700 w-36 sm:w-44">手順</th>
+                                        <th class="p-3 border border-slate-700">指導項目・内容</th>
+                                        <th class="p-3 border border-slate-700 w-56 sm:w-72">ポイント・声かけ</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 font-medium text-slate-900">
+                                    ${item.rows.map((r) => `
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="p-3 font-black text-sky-950 border border-slate-200 align-top whitespace-pre-line">${r.step}</td>
+                                            <td class="p-3 border border-slate-200 align-top whitespace-pre-line leading-relaxed">${r.item}</td>
+                                            <td class="p-3 border border-slate-200 align-top whitespace-pre-line text-slate-700 leading-relaxed">${r.detail}</td>
                                         </tr>
-                                    </thead>
-                                    <tbody class="divide-y divide-slate-200 font-medium text-slate-900">
-                                        ${item.rows.map((r, rIdx) => `
-                                            <tr class="${rIdx % 2 === 1 ? 'bg-sky-50/50' : 'bg-white'}">
-                                                <td class="p-3 font-black text-sky-950 border border-slate-200 align-top">${r.step}</td>
-                                                <td class="p-3 border border-slate-200 align-top whitespace-pre-line leading-relaxed font-bold">${r.item}</td>
-                                                <td class="p-3 border border-slate-200 align-top whitespace-pre-line leading-relaxed text-slate-800">${r.detail}</td>
-                                            </tr>
-                                        `).join('')}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </article>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `
+                    : `
+                        <div class="rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 sm:p-5 text-sm sm:text-base font-medium text-slate-900 whitespace-pre-line leading-relaxed">${item.body || ''}</div>
                     `;
-                }
 
-                // 通常テキスト形式の描画
-                const hasSinglePdf = Boolean(item.pdfPreviewUrl && item.pdfShareUrl);
-                const singlePdfWrapperId = `manual-single-pdf-wrapper-${activeKey}-${idx}`;
-                const singlePdfIframeId = `manual-single-pdf-iframe-${activeKey}-${idx}`;
+                const pdfLinkHtml = item.pdfShareUrl
+                    ? `<a href="${item.pdfShareUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-black shrink-0">📄 PDFを開く</a>`
+                    : '';
 
                 return `
-                    <article class="rounded-2xl border-2 ${cardBorder} p-4 sm:p-6 space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b ${headerBorder} pb-2.5">
-                            <div class="flex items-center gap-2 flex-wrap">
+                    <article class="rounded-3xl border-2 border-slate-200 bg-white p-4 sm:p-6 space-y-4 shadow-xs">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-slate-100 pb-3">
+                            <div class="space-y-1">
+                                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-950 text-xs font-black">${item.tag}</span>
                                 <h3 class="text-lg sm:text-xl font-black text-slate-950">${item.title}</h3>
-                                <span class="px-3 py-1 rounded-full ${badgeStyle} text-xs font-extrabold">${item.tag}</span>
                             </div>
-                            ${hasSinglePdf ? `
-                                <div class="flex items-center gap-2 flex-wrap shrink-0">
-                                    <button type="button" onclick="toggleManualPdfViewer('${singlePdfWrapperId}', '${singlePdfIframeId}')"
-                                        class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-indigo-100 text-indigo-950 border-2 border-indigo-600 text-xs font-black transition">
-                                        👁 画面内でPDFを開閉
-                                    </button>
-                                    <a href="${item.pdfShareUrl}" target="_blank" rel="noopener noreferrer"
-                                        class="px-3.5 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-black shadow-xs transition">
-                                        📄 PDFを開く（別タブ）
-                                    </a>
-                                </div>
-                            ` : ''}
+                            ${pdfLinkHtml}
                         </div>
-                        ${hasSinglePdf ? `
-                            <div id="${singlePdfWrapperId}" class="hidden rounded-2xl border-2 border-indigo-700 overflow-hidden bg-white shadow-xs space-y-2 p-2">
-                                <div class="flex items-center justify-between px-2 py-1 text-xs font-bold text-slate-700">
-                                    <span>元のPDFプレビュー（スクロール・拡大可）</span>
-                                    <button type="button" onclick="reloadManualPdf('${singlePdfIframeId}')"
-                                        class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-900 font-extrabold">
-                                        ↻ 再読み込み
-                                    </button>
-                                </div>
-                                <iframe id="${singlePdfIframeId}"
-                                    src="about:blank"
-                                    data-pdf-preview-src="${item.pdfPreviewUrl}"
-                                    class="w-full h-[65vh] min-h-[440px] border-0 block bg-white rounded-xl"
-                                    title="${item.title} PDF"
-                                    loading="lazy"></iframe>
-                            </div>
-                        ` : ''}
-                        ${isEditMode ? `
-                            <textarea onchange="MANUAL_ITEMS['${activeKey}'][${idx}].body = this.value"
-                                rows="10"
-                                class="w-full rounded-xl border-2 border-indigo-400 bg-white p-3.5 text-sm sm:text-base font-medium text-slate-950 leading-relaxed focus:outline-none">${item.body}</textarea>
-                        ` : `
-                            <div class="bg-white rounded-xl border ${headerBorder} p-4 text-sm sm:text-base font-medium text-slate-900 whitespace-pre-line leading-relaxed">${item.body}</div>
-                        `}
+                        ${tableHtml}
                     </article>
                 `;
             }).join('');
         }
 
-        /**
-         * マニュアル内のPDFプレビュー枠を開閉する（開いたときに初めて読み込む）
-         */
-        function toggleManualPdfViewer(wrapperId, iframeId) {
-            const wrapper = document.getElementById(wrapperId);
-            const iframe = document.getElementById(iframeId);
-            if (!wrapper) return;
-
-            const willOpen = wrapper.classList.contains('hidden');
-            wrapper.classList.toggle('hidden', !willOpen);
-
-            if (willOpen && iframe) {
-                const currentSrc = iframe.getAttribute('src') || '';
-                const baseSrc = iframe.getAttribute('data-pdf-preview-src') || '';
-                if (baseSrc && (!currentSrc || currentSrc === 'about:blank')) {
-                    iframe.src = baseSrc;
-                }
-            }
-        }
-
-        /**
-         * マニュアル内のPDFプレビューを再読み込みする
-         */
-        function reloadManualPdf(iframeId) {
-            const iframe = document.getElementById(iframeId);
-            if (!iframe) return;
-            const baseSrc = iframe.getAttribute('data-pdf-preview-src') || '';
-            if (baseSrc) {
-                const sep = baseSrc.includes('?') ? '&' : '?';
-                iframe.src = `${baseSrc}${sep}_t=${Date.now()}`;
-            }
-        }
-
-        /**
-         * 英語タブ内のサブタブを切り替える（phrases / vocab）
-         */
-        function switchEnglishTab(tabKey) {
-            const validTabs = ['phrases', 'vocab'];
-            const target = validTabs.includes(tabKey) ? tabKey : 'phrases';
-
-            validTabs.forEach((key) => {
-                const panel = document.getElementById(`english-panel-${key}`);
-                if (panel) {
-                    panel.classList.toggle('hidden', key !== target);
-                }
-            });
-
-            document.querySelectorAll('.english-tab-btn').forEach((btn) => {
-                const isActive = btn.getAttribute('data-english-tab') === target;
-                btn.className = isActive
-                    ? 'english-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-700 text-white shadow-xs transition'
-                    : 'english-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-purple-50 border border-slate-300 transition';
-            });
-        }
-
-        // スキーレッスン用 英語単語集（お客さんに見せるカード用）
+        // ==========================================
+        // 英語（単語集・フレーズ集・特大カード表示）
+        // ==========================================
         const ENGLISH_VOCAB_LIST = [
-            { category: '基本動作', en: 'Pizza (Wedge)', kana: 'ピザ（ウェッジ）', ja: 'ハの字（プルーク）' },
-            { category: '基本動作', en: 'French Fries (Parallel)', kana: 'フレンチフライズ', ja: '板を平行にする' },
             { category: '基本動作', en: 'Stop!', kana: 'ストップ', ja: '止まってください' },
-            { category: '基本動作', en: 'Slow down', kana: 'スローダウン', ja: 'スピードを落として' },
+            { category: '基本動作', en: 'Go / Start', kana: 'ゴー / スタート', ja: 'スタートしましょう' },
+            { category: '基本動作', en: 'Slow down', kana: 'スロー ダウン', ja: 'スピードを落として' },
+            { category: '基本動作', en: 'Pizza (Wedge)', kana: 'ピザ（ウェッジ）', ja: 'ハの字（プルーク）' },
+            { category: '基本動作', en: 'French fries (Parallel)', kana: 'フレンチ フライズ（パラレル）', ja: '板を平行にする' },
+            { category: '基本動作', en: 'Turn left / Turn right', kana: 'ターン レフト / ターン ライト', ja: '左に曲がる / 右に曲がる' },
             { category: '姿勢・体', en: 'Bend your knees', kana: 'ベンド ユア ニーズ', ja: 'ひざを曲げて' },
-            { category: '姿勢・体', en: 'Lean forward', kana: 'リーン フォワード', ja: '前に体重をかけて' },
+            { category: '姿勢・体', en: 'Lean forward', kana: 'リーン フォワード', ja: '前に体重をかけて（前傾）' },
             { category: '姿勢・体', en: 'Look ahead', kana: 'ルック アヘッド', ja: '前を見て' },
-            { category: '方向', en: 'Turn left', kana: 'ターン レフト', ja: '左に曲がる' },
-            { category: '方向', en: 'Turn right', kana: 'ターン ライト', ja: '右に曲がる' },
-            { category: '道具・安全', en: 'Ski poles', kana: 'スキーポールズ', ja: 'ストック' },
-            { category: '道具・安全', en: 'Safety bar down', kana: 'セーフティーバー ダウン', ja: '安全バーを下ろして' },
-            { category: 'ほめ言葉', en: 'Great job!', kana: 'グレート ジョブ！', ja: 'とても上手です！' }
+            { category: 'リフト・安全', en: 'Safety bar down', kana: 'セーフティ バー ダウン', ja: '安全バーを下げてください' },
+            { category: 'リフト・安全', en: 'Safety bar up', kana: 'セーフティ バー アップ', ja: '安全バーを上げてください' },
+            { category: 'リフト・安全', en: 'Follow me', kana: 'フォロー ミー', ja: '私についてきてください' }
         ];
 
-        // スキーレッスン用 よく使うフレーズ
         const ENGLISH_PHRASES_LIST = [
-            { category: 'スタート', en: 'Are you ready? Let’s go!', kana: 'アーユーレディ？ レッツゴー！', ja: '準備はいい？ 行きましょう！' },
-            { category: '安全確認', en: 'Please wait here.', kana: 'プリーズ ウェイト ヒア', ja: 'ここで待っていてください。' },
-            { category: 'リフト', en: 'Stand up and slide straight off.', kana: 'スタンドアップ アンド スライド ストレイト オフ', ja: '立ち上がってまっすぐ降りてください。' },
-            { category: '集合', en: 'Follow me, please.', kana: 'フォローミー プリーズ', ja: '私についてきてください。' },
-            { category: '休憩・トイレ', en: 'Do you need a break or restroom?', kana: 'ドゥ ユー ニード ア ブレイク オア レストルーム？', ja: '休憩やトイレは必要ですか？' },
-            { category: '終了', en: 'Thank you for today!', kana: 'サンキュー フォー トゥデイ！', ja: '今日はありがとうございました！' }
+            { category: 'あいさつ', en: 'Welcome to Blossom Ski School!', kana: 'ウェルカム トゥ ブロッサム スキー スクール', ja: 'ブロッサムスキースクールへようこそ！' },
+            { category: '確認', en: 'Is this your first time skiing?', kana: 'イズ ディス ユア ファースト タイム スキーイング？', ja: 'スキーは初めてですか？' },
+            { category: '確認', en: 'Are you okay? Do you need a break?', kana: 'アー ユー オーケー？ ドゥ ユー ニード ア ブレイク？', ja: '大丈夫ですか？休憩しますか？' },
+            { category: '指導', en: 'Make a big pizza shape to stop.', kana: 'メイク ア ビッグ ピザ シェイプ トゥ ストップ', ja: '止まるときは大きなハの字を作ってね' },
+            { category: '指導', en: 'Put more weight on your outside ski.', kana: 'プット モア ウェイト オン ユア アウトサイド スキー', ja: '外側の足にもっと体重を乗せて' },
+            { category: '褒める', en: 'Great job! Very good!', kana: 'グレート ジョブ！ ベリー グッド！', ja: '上手！とてもいいよ！' },
+            { category: '集合', en: 'Please come back 10 minutes before the end.', kana: 'プリーズ カム バック テン ミニッツ ビフォア ジ エンド', ja: '終了10分前にお迎えに来てください' }
         ];
 
         let currentEnglishShowList = ENGLISH_VOCAB_LIST;
         let currentEnglishShowIndex = 0;
 
-        /**
-         * 英語の単語集・フレーズ一覧を描画する
-         */
+        function switchEnglishTab(tabKey) {
+            document.querySelectorAll('.english-tab-btn').forEach((btn) => {
+                const isActive = btn.getAttribute('data-english-tab') === tabKey;
+                btn.className = isActive
+                    ? 'english-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-700 text-white shadow-xs transition'
+                    : 'english-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-purple-50 border border-slate-300 transition';
+            });
+            const vocabPanel = document.getElementById('english-panel-vocab');
+            const phrasesPanel = document.getElementById('english-panel-phrases');
+            if (vocabPanel) vocabPanel.classList.toggle('hidden', tabKey !== 'vocab');
+            if (phrasesPanel) phrasesPanel.classList.toggle('hidden', tabKey !== 'phrases');
+        }
+
         function renderEnglishCards() {
             const vocabGrid = document.getElementById('english-vocab-grid');
             const phrasesGrid = document.getElementById('english-phrases-grid');
@@ -2754,14 +3216,11 @@
             if (vocabGrid) {
                 vocabGrid.innerHTML = ENGLISH_VOCAB_LIST.map((item, idx) => `
                     <button type="button" onclick="openEnglishShowModal('vocab', ${idx})"
-                        class="text-left rounded-2xl border-2 border-purple-200 bg-white hover:bg-purple-50 hover:border-purple-500 p-4 shadow-xs transition flex flex-col justify-between gap-2 group">
-                        <div class="flex items-center justify-between gap-2 w-full">
-                            <span class="px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-950 text-xs font-black">${item.category}</span>
-                            <span class="text-xs font-extrabold text-purple-700 opacity-80 group-hover:opacity-100">🔍 見せる</span>
-                        </div>
-                        <div class="text-xl sm:text-2xl font-black text-slate-950 leading-snug">${item.en}</div>
+                        class="text-left rounded-2xl border-2 border-purple-200 hover:border-purple-500 bg-white hover:bg-purple-50/60 p-4 shadow-xs transition space-y-1.5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-950 text-xs font-black">${item.category}</span>
+                        <div class="text-xl font-black text-slate-950">${item.en}</div>
                         <div class="text-xs font-bold text-purple-700">${item.kana}</div>
-                        <div class="text-sm sm:text-base font-extrabold text-slate-700 border-t border-slate-100 pt-1.5">${item.ja}</div>
+                        <div class="text-sm font-extrabold text-slate-700">${item.ja}</div>
                     </button>
                 `).join('');
             }
@@ -2769,22 +3228,16 @@
             if (phrasesGrid) {
                 phrasesGrid.innerHTML = ENGLISH_PHRASES_LIST.map((item, idx) => `
                     <button type="button" onclick="openEnglishShowModal('phrases', ${idx})"
-                        class="text-left rounded-2xl border-2 border-purple-200 bg-white hover:bg-purple-50 hover:border-purple-500 p-4 shadow-xs transition flex flex-col justify-between gap-2 group">
-                        <div class="flex items-center justify-between gap-2 w-full">
-                            <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-950 text-xs font-black">${item.category}</span>
-                            <span class="text-xs font-extrabold text-purple-700 opacity-80 group-hover:opacity-100">🔍 見せる</span>
-                        </div>
-                        <div class="text-lg sm:text-xl font-black text-slate-950 leading-snug">${item.en}</div>
+                        class="text-left rounded-2xl border-2 border-purple-200 hover:border-purple-500 bg-white hover:bg-purple-50/60 p-4 shadow-xs transition space-y-1.5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-950 text-xs font-black">${item.category}</span>
+                        <div class="text-lg font-black text-slate-950">${item.en}</div>
                         <div class="text-xs font-bold text-purple-700">${item.kana}</div>
-                        <div class="text-sm sm:text-base font-extrabold text-slate-700 border-t border-slate-100 pt-1.5">${item.ja}</div>
+                        <div class="text-sm font-extrabold text-slate-700">${item.ja}</div>
                     </button>
                 `).join('');
             }
         }
 
-        /**
-         * お客さんに見せる特大英語カードモーダルを開く
-         */
         function openEnglishShowModal(type, index) {
             currentEnglishShowList = type === 'phrases' ? ENGLISH_PHRASES_LIST : ENGLISH_VOCAB_LIST;
             currentEnglishShowIndex = index;
@@ -2793,20 +3246,17 @@
             if (modal) modal.classList.remove('hidden');
         }
 
-        /**
-         * 特大英語カードモーダルの表示内容を更新する
-         */
         function updateEnglishShowModalContent() {
             const item = currentEnglishShowList[currentEnglishShowIndex];
             if (!item) return;
-            const catEl = document.getElementById('english-show-category');
-            const enEl = document.getElementById('english-show-en');
-            const kanaEl = document.getElementById('english-show-kana');
-            const jaEl = document.getElementById('english-show-ja');
-            if (catEl) catEl.textContent = item.category;
-            if (enEl) enEl.textContent = item.en;
-            if (kanaEl) kanaEl.textContent = item.kana;
-            if (jaEl) jaEl.textContent = item.ja;
+            const cat = document.getElementById('english-show-category');
+            const en = document.getElementById('english-show-en');
+            const kana = document.getElementById('english-show-kana');
+            const ja = document.getElementById('english-show-ja');
+            if (cat) cat.textContent = item.category;
+            if (en) en.textContent = item.en;
+            if (kana) kana.textContent = item.kana;
+            if (ja) ja.textContent = item.ja;
         }
 
         /**
@@ -2815,6 +3265,7 @@
         function navigateEnglishShowCard(delta) {
             const len = currentEnglishShowList.length;
             if (len === 0) return;
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
             currentEnglishShowIndex = (currentEnglishShowIndex + delta + len) % len;
             updateEnglishShowModalContent();
         }
@@ -2823,6 +3274,7 @@
          * 特大英語カードモーダルを閉じる
          */
         function closeEnglishShowModal() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
             const modal = document.getElementById('english-show-modal');
             if (modal) modal.classList.add('hidden');
         }
