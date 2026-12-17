@@ -2717,6 +2717,8 @@
 
         /**
          * 特大英語カードの英文を音声で読み上げる（Web Speech API）
+         * Android / Galaxy (SC-53D) でも確実に再生できるよう、英語ボイスの明示選択と
+         * cancel()後の短い待機（resume()含む）を入れています。
          */
         function speakEnglishShowCard() {
             const item = currentEnglishShowList[currentEnglishShowIndex];
@@ -2728,11 +2730,35 @@
             }
 
             try {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(item.en);
-                utterance.lang = 'en-US';
-                utterance.rate = 0.9;
-                window.speechSynthesis.speak(utterance);
+                const synth = window.speechSynthesis;
+                synth.cancel();
+                if (typeof synth.resume === 'function') {
+                    synth.resume();
+                }
+
+                const play = () => {
+                    const utterance = new SpeechSynthesisUtterance(item.en);
+                    utterance.lang = 'en-US';
+                    utterance.rate = 0.9;
+                    utterance.volume = 1.0;
+
+                    // 端末内の英語ボイスを探して明示的に指定（Android/Galaxy対策）
+                    const voices = synth.getVoices ? synth.getVoices() : [];
+                    const enVoice = voices.find((v) => v.lang && v.lang.toLowerCase() === 'en-us')
+                        || voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
+                    if (enVoice) {
+                        utterance.voice = enVoice;
+                    }
+
+                    utterance.onerror = () => {
+                        showToast('音声の再生に失敗しました（端末の音声設定を確認してください）', 'warn');
+                    };
+
+                    synth.speak(utterance);
+                };
+
+                // Android Chrome で cancel() 直後の speak() が無視されるのを防ぐため少し待つ
+                setTimeout(play, 80);
             } catch (e) {
                 showToast('音声の再生に失敗しました', 'warn');
             }
