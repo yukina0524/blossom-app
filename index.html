@@ -2216,33 +2216,128 @@
                     <div class="flex items-center gap-2 flex-wrap">
                         <button type="button" onclick="switchEnglishTab('vocab')" data-english-tab="vocab"
                             class="english-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-700 text-white shadow-xs transition">
-                            📚 単語集（見せるカード）
+                            📚 単語集
                         </button>
-                        <button type="button" onclick="switchEnglishTab('phrases')" data-english-tab="phrases"
+                        <button type="button" onclick="switchEnglishTab('reception')" data-english-tab="reception"
                             class="english-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-purple-50 border border-slate-300 transition">
-                            💬 よく使うフレーズ
+                            🛎️ 受付
+                        </button>
+                        <button type="button" onclick="switchEnglishTab('ski')" data-english-tab="ski"
+                            class="english-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-purple-50 border border-slate-300 transition">
+                            🎿 スキー
+                        </button>
+                        <button type="button" onclick="switchEnglishTab('board')" data-english-tab="board"
+                            class="english-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-purple-50 border border-slate-300 transition">
+                            🏂 ボード
                         </button>
                     </div>
                 </div>
 
                 <!-- 単語集パネル（お客さんに見せる拡大カード対応） -->
-                <div id="english-panel-vocab" class="space-y-4">
+                <div id="english-panel-vocab" class="english-subpanel space-y-4">
                     <div class="rounded-2xl border-2 border-purple-200 bg-purple-50/60 p-3.5 text-xs sm:text-sm font-bold text-purple-950 flex items-center gap-2">
                         <span>👆</span>
-                        <span>下の単語カードをタップすると、レッスン中にお客さんへ見せやすい「特大カード」が開きます。</span>
+                        <span>下の単語カードをタップすると、レッスン中にお客さんへ見せやすい「特大カード」が開き、音声も再生できます。</span>
                     </div>
                     <div id="english-vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                         <!-- JSで描画 -->
                     </div>
                 </div>
 
-                <!-- フレーズパネル -->
-                <div id="english-panel-phrases" class="hidden space-y-4">
+                <!-- 受付パネル -->
+                <div id="english-panel-reception" class="english-subpanel hidden space-y-4">
                     <div class="rounded-2xl border-2 border-purple-200 bg-purple-50/60 p-3.5 text-xs sm:text-sm font-bold text-purple-950 flex items-center gap-2">
                         <span>👆</span>
-                        <span>フレーズをタップすると、そのまま「特大カード」でお客さんに見せられます。</span>
+                        <span>受付フレーズをタップすると「特大カード」が開き、音声を聞くこともできます。</span>
                     </div>
-                    <div id="english-phrases-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <div id="english-reception-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        <!-- JSで描画 -->
+                    </div>
+                </div>
+
+                <!-- スキーパネル -->
+                <div id="english-panel-ski" class="english-subpanel hidden space-y-6">
+                    <div class="rounded-2xl border-2 border-purple-200 bg-purple-50/60 p-3.5 text-xs sm:text-sm font-bold text-purple-950 flex items-center gap-2">
+                        <span>👆</span>
+                        <span>スキー用フレーズをタップすると「特大カード」が開き、音声を聞くこともできます。</span>
+                    </div>
+                    <!-- 準備セクション -->
+                    <div class="space-y-2.5">
+                        <h3 class="text-base sm:text-lg font-black text-purple-950 flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-purple-700 text-white text-xs sm:text-sm">準備</span>
+                            <span>整列・ブーツチェック・説明・体操</span>
+                        </h3>
+                        <div id="english-ski-prep-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <!-- JSで描画 -->
+                        </div>
+                    </div>
+                    <!-- 滑る前セクション -->
+                    <div class="space-y-2.5 pt-3 border-t border-purple-200">
+                        <h3 class="text-base sm:text-lg font-black text-sky-950 flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-sky-700 text-white text-xs sm:text-sm">滑る前</span>
+                            <span>板の装着・歩行・カニ歩き・安全確認</span>
+                        </h3>
+                        <div id="english-ski-before-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <!-- JSで描画 -->
+                        </div>
+                    </div>
+                    <!-- 滑り始め・滑走セクション -->
+                    <div class="space-y-2.5 pt-3 border-t border-purple-200">
+                        <h3 class="text-base sm:text-lg font-black text-slate-950 flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-slate-800 text-white text-xs sm:text-sm">滑り始め</span>
+                            <span>基本姿勢・ハの字・ターン・停止</span>
+                        </h3>
+                        <div id="english-ski-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <!-- JSで描画 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ボードパネル -->
+                <div id="english-panel-board" class="english-subpanel hidden space-y-6">
+                    <div class="rounded-2xl border-2 border-purple-200 bg-purple-50/60 p-3.5 text-xs sm:text-sm font-bold text-purple-950 flex items-center gap-2">
+                        <span>👆</span>
+                        <span>ボード用フレーズをタップすると「特大カード」が開き、音声を聞くこともできます。</span>
+                    </div>
+                    <!-- 準備セクション -->
+                    <div class="space-y-2.5">
+                        <h3 class="text-base sm:text-lg font-black text-purple-950 flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-purple-700 text-white text-xs sm:text-sm">準備</span>
+                            <span>板の扱い・ポイント説明</span>
+                        </h3>
+                        <div id="english-board-prep-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <!-- JSで描画 -->
+                        </div>
+                    </div>
+                    <!-- 滑る前セクション -->
+                    <div class="space-y-2.5 pt-3 border-t border-purple-200">
+                        <h3 class="text-base sm:text-lg font-black text-sky-950 flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-sky-700 text-white text-xs sm:text-sm">滑る前</span>
+                            <span>足の外し方・安全タイミング確認</span>
+                        </h3>
+                        <div id="english-board-before-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <!-- JSで描画 -->
+                        </div>
+                    </div>
+                    <!-- 滑り始め・滑走セクション -->
+                    <div class="space-y-2.5 pt-3 border-t border-purple-200">
+                        <h3 class="text-base sm:text-lg font-black text-slate-950 flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-slate-800 text-white text-xs sm:text-sm">滑り始め</span>
+                            <span>基本姿勢・横滑り・ターン・起き上がり</span>
+                        </h3>
+                        <div id="english-board-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <!-- JSで描画 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ボードパネル -->
+                <div id="english-panel-board" class="english-subpanel hidden space-y-4">
+                    <div class="rounded-2xl border-2 border-purple-200 bg-purple-50/60 p-3.5 text-xs sm:text-sm font-bold text-purple-950 flex items-center gap-2">
+                        <span>👆</span>
+                        <span>ボード用フレーズをタップすると「特大カード」が開き、音声を聞くこともできます。</span>
+                    </div>
+                    <div id="english-board-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                         <!-- JSで描画 -->
                     </div>
                 </div>
@@ -3180,7 +3275,63 @@
             { category: '姿勢・体', en: 'Look ahead', kana: 'ルック アヘッド', ja: '前を見て' },
             { category: 'リフト・安全', en: 'Safety bar down', kana: 'セーフティ バー ダウン', ja: '安全バーを下げてください' },
             { category: 'リフト・安全', en: 'Safety bar up', kana: 'セーフティ バー アップ', ja: '安全バーを上げてください' },
-            { category: 'リフト・安全', en: 'Follow me', kana: 'フォロー ミー', ja: '私についてきてください' }
+            { category: 'リフト・安全', en: 'Follow me', kana: 'フォロー ミー', ja: '私についてきてください' },
+            // 斜面・雪質（Ski Terminology）
+            { category: '斜面・雪質', en: 'slope', kana: 'スロープ', ja: '斜面' },
+            { category: '斜面・雪質', en: 'groomed slope', kana: 'グルームド スロープ', ja: '整地' },
+            { category: '斜面・雪質', en: 'mogul slope', kana: 'モーグル スロープ', ja: 'こぶ斜面' },
+            { category: '斜面・雪質', en: 'icy slope', kana: 'アイシー スロープ', ja: 'アイスバーン' },
+            { category: '斜面・雪質', en: 'gentle slope', kana: 'ジェントル スロープ', ja: '緩斜面' },
+            { category: '斜面・雪質', en: 'steep slope', kana: 'スティープ スロープ', ja: '急斜面' },
+            { category: '斜面・雪質', en: 'new snow', kana: 'ニュー スノー', ja: '新雪' },
+            { category: '斜面・雪質', en: 'deep snow', kana: 'ディープ スノー', ja: '深雪' },
+            { category: '斜面・雪質', en: 'wet snow', kana: 'ウェット スノー', ja: '湿雪' },
+            { category: '斜面・雪質', en: 'off piste', kana: 'オフ ピステ', ja: 'コース外、オフピステ' },
+            { category: '斜面・雪質', en: 'avalanche', kana: 'アヴァランチ', ja: '雪崩' },
+            // スキー操作・ターン
+            { category: 'スキー操作', en: 'downhill ski', kana: 'ダウンヒル スキー', ja: '谷スキー' },
+            { category: 'スキー操作', en: 'uphill ski', kana: 'アップヒル スキー', ja: '山スキー' },
+            { category: 'スキー操作', en: 'outside ski/edge', kana: 'アウトサイド スキー / エッジ', ja: '外スキー / エッジ' },
+            { category: 'スキー操作', en: 'inside ski/edge', kana: 'インサイド スキー / エッジ', ja: '内スキー / エッジ' },
+            { category: 'スキー操作', en: 'skid', kana: 'スキッド', ja: 'ずらす' },
+            { category: 'スキー操作', en: 'carve', kana: 'カーヴ', ja: 'きる' },
+            { category: 'スキー操作', en: 'side slip', kana: 'サイド スリップ', ja: '横滑り' },
+            { category: 'スキー操作', en: 'straight run', kana: 'ストレート ラン', ja: '直滑降' },
+            { category: 'スキー操作', en: 'traverse', kana: 'トラヴァース', ja: '斜滑降' },
+            { category: 'ターン・姿勢', en: 'snow plow/wedge turn', kana: 'スノー プラウ / ウェッジ ターン', ja: 'プルーク・ボーゲン' },
+            { category: 'ターン・姿勢', en: 'stem turn', kana: 'ステム ターン', ja: 'シュテム・ターン' },
+            { category: 'ターン・姿勢', en: 'parallel turn', kana: 'パラレル ターン', ja: 'パラレル・ターン' },
+            { category: 'ターン・姿勢', en: 'short turn', kana: 'ショート ターン', ja: '小回り' },
+            { category: 'ターン・姿勢', en: 'long turn', kana: 'ロング ターン', ja: '大回り' },
+            { category: 'ターン・姿勢', en: 'falling leaf', kana: 'フォーリング リーフ', ja: '木の葉落とし' },
+            { category: 'ターン・姿勢', en: 'telemark position', kana: 'テレマーク ポジション', ja: 'テレマーク姿勢' },
+            // レベル
+            { category: 'レベル', en: 'beginner skier/snowboarder/telemarker', kana: 'ビギナー スキーヤー / スノーボーダー / テレマーカー', ja: '初心者' },
+            { category: 'レベル', en: 'intermediate skier/snowboarder/telemarker', kana: 'インターミディエイト スキーヤー / スノーボーダー / テレマーカー', ja: '中級者' },
+            { category: 'レベル', en: 'advanced skier/snowboarder/telemarker', kana: 'アドヴァンスド スキーヤー / スノーボーダー / テレマーカー', ja: '上級者' },
+            // スキー道具（Skis）
+            { category: 'スキー道具', en: 'tip', kana: 'ティップ', ja: 'トップ' },
+            { category: 'スキー道具', en: 'tail', kana: 'テイル', ja: 'テール' },
+            { category: 'スキー道具', en: 'base', kana: 'ベース', ja: '滑走面、ソール' },
+            { category: 'スキー道具', en: 'bindings', kana: 'バインディングス', ja: 'ビンディング、バインディング、金具' },
+            { category: 'スキー道具', en: 'side cut', kana: 'サイド カット', ja: 'サイドカーブ' },
+            { category: 'スキー道具', en: 'edges', kana: 'エッジズ', ja: 'エッジ' },
+            { category: 'スキー道具', en: 'flex', kana: 'フレックス', ja: 'フレックス' },
+            { category: 'スキー道具', en: 'bend', kana: 'ベンド', ja: 'ベンド' },
+            { category: 'スキー道具', en: 'torsion', kana: 'トーション', ja: 'ねじれ' },
+            // 体の部位（Body Parts）
+            { category: '体の部位', en: 'head', kana: 'ヘッド', ja: '頭' },
+            { category: '体の部位', en: 'arms', kana: 'アームズ', ja: '腕' },
+            { category: '体の部位', en: 'elbows', kana: 'エルボウズ', ja: '肘' },
+            { category: '体の部位', en: 'wrist', kana: 'リスト', ja: '手首' },
+            { category: '体の部位', en: 'hips', kana: 'ヒップス', ja: '腰' },
+            { category: '体の部位', en: 'thighs', kana: 'サイズ', ja: '腿' },
+            { category: '体の部位', en: 'legs', kana: 'レッグズ', ja: '脚' },
+            { category: '体の部位', en: 'knee', kana: 'ニー', ja: '膝' },
+            { category: '体の部位', en: 'feet', kana: 'フィート', ja: '足' },
+            { category: '体の部位', en: 'ankles', kana: 'アンクルズ', ja: '足首' },
+            { category: '体の部位', en: 'sole of foot', kana: 'ソウル オブ フット', ja: '足裏' },
+            { category: '体の部位', en: 'ball of foot', kana: 'ボール オブ フット', ja: '母指球' }
         ];
 
         const ENGLISH_PHRASES_LIST = [
@@ -3193,6 +3344,150 @@
             { category: '集合', en: 'Please come back 10 minutes before the end.', kana: 'プリーズ カム バック テン ミニッツ ビフォア ジ エンド', ja: '終了10分前にお迎えに来てください' }
         ];
 
+        const ENGLISH_RECEPTION_LIST = [
+            { category: '受付案内', en: 'Regular lesson: Japanese only.', kana: 'レギュラー レッスン ジャパニーズ オンリー', ja: 'レギュラーレッスンは日本語を理解できる方のみ受講できます。' },
+            { category: '受付案内', en: 'For safety. No Japanese, dangerous.', kana: 'フォー セイフティ ノー ジャパニーズ デンジャラス', ja: 'コミュニケーションを取れないと危険だからです。' },
+            { category: '受付案内', en: 'Private: simple English, gestures.', kana: 'プライベート シンプル イングリッシュ ジェスチャーズ', ja: 'プライベートレッスンは少しの英語とボディランゲージでレッスンします。' },
+            { category: '予約確認', en: 'One moment, please. / Let me check.', kana: 'ワン モーメント プリーズ / レット ミー チェック', ja: '確認します。' },
+            { category: '予約確認', en: 'Full today. Sorry.', kana: 'フル トゥデイ ソーリー', ja: '予約がいっぱいです。今日は受けれるレッスンがないです。' },
+            { category: '予約確認', en: 'This time is OK.', kana: 'ディス タイム イズ オーケー', ja: 'この時間なら予約が可能です。' },
+            { category: '予約確認', en: 'Available. / OK.', kana: 'アベイラブル / オーケー', ja: '予約可能です。' },
+            { category: '申込書', en: 'Write here,', kana: 'ライト ヒア', ja: '申込書の記入をお願いします。' },
+            { category: '申込書', en: 'Name, phone, country, age.', kana: 'ネーム フォン カントリー エイジ', ja: '名前・電話番号・国・年齢を書いてください' },
+            { category: 'レベル確認', en: 'First time skiing?', kana: 'ファースト タイム スキーイング', ja: 'スキーは初めてですか？' },
+            { category: 'レベル確認', en: 'First time snowboarding?', kana: 'ファースト タイム スノーボーディング', ja: 'スノーボードは初めてですか？' },
+            { category: 'レベル確認', en: 'Your ski level? / Beginner?', kana: 'ユア スキー レベル / ビギナー', ja: 'どのぐらい滑れますか？' },
+            { category: '人数・班', en: 'How many people?', kana: 'ハウ メニー ピーポー', ja: '何人で受けますか？' },
+            { category: '人数・班', en: 'All same level?', kana: 'オール セイム レベル', ja: '全員レベルは一緒ですか？' }
+        ];
+
+        const ENGLISH_SKI_PREP_LIST = [
+            { category: '準備', en: 'Make a line', kana: 'メイク ア ライン', ja: '一列に並んで（列を作って）' },
+            { category: '準備', en: 'Stand next to your skis.', kana: 'スタンド ネクスト トゥ ユア スキーズ', ja: 'スキーの横に立って' },
+            { category: '準備', en: "Let's check your boots.", kana: 'レッツ チェック ユア ブーツ', ja: 'ブーツのチェックをします' },
+            { category: '準備', en: 'Does anything hurt?', kana: 'ダズ エニシング ハート？', ja: '痛いところはないですか' },
+            { category: '準備', en: 'Do you have your gloves?', kana: 'ドゥ ユー ハヴ ユア グローブス？', ja: '手袋は持っていますか' },
+            { category: '準備', en: 'Put your gloves on', kana: 'プット ユア グローブス オン', ja: '手袋を付けてください' },
+            { category: '準備', en: 'explain the equipment', kana: 'エクスプレイン ジ イクイップメント', ja: '用具の説明をします' },
+            { category: '準備', en: 'The edges are sharp', kana: 'ジ エッジズ アー シャープ', ja: 'エッジは、とがっています（危ないので素手で触らない）' },
+            { category: '準備', en: "don't touch them", kana: 'ドント タッチ ゼム', ja: '素手で触らないでください' },
+            { category: '準備', en: "Let's warm up", kana: 'レッツ ウォーム アップ', ja: '体操をします' },
+            { category: '準備', en: 'Here is the key point', kana: 'ヒア イズ ザ キー ポイント', ja: 'ここが重要なポイントです' },
+            { category: '準備', en: 'There are three key points to remember today.', kana: 'ゼア アー スリー キー ポインツ トゥ リメンバー トゥデイ', ja: '今日覚えてほしい大切なポイントは3つあります' },
+            { category: '準備', en: "We're going to practice without your skis/board", kana: 'ウィーアー ゴーイング トゥ プラクティス ウィズアウト ユア スキーズ/ボード', ja: '板を付けずに練習します' },
+            { category: '準備', en: 'Keep your skis/board off for now', kana: 'キープ ユア スキーズ/ボード オフ フォー ナウ', ja: 'まだ、板を付けないでください' },
+            { category: '準備', en: 'Copy me', kana: 'コピー ミー', ja: '真似してください' },
+            { category: '準備', en: "Let's try it", kana: 'レッツ トライ イット', ja: 'やってみましょう' }
+        ];
+
+        const ENGLISH_SKI_BEFORE_LIST = [
+            { category: '滑る前', en: 'This is the front of the ski', kana: 'ディス イズ ザ フロント オブ ザ スキー', ja: 'スキー板の前はこっち' },
+            { category: '滑る前', en: 'this is the tail of the ski', kana: 'ディス イズ ザ テイル オブ ザ スキー', ja: 'スキー板の後ろはこっち' },
+            { category: '滑る前', en: 'put your toe into the front of the binding', kana: 'プット ユア トゥ イントゥ ザ フロント オブ ザ バインディング', ja: 'ブーツの先をビンディングの前に入れる' },
+            { category: '滑る前', en: 'Line up your heel with the back of the binding', kana: 'ライン アップ ユア ヒール ウィズ ザ バック オブ ザ バインディング', ja: 'ブーツの後ろをビンディングの後ろに合わせる' },
+            { category: '滑る前', en: 'Put one ski on', kana: 'プット ワン スキー オン', ja: '片足にスキーをつける' },
+            { category: '滑る前', en: 'Put both skis on', kana: 'プット ボース スキーズ オン', ja: '両足にスキーをつける' },
+            { category: '滑る前', en: 'walk', kana: 'ウォーク', ja: '歩く' },
+            { category: '滑る前', en: 'Step forward with the foot without a ski', kana: 'ステップ フォワード ウィズ ザ フット ウィズアウト ア スキー', ja: 'スキーをつけていない足を前に出す' },
+            { category: '滑る前', en: 'Move your body forward', kana: 'ムーヴ ユア ボディ フォワード', ja: '体を前に動かす' },
+            { category: '滑る前', en: 'Slide the ski on your foot', kana: 'スライド ザ スキー オン ユア フット', ja: '片足のスキーを滑らせる（滑らす）' },
+            { category: '滑る前', en: 'Sidestep up the slope', kana: 'サイドステップ アップ ザ スロープ', ja: 'カニ歩きで斜面を登ってください' },
+            { category: '滑る前', en: 'Sidestep up the slope with your skis sideways', kana: 'サイドステップ アップ ザ スロープ ウィズ ユア スキーズ サイドウェイズ', ja: 'スキーを横にして斜面を登る' },
+            { category: '滑る前', en: 'Keep your skis sideways across the hill.', kana: 'キープ ユア スキーズ サイドウェイズ アクロス ザ ヒル', ja: '板を斜面の傾きに対して垂直に' },
+            { category: '滑る前', en: 'start with your downhill side', kana: 'スタート ウィズ ユア ダウンヒル サイド', ja: '谷側のスキーから' },
+            { category: '滑る前', en: 'make a pizza shape with your boots', kana: 'メイク ア ピザ シェイプ ウィズ ユア ブーツ', ja: 'ブーツでハの字をつくる' },
+            { category: '滑る前', en: 'Make the wedge one boot at a time', kana: 'メイク ザ ウェッジ ワン ブーツ アット ア タイム', ja: '片方ずつハの字をつくる' },
+            { category: '滑る前', en: 'Keep the front of your boots close together', kana: 'キープ ザ フロント オブ ユア ブーツ クローズ トゥギャザー', ja: 'ブーツの前は閉じて' },
+            { category: '滑る前', en: 'Open your heels wide', kana: 'オープン ユア ヒールズ ワイド', ja: 'ブーツの後ろを大きく開く' },
+            { category: '滑る前', en: 'Move to the side', kana: 'ムーヴ トゥ ザ サイド', ja: '端に寄ってください' },
+            { category: '滑る前', en: 'Come down one at a time when I signal you', kana: 'カム ダウン ワン アット ア タイム ウェン アイ シグナル ユー', ja: '私が合図したら一人ずつ滑り降りてきてください' },
+            { category: '滑る前', en: 'Come down one at a time when I wave my hand', kana: 'カム ダウン ワン アット ア タイム ウェン アイ ウェイヴ マイ ハンド', ja: '手を振ったら一人ずつ来てください' },
+            { category: '滑る前', en: "Look around and come down when it's safe", kana: 'ルック アラウンド アンド カム ダウン ウェン イッツ セーフ', ja: '周りを見て、安全なタイミングで来てください' },
+            { category: '滑る前', en: "Make sure to look uphill and come when it's clear", kana: 'メイク シュア トゥ ルック アップヒル アンド カム ウェン イッツ クリア', ja: '必ず上を見て、だれも来ていない安全なタイミングで来てください' }
+        ];
+
+        const ENGLISH_SKI_LIST = [
+            { category: '滑り始め', en: 'Bend your joints', kana: 'ベンド ユア ジョインツ', ja: '関節をまげて' },
+            { category: '滑り始め', en: 'Bend your knees', kana: 'ベンド ユア ニーズ', ja: '膝を曲げる' },
+            { category: '滑り始め', en: 'Bend your knees slightly inward', kana: 'ベンド ユア ニーズ スライトリー インワード', ja: '膝を少し内側に' },
+            { category: '滑り始め', en: 'Open your knees slightly', kana: 'オープン ユア ニーズ スライトリー', ja: '膝を少し広げて' },
+            { category: '滑り始め', en: 'Keep your knees soft', kana: 'キープ ユア ニーズ ソフト', ja: 'ひざを柔らかく使って' },
+            { category: '滑り始め', en: 'Hinge at your hips', kana: 'ヒンジ アット ユア ヒップス', ja: '股関節から上体を軽く折り曲げて' },
+            { category: '滑り始め', en: 'Keep your hips up', kana: 'キープ ユア ヒップス アップ', ja: 'おしりを下げない' },
+            { category: '滑り始め', en: 'stand up a bit taller', kana: 'スタンド アップ ア ビット トーラー', ja: 'おしりを起こして' },
+            { category: '滑り始め', en: "Don't lean back", kana: 'ドント リーン バック', ja: '後傾にならないで' },
+            { category: '滑り始め', en: 'Point your belly button downhill.', kana: 'ポイント ユア ベリー ボタン ダウンヒル', ja: 'おへそ下向き' },
+            { category: '滑り始め', en: 'keep your hands in front of you', kana: 'キープ ユア ハンズ イン フロント オブ ユー', ja: '手を前に' },
+            { category: '滑り始め', en: 'Plant your poles in front of you', kana: 'プラント ユア ポールズ イン フロント オブ ユー', ja: 'ストックを前について' },
+            { category: '滑り始め', en: 'Push off', kana: 'プッシュ オフ', ja: '漕ぐ' },
+            { category: '滑り始め', en: 'Look forward', kana: 'ルック フォワード', ja: '前を見て' },
+            { category: '滑り始め', en: 'head up', kana: 'ヘッド アップ', ja: '顔を上げて' },
+            { category: '滑り始め', en: 'Look down the slope', kana: 'ルック ダウン ザ スロープ', ja: '斜面の下をみて' },
+            { category: '滑り始め', en: 'Look where you want to go', kana: 'ルック ウェア ユー ウォント トゥ ゴー', ja: '行きたい方向をみて' },
+            { category: '滑り始め', en: 'Move slowly', kana: 'ムーヴ スローリー', ja: 'ゆっくり動いてください' },
+            { category: '滑り始め', en: 'Take your time', kana: 'テイク ユア タイム', ja: '急がないで' },
+            { category: '滑り始め', en: 'Push your heels out', kana: 'プッシュ ユア ヒールズ アウト', ja: 'かかとを広げる' },
+            { category: '滑り始め', en: 'A little wider', kana: 'ア リトル ワイダー', ja: 'もう少し広げて' },
+            { category: '滑り始め', en: 'Bring them back together', kana: 'ブリング ゼム バック トゥギャザー', ja: '閉じて' },
+            { category: '滑り始め', en: "Don't move your toes", kana: 'ドント ムーヴ ユア トーズ', ja: 'つま先は動かさない' },
+            { category: '滑り始め', en: 'Open and close', kana: 'オープン アンド クローズ', ja: '開いて閉じて' },
+            { category: '滑り始め', en: 'Bring the tails of your skis together', kana: 'ブリング ザ テイルズ オブ ユア スキーズ トゥギャザー', ja: 'スキーの後ろを閉じる' },
+            { category: '滑り始め', en: 'make a wedge', kana: 'メイク ア ウェッジ', ja: 'ハの字を作って' },
+            { category: '滑り始め', en: 'Quickly push the tails of your skis out', kana: 'クイックリー プッシュ ザ テイルズ オブ ユア スキーズ アウト', ja: 'すぐにスキー板の後ろを開く' },
+            { category: '滑り始め', en: 'push your tails wide apart', kana: 'プッシュ ユア テイルズ ワイド アパート', ja: '後ろを大きく開く' },
+            { category: '滑り始め', en: 'Push them out wide until you stop', kana: 'プッシュ ゼム アウト ワイド アンティル ユー ストップ', ja: '止まるまで大きく開く' },
+            { category: '滑り始め', en: 'Scrape the snow with your skis', kana: 'スクレイプ ザ スノー ウィズ ユア スキーズ', ja: 'スキーで雪を削るように' },
+            { category: '滑り始め', en: 'Once you stop, take off your skis and walk back up', kana: 'ワンス ユー ストップ テイク オフ ユア スキーズ アンド ウォーク バック アップ', ja: '止まったらスキーを外して上る' },
+            { category: '滑り始め', en: "Let's go down to the bottom", kana: 'レッツ ゴー ダウン トゥ ザ ボトム', ja: '一番下まで降りましょう' },
+            { category: '滑り始め', en: 'Put weight on your outside ski.', kana: 'プット ウェイト オン ユア アウトサイド スキー', ja: '外側のスキーに体重を乗せましょう' },
+            { category: '滑り始め', en: 'Keep your skis parallel.', kana: 'キープ ユア スキーズ パラレル', ja: 'スキー板を平行に保ちましょう' }
+        ];
+
+        const ENGLISH_BOARD_PREP_LIST = [
+            { category: '準備', en: "We're going to practice without your skis/board", kana: 'ウィーアー ゴーイング トゥ プラクティス ウィズアウト ユア スキーズ/ボード', ja: '板を付けずに練習します' },
+            { category: '準備', en: 'Keep your skis/board off for now', kana: 'キープ ユア スキーズ/ボード オフ フォー ナウ', ja: 'まだ、板を付けないでください' },
+            { category: '準備', en: 'Here is the key point', kana: 'ヒア イズ ザ キー ポイント', ja: 'ここが重要なポイントです' },
+            { category: '準備', en: 'There are three key points to remember today.', kana: 'ゼア アー スリー キー ポインツ トゥ リメンバー トゥデイ', ja: '今日覚えてほしい大切なポイントは3つあります' },
+            { category: '準備', en: 'Never leave your board upside down.', kana: 'ネバー リーブ ユア ボード アップサイド ダウン', ja: '板は裏返して置かないようにしましょう' },
+            { category: '準備', en: 'Copy me', kana: 'コピー ミー', ja: '真似してください' },
+            { category: '準備', en: "Let's try it", kana: 'レッツ トライ イット', ja: 'やってみましょう' }
+        ];
+
+        const ENGLISH_BOARD_BEFORE_LIST = [
+            { category: '滑る前', en: 'Unstrap your feet from the board.', kana: 'アンストラップ ユア フィート フロム ザ ボード', ja: '板から足を外してください' },
+            { category: '滑る前', en: 'Move to the side', kana: 'ムーヴ トゥ ザ サイド', ja: '端に寄ってください' },
+            { category: '滑る前', en: 'Come down one at a time when I signal you', kana: 'カム ダウン ワン アット ア タイム ウェン アイ シグナル ユー', ja: '私が合図したら一人ずつ滑り降りてきてください' },
+            { category: '滑る前', en: 'Come down one at a time when I wave my hand', kana: 'カム ダウン ワン アット ア タイム ウェン アイ ウェイヴ マイ ハンド', ja: '手を振ったら一人ずつ来てください' },
+            { category: '滑る前', en: "Look around and come down when it's safe", kana: 'ルック アラウンド アンド カム ダウン ウェン イッツ セーフ', ja: '周りを見て、安全なタイミングで来てください' },
+            { category: '滑る前', en: "Make sure to look uphill and come when it's clear", kana: 'メイク シュア トゥ ルック アップヒル アンド カム ウェン イッツ クリア', ja: '必ず上を見て、だれも来ていない安全なタイミングで来てください' }
+        ];
+
+        const ENGLISH_BOARD_LIST = [
+            { category: '滑り始め', en: 'Keep your knees soft.', kana: 'キープ ユア ニーズ ソフト', ja: 'ひざを柔らかく使いましょう' },
+            { category: '滑り始め', en: 'Hinge at your hips', kana: 'ヒンジ アット ユア ヒップス', ja: '股関節から上体を軽く折り曲げて' },
+            { category: '滑り始め', en: "Don't lean back", kana: 'ドント リーン バック', ja: '後傾にならないで' },
+            { category: '滑り始め', en: 'Move slowly', kana: 'ムーヴ スローリー', ja: 'ゆっくり動いてください' },
+            { category: '滑り始め', en: 'Take your time', kana: 'テイク ユア タイム', ja: '急がないで' },
+            { category: '滑り始め', en: 'Look where you want to go', kana: 'ルック ウェア ユー ウォント トゥ ゴー', ja: '行きたい方向をみて' },
+            { category: '滑り始め', en: 'Heelside slip: lift your toes.', kana: 'ヒールサイド スリップ リフト ユア トーズ', ja: 'ヒールサイド横滑り：つま先を上げましょう' },
+            { category: '滑り始め', en: 'Toeside slip: lift your heels.', kana: 'トゥサイド スリップ リフト ユア ヒールズ', ja: 'トゥサイド横滑り：かかとを上げましょう' },
+            { category: '滑り始め', en: 'Look where you want to turn.', kana: 'ルック ウェア ユー ウォント トゥ ターン', ja: '曲がりたい方向をしっかり見ましょう' },
+            { category: '滑り始め', en: 'Use your board edge to stand up.', kana: 'ユーズ ユア ボード エッジ トゥ スタンド アップ', ja: 'エッジを使って立ち上がりましょう' },
+            { category: '滑り始め', en: "Let's go down to the bottom", kana: 'レッツ ゴー ダウン トゥ ザ ボトム', ja: '一番下まで降りましょう' }
+        ];
+
+        const ENGLISH_LIST_MAP = {
+            vocab: ENGLISH_VOCAB_LIST,
+            phrases: ENGLISH_PHRASES_LIST,
+            reception: ENGLISH_RECEPTION_LIST,
+            ski_prep: ENGLISH_SKI_PREP_LIST,
+            ski_before: ENGLISH_SKI_BEFORE_LIST,
+            ski: ENGLISH_SKI_LIST,
+            board_prep: ENGLISH_BOARD_PREP_LIST,
+            board_before: ENGLISH_BOARD_BEFORE_LIST,
+            board: ENGLISH_BOARD_LIST
+        };
+
         let currentEnglishShowList = ENGLISH_VOCAB_LIST;
         let currentEnglishShowIndex = 0;
 
@@ -3203,15 +3498,36 @@
                     ? 'english-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-700 text-white shadow-xs transition'
                     : 'english-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-purple-50 border border-slate-300 transition';
             });
-            const vocabPanel = document.getElementById('english-panel-vocab');
-            const phrasesPanel = document.getElementById('english-panel-phrases');
-            if (vocabPanel) vocabPanel.classList.toggle('hidden', tabKey !== 'vocab');
-            if (phrasesPanel) phrasesPanel.classList.toggle('hidden', tabKey !== 'phrases');
+            document.querySelectorAll('.english-subpanel').forEach((panel) => {
+                panel.classList.toggle('hidden', panel.id !== `english-panel-${tabKey}`);
+            });
+        }
+
+        function buildEnglishCardHtml(type, list, gridClass) {
+            return `
+                <div class="${gridClass}">
+                    ${list.map((item, idx) => `
+                        <button type="button" onclick="openEnglishShowModal('${type}', ${idx})"
+                            class="text-left rounded-2xl border-2 border-purple-200 hover:border-purple-500 bg-white hover:bg-purple-50/60 p-4 shadow-xs transition space-y-1.5">
+                            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-950 text-xs font-black">${item.category}</span>
+                            <div class="text-lg sm:text-xl font-black text-slate-950">${item.en}</div>
+                            <div class="text-xs font-bold text-purple-700">${item.kana}</div>
+                            <div class="text-sm font-extrabold text-slate-700">${item.ja}</div>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
         }
 
         function renderEnglishCards() {
             const vocabGrid = document.getElementById('english-vocab-grid');
-            const phrasesGrid = document.getElementById('english-phrases-grid');
+            const receptionGrid = document.getElementById('english-reception-grid');
+            const skiPrepGrid = document.getElementById('english-ski-prep-grid');
+            const skiBeforeGrid = document.getElementById('english-ski-before-grid');
+            const skiGrid = document.getElementById('english-ski-grid');
+            const boardPrepGrid = document.getElementById('english-board-prep-grid');
+            const boardBeforeGrid = document.getElementById('english-board-before-grid');
+            const boardGrid = document.getElementById('english-board-grid');
 
             if (vocabGrid) {
                 vocabGrid.innerHTML = ENGLISH_VOCAB_LIST.map((item, idx) => `
@@ -3225,9 +3541,81 @@
                 `).join('');
             }
 
-            if (phrasesGrid) {
-                phrasesGrid.innerHTML = ENGLISH_PHRASES_LIST.map((item, idx) => `
-                    <button type="button" onclick="openEnglishShowModal('phrases', ${idx})"
+            if (receptionGrid) {
+                receptionGrid.innerHTML = ENGLISH_RECEPTION_LIST.map((item, idx) => `
+                    <button type="button" onclick="openEnglishShowModal('reception', ${idx})"
+                        class="text-left rounded-2xl border-2 border-purple-200 hover:border-purple-500 bg-white hover:bg-purple-50/60 p-4 shadow-xs transition space-y-1.5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-950 text-xs font-black">${item.category}</span>
+                        <div class="text-lg font-black text-slate-950">${item.en}</div>
+                        <div class="text-xs font-bold text-purple-700">${item.kana}</div>
+                        <div class="text-sm font-extrabold text-slate-700">${item.ja}</div>
+                    </button>
+                `).join('');
+            }
+
+            if (skiPrepGrid) {
+                skiPrepGrid.innerHTML = ENGLISH_SKI_PREP_LIST.map((item, idx) => `
+                    <button type="button" onclick="openEnglishShowModal('ski_prep', ${idx})"
+                        class="text-left rounded-2xl border-2 border-purple-200 hover:border-purple-500 bg-white hover:bg-purple-50/60 p-4 shadow-xs transition space-y-1.5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-950 text-xs font-black">${item.category}</span>
+                        <div class="text-lg font-black text-slate-950">${item.en}</div>
+                        <div class="text-xs font-bold text-purple-700">${item.kana}</div>
+                        <div class="text-sm font-extrabold text-slate-700">${item.ja}</div>
+                    </button>
+                `).join('');
+            }
+
+            if (skiBeforeGrid) {
+                skiBeforeGrid.innerHTML = ENGLISH_SKI_BEFORE_LIST.map((item, idx) => `
+                    <button type="button" onclick="openEnglishShowModal('ski_before', ${idx})"
+                        class="text-left rounded-2xl border-2 border-sky-200 hover:border-sky-500 bg-white hover:bg-sky-50/60 p-4 shadow-xs transition space-y-1.5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-950 text-xs font-black">${item.category}</span>
+                        <div class="text-lg font-black text-slate-950">${item.en}</div>
+                        <div class="text-xs font-bold text-sky-700">${item.kana}</div>
+                        <div class="text-sm font-extrabold text-slate-700">${item.ja}</div>
+                    </button>
+                `).join('');
+            }
+
+            if (skiGrid) {
+                skiGrid.innerHTML = ENGLISH_SKI_LIST.map((item, idx) => `
+                    <button type="button" onclick="openEnglishShowModal('ski', ${idx})"
+                        class="text-left rounded-2xl border-2 border-purple-200 hover:border-purple-500 bg-white hover:bg-purple-50/60 p-4 shadow-xs transition space-y-1.5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-950 text-xs font-black">${item.category}</span>
+                        <div class="text-lg font-black text-slate-950">${item.en}</div>
+                        <div class="text-xs font-bold text-purple-700">${item.kana}</div>
+                        <div class="text-sm font-extrabold text-slate-700">${item.ja}</div>
+                    </button>
+                `).join('');
+            }
+
+            if (boardPrepGrid) {
+                boardPrepGrid.innerHTML = ENGLISH_BOARD_PREP_LIST.map((item, idx) => `
+                    <button type="button" onclick="openEnglishShowModal('board_prep', ${idx})"
+                        class="text-left rounded-2xl border-2 border-purple-200 hover:border-purple-500 bg-white hover:bg-purple-50/60 p-4 shadow-xs transition space-y-1.5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-950 text-xs font-black">${item.category}</span>
+                        <div class="text-lg font-black text-slate-950">${item.en}</div>
+                        <div class="text-xs font-bold text-purple-700">${item.kana}</div>
+                        <div class="text-sm font-extrabold text-slate-700">${item.ja}</div>
+                    </button>
+                `).join('');
+            }
+
+            if (boardBeforeGrid) {
+                boardBeforeGrid.innerHTML = ENGLISH_BOARD_BEFORE_LIST.map((item, idx) => `
+                    <button type="button" onclick="openEnglishShowModal('board_before', ${idx})"
+                        class="text-left rounded-2xl border-2 border-sky-200 hover:border-sky-500 bg-white hover:bg-sky-50/60 p-4 shadow-xs transition space-y-1.5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-950 text-xs font-black">${item.category}</span>
+                        <div class="text-lg font-black text-slate-950">${item.en}</div>
+                        <div class="text-xs font-bold text-sky-700">${item.kana}</div>
+                        <div class="text-sm font-extrabold text-slate-700">${item.ja}</div>
+                    </button>
+                `).join('');
+            }
+
+            if (boardGrid) {
+                boardGrid.innerHTML = ENGLISH_BOARD_LIST.map((item, idx) => `
+                    <button type="button" onclick="openEnglishShowModal('board', ${idx})"
                         class="text-left rounded-2xl border-2 border-purple-200 hover:border-purple-500 bg-white hover:bg-purple-50/60 p-4 shadow-xs transition space-y-1.5">
                         <span class="inline-block px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-950 text-xs font-black">${item.category}</span>
                         <div class="text-lg font-black text-slate-950">${item.en}</div>
@@ -3239,7 +3627,7 @@
         }
 
         function openEnglishShowModal(type, index) {
-            currentEnglishShowList = type === 'phrases' ? ENGLISH_PHRASES_LIST : ENGLISH_VOCAB_LIST;
+            currentEnglishShowList = ENGLISH_LIST_MAP[type] || ENGLISH_VOCAB_LIST;
             currentEnglishShowIndex = index;
             updateEnglishShowModalContent();
             const modal = document.getElementById('english-show-modal');
