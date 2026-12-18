@@ -97,10 +97,6 @@
                     class="hidden px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 shadow transition">
                     ↩ 編集初期化
                 </button>
-                <button type="button" onclick="openSelfPasswordModal()"
-                    class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow transition">
-                    🔑 PASS変更
-                </button>
                 <button type="button" onclick="handleAppLogout()"
                     class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-rose-600 hover:bg-rose-500 text-white shadow transition">
                     ログアウト
@@ -1324,6 +1320,7 @@
                         <select id="new-user-role" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 bg-white text-sm font-bold">
                             <option value="parttime">非常勤</option>
                             <option value="fulltime">常勤</option>
+                            <option value="tm">TM</option>
                             <option value="admin">管理者</option>
                         </select>
                     </div>
@@ -1536,77 +1533,77 @@
     </script>
 
     <script>
-        const STORAGE_USERS_KEY = 'blossom_staff_users_v4';
+        const STORAGE_USERS_KEY = 'blossom_staff_users_v5';
         const STORAGE_SESSION_KEY = 'blossom_current_user_id_v4';
         const STORAGE_PAGE_EDITS_KEY = 'blossom_admin_page_edits_v1';
 
         const DEFAULT_STAFF_ACCOUNTS = [
-            { id: 'admin', name: 'システム管理者', pass: '0000', role: 'admin', active: true },
-            { id: 'yukina', name: '吉村 有希菜', pass: '0000', role: 'admin', active: true },
-            { id: 'sasaki', name: '佐々木 千秋', pass: '0001', role: 'parttime', active: true },
-            { id: 'hujioka', name: '藤岡 正吾', pass: '0001', role: 'parttime', active: true },
-            { id: 'takakura', name: '高倉 靖志', pass: '0001', role: 'parttime', active: true },
-            { id: 'siniti', name: '佐々木 真一', pass: '0001', role: 'parttime', active: true },
-            { id: 'eguro', name: '江黒 千鶴子', pass: '0001', role: 'parttime', active: true },
-            { id: 'kitano', name: '北野 嘉昭', pass: '0001', role: 'fulltime', active: true },
-            { id: 'kobayashi', name: '小林 貫太', pass: '0001', role: 'parttime', active: true },
-            { id: 'morita', name: '守田 耕治', pass: '0001', role: 'fulltime', active: true },
-            { id: 'adati', name: '安達 晋吾', pass: '0001', role: 'parttime', active: true },
-            { id: 'inoue', name: '井上 隆史', pass: '0001', role: 'parttime', active: true },
-            { id: 'nishioka', name: '西岡 万智', pass: '0001', role: 'parttime', active: true },
-            { id: 'okamoto', name: '岡本 正巳', pass: '0001', role: 'fulltime', active: true },
-            { id: 'nakagawa', name: '中川 伸和', pass: '0001', role: 'parttime', active: true },
-            { id: 'shiomi', name: '塩見 哲大', pass: '0001', role: 'parttime', active: true },
-            { id: 'hujishiro', name: '藤城 昌史', pass: '0001', role: 'parttime', active: true },
-            { id: 'ookubo', name: '大久保 雅宏', pass: '0001', role: 'parttime', active: true },
-            { id: 'hirata', name: '平田 里奈', pass: '0001', role: 'parttime', active: true },
-            { id: 'ishiguro', name: '石黒 正生', pass: '0001', role: 'parttime', active: true },
-            { id: 'maegawa', name: '前川 憲治', pass: '0001', role: 'parttime', active: true },
-            { id: 'konomi', name: '馬場 木の実', pass: '0001', role: 'fulltime', active: true },
-            { id: 'yamada', name: '山田 淳一', pass: '0001', role: 'fulltime', active: true },
-            { id: 'toshikura', name: '利倉 隆夫', pass: '0001', role: 'parttime', active: true },
-            { id: 'chiho', name: '杉本 知穂', pass: '0001', role: 'parttime', active: true },
-            { id: 'kawamura', name: '河村 圭介', pass: '0001', role: 'parttime', active: true },
-            { id: 'onodera', name: '小野寺 卓馬', pass: '0001', role: 'parttime', active: true },
-            { id: 'setta', name: '説田 哲', pass: '0001', role: 'fulltime', active: true },
-            { id: 'kawati', name: '川地 悟', pass: '0001', role: 'parttime', active: true },
-            { id: 'takumi', name: '高倉 拓海', pass: '0001', role: 'parttime', active: true },
-            { id: 'hattori', name: '服部 直人', pass: '0001', role: 'parttime', active: true },
-            { id: 'sora', name: '植村 壮良', pass: '0001', role: 'parttime', active: true },
-            { id: 'uemura', name: '植村 義人', pass: '0001', role: 'parttime', active: true },
-            { id: 'sugimoto', name: '杉本 和重', pass: '0001', role: 'parttime', active: true },
-            { id: 'miku', name: '中川 実来', pass: '0001', role: 'parttime', active: true },
-            { id: 'kawanishi', name: '川西 隆司', pass: '0001', role: 'parttime', active: true },
-            { id: 'watanabe', name: '渡辺 光穂', pass: '0001', role: 'parttime', active: true },
-            { id: 'sawatake', name: '澤竹 宏昌', pass: '0001', role: 'parttime', active: true },
-            { id: 'shimamura', name: '嶋村 夏椰', pass: '0001', role: 'parttime', active: true },
-            { id: 'hina', name: '日名 俊孝', pass: '0001', role: 'parttime', active: true },
-            { id: 'sano', name: '佐野 広明', pass: '0001', role: 'parttime', active: true },
-            { id: 'suzuki', name: '鈴木 ほづみ', pass: '0001', role: 'fulltime', active: true },
-            { id: 'egami', name: '江上 佳延', pass: '0001', role: 'parttime', active: true },
-            { id: 'kawabata', name: '川端 駿斗', pass: '0001', role: 'fulltime', active: true },
-            { id: 'tanaka', name: '田中 花', pass: '0001', role: 'fulltime', active: true },
-            { id: 'nakano', name: '中野 桃花', pass: '0001', role: 'fulltime', active: true },
-            { id: 'yamamoto', name: '山本 浩司', pass: '0001', role: 'parttime', active: true },
-            { id: 'baba', name: '馬場 直彦', pass: '0001', role: 'fulltime', active: true },
-            { id: 'eikichi', name: '高橋 永吉', pass: '0001', role: 'parttime', active: true },
-            { id: 'takaki', name: '高木 康孝', pass: '0001', role: 'parttime', active: true },
-            { id: 'habuchi', name: '羽渕 昌之', pass: '0001', role: 'parttime', active: true },
-            { id: 'sekiya', name: '関谷 亜由子', pass: '0001', role: 'parttime', active: true },
-            { id: 'kuma', name: '熊谷 圭佑', pass: '0001', role: 'fulltime', active: true },
-            { id: 'gaito', name: '林垣内 知', pass: '0001', role: 'parttime', active: true },
-            { id: 'yamasaki', name: '山崎 勢也', pass: '0001', role: 'parttime', active: true },
-            { id: 'oota', name: '太田 理奈', pass: '0001', role: 'parttime', active: true },
-            { id: 'kawabe', name: '河邊 彩花', pass: '0001', role: 'fulltime', active: true },
-            { id: 'okamatu', name: '岡松 景太', pass: '0001', role: 'fulltime', active: true },
-            { id: 'sakagami', name: '阪上 向日葵', pass: '0001', role: 'parttime', active: true },
-            { id: 'shimozawa', name: '下澤 和道', pass: '0001', role: 'parttime', active: true },
-            { id: 'ninomiya', name: '二宮 功臣', pass: '0001', role: 'parttime', active: true },
-            { id: 'matunaga', name: '松永 満', pass: '0001', role: 'fulltime', active: true },
-            { id: 'tukada', name: '塚田 悠樹', pass: '0001', role: 'parttime', active: true },
-            { id: 'hasegawa', name: '長谷川 俊秀', pass: '0001', role: 'parttime', active: true },
-            { id: 'iwata', name: '岩田 欽也', pass: '0001', role: 'parttime', active: true },
-            { id: 'hukushima', name: '福嶋 浩幸', pass: '0001', role: 'parttime', active: true }
+            { id: 'admin', name: 'システム管理者', pass: '1000', role: 'admin', active: true, permissions: { whiteboard: true, private: true, telemark: true, schedule: true } },
+            { id: 'yukina', name: '吉村 有希菜', pass: '0000', role: 'admin', active: true, permissions: { whiteboard: true, private: true, telemark: true, schedule: true } },
+            { id: 'sasaki', name: '佐々木 千秋', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'hujioka', name: '藤岡 正吾', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'takakura', name: '高倉 靖志', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'shinichi', name: '佐々木 真一', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'eguro', name: '江黒 千鶴子', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'kitano', name: '北野 嘉昭', pass: '0001', role: 'fulltime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: true } },
+            { id: 'kobayashi', name: '小林 貫太', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'morita', name: '守田 耕治', pass: '0001', role: 'fulltime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: true } },
+            { id: 'adachi', name: '安達 晋吾', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'inoue', name: '井上 隆史', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'nishioka', name: '西岡 万智', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'okamoto', name: '岡本 正巳', pass: '0001', role: 'fulltime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: true } },
+            { id: 'nakagawa', name: '中川 伸和', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'shiomi', name: '塩見 哲大', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: true, schedule: false } },
+            { id: 'hujishiro', name: '藤城 昌史', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'ookubo', name: '大久保 雅宏', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: true, schedule: false } },
+            { id: 'hirata', name: '平田 里奈', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'ishiguro', name: '石黒 正生', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'maegawa', name: '前川 憲治', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'konomi', name: '馬場 木の実', pass: '0001', role: 'fulltime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: true } },
+            { id: 'yamada', name: '山田 淳一', pass: '0001', role: 'fulltime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: true } },
+            { id: 'toshikura', name: '利倉 隆夫', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'chiho', name: '杉本 知穂', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'kawamura', name: '河村 圭介', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'onodera', name: '小野寺 卓馬', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'setta', name: '説田 哲', pass: '0001', role: 'fulltime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: true } },
+            { id: 'kawachi', name: '川地 悟', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'takumi', name: '高倉 拓海', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'hattori', name: '服部 直人', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'sora', name: '植村 壮良', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'uemura', name: '植村 義人', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'sugimoto', name: '杉本 和重', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'miku', name: '中川 実来', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'kawanishi', name: '川西 隆司', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'watanabe', name: '渡辺 光穂', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'sawatake', name: '澤竹 宏昌', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'shimamura', name: '嶋村 夏椰', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'hina', name: '日名 俊孝', pass: '0001', role: 'fulltime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: true } },
+            { id: 'sano', name: '佐野 広明', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'suzuki', name: '鈴木 ほづみ', pass: '0001', role: 'fulltime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: true } },
+            { id: 'egami', name: '江上 佳延', pass: '0001', role: 'fulltime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: true } },
+            { id: 'kawabata', name: '川端 駿斗', pass: '0001', role: 'fulltime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: true } },
+            { id: 'tanaka', name: '田中 花', pass: '0001', role: 'fulltime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: true } },
+            { id: 'nakano', name: '中野 桃花', pass: '0001', role: 'fulltime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: true } },
+            { id: 'yamamoto', name: '山本 浩司', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'baba', name: '馬場 直彦', pass: '0001', role: 'fulltime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: true } },
+            { id: 'eikichi', name: '高橋 永吉', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'takaki', name: '高木 康孝', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'habuchi', name: '羽渕 昌之', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'sekiya', name: '関谷 亜由子', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'kuma', name: '熊谷 圭佑', pass: '0001', role: 'fulltime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: true } },
+            { id: 'gaito', name: '林垣内 知', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'yamasaki', name: '山崎 勢也', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'oota', name: '太田 理奈', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'kawabe', name: '河邊 彩花', pass: '0001', role: 'admin', active: true, permissions: { whiteboard: true, private: true, telemark: true, schedule: true } },
+            { id: 'okamatu', name: '岡松 景太', pass: '0001', role: 'fulltime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: true } },
+            { id: 'sakagami', name: '阪上 向日葵', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'shimozawa', name: '下澤 和道', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'ninomiya', name: '二宮 功臣', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'matunaga', name: '松永 満', pass: '0001', role: 'fulltime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: true } },
+            { id: 'tukada', name: '塚田 悠樹', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'hasegawa', name: '長谷川 俊秀', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'iwata', name: '岩田 欽也', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } },
+            { id: 'hukushima', name: '福嶋 浩幸', pass: '0001', role: 'parttime', active: true, permissions: { whiteboard: true, private: false, telemark: false, schedule: false } }
         ];
 
         const MANUAL_ITEMS = {
@@ -2283,8 +2280,8 @@
             const defaultSchedule = Boolean(user && user.role === 'fulltime');
             return {
                 whiteboard: true,
-                telemark: perms.telemark !== false,
-                private: perms.private !== false,
+                telemark: Boolean(perms.telemark),
+                private: Boolean(perms.private),
                 schedule: typeof perms.schedule === 'boolean' ? perms.schedule : defaultSchedule
             };
         }
@@ -2317,7 +2314,8 @@
             if (overlay) overlay.classList.toggle('hidden', Boolean(user));
             if (badge) {
                 if (user) {
-                    const roleText = user.role === 'admin' ? '管理者' : (user.role === 'fulltime' ? '常勤' : '非常勤');
+                    const roleMap = { admin: '管理者', fulltime: '常勤', parttime: '非常勤', tm: 'TM' };
+                    const roleText = roleMap[user.role] || '非常勤';
                     badge.textContent = `${user.name}（${roleText}）`;
                 } else {
                     badge.textContent = '未ログイン';
@@ -2625,7 +2623,8 @@
             syncShiftScheduleUi();
             syncEnrollmentPermissionsUi();
             syncAppAuthState();
-            const roleLabel = nextRole === 'admin' ? '管理者' : (nextRole === 'fulltime' ? '常勤' : '非常勤');
+            const roleMap = { admin: '管理者', fulltime: '常勤', parttime: '非常勤', tm: 'TM' };
+            const roleLabel = roleMap[nextRole] || '非常勤';
             showToast(`${t.name} の区分を「${roleLabel}」に変更しました`);
         }
 
@@ -2677,6 +2676,7 @@
                             <select aria-label="${u.name}の区分" onchange="updateStaffUserRole('${u.id}', this.value)" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs font-black text-slate-900">
                                 <option value="parttime" ${u.role === 'parttime' ? 'selected' : ''}>非常勤</option>
                                 <option value="fulltime" ${u.role === 'fulltime' ? 'selected' : ''}>常勤</option>
+                                <option value="tm" ${u.role === 'tm' ? 'selected' : ''}>TM</option>
                                 <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>管理者</option>
                             </select>
                         </td>
@@ -2687,19 +2687,16 @@
             }).join('');
         }
 
-        function openSelfPasswordModal() { document.getElementById('self-password-modal').classList.remove('hidden'); }
-        function closeSelfPasswordModal() { document.getElementById('self-password-modal').classList.add('hidden'); }
+        function openSelfPasswordModal() {
+            showToast('パスワードの個別変更はできません。管理者へ連絡してください', 'warn');
+        }
+        function closeSelfPasswordModal() {
+            const modal = document.getElementById('self-password-modal');
+            if (modal) modal.classList.add('hidden');
+        }
         function saveSelfPassword() {
-            const val = (document.getElementById('self-new-pass-input').value || '').trim();
-            const cur = getCurrentLoggedInUser();
-            if (!val || !cur) return;
-            const users = getStaffUsers();
-            const t = users.find((u) => u.id === cur.id);
-            if (!t) return;
-            t.pass = val;
-            saveStaffUsers(users);
+            showToast('パスワードの個別変更はできません', 'warn');
             closeSelfPasswordModal();
-            showToast('自分のパスワードを変更しました');
         }
 
         function renderShiftDateChips() {
@@ -2761,3 +2758,5 @@
     </script>
 </body>
 </html>
+index_updated.html
+「index_updated.html」を表示しています。
