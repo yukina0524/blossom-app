@@ -112,7 +112,7 @@
             <div class="max-w-7xl mx-auto px-2 sm:px-6 py-2 flex items-stretch gap-2 overflow-x-auto">
                 <button type="button" onclick="switchMainSection('shift')" data-section-tab="shift"
                     class="main-nav-btn flex-1 min-w-[115px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-700 text-white shadow-sm border-2 border-sky-800 transition flex items-center justify-center gap-1.5 shrink-0">
-                    <span>📅</span><span>シフト・出勤</span>
+                    <span>📅</span><span>シフト</span>
                 </button>
                 <button type="button" onclick="switchMainSection('enrollment')" data-section-tab="enrollment"
                     class="main-nav-btn flex-1 min-w-[110px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-teal-50 border-2 border-slate-200 transition flex items-center justify-center gap-1.5 shrink-0">
@@ -122,6 +122,10 @@
                     class="main-nav-btn flex-1 min-w-[110px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-emerald-50 border-2 border-slate-200 transition flex items-center justify-center gap-1.5 shrink-0">
                     <span>📌</span><span>基本情報</span>
                 </button>
+                <button type="button" onclick="switchMainSection('english')" data-section-tab="english"
+                    class="main-nav-btn flex-1 min-w-[90px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-purple-50 border-2 border-slate-200 transition flex items-center justify-center gap-1.5 shrink-0">
+                    <span>🌐</span><span>英語</span>
+                </button>
                 <button type="button" onclick="switchMainSection('mindset')" data-section-tab="mindset"
                     class="main-nav-btn flex-1 min-w-[105px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-rose-50 border-2 border-slate-200 transition flex items-center justify-center gap-1.5 shrink-0">
                     <span>💡</span><span>心構え</span>
@@ -130,17 +134,13 @@
                     class="main-nav-btn flex-1 min-w-[105px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-amber-50 border-2 border-slate-200 transition flex items-center justify-center gap-1.5 shrink-0">
                     <span>🏅</span><span>検定項目</span>
                 </button>
-                <button type="button" onclick="switchMainSection('sia')" data-section-tab="sia"
-                    class="main-nav-btn flex-1 min-w-[90px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-blue-50 border-2 border-slate-200 transition flex items-center justify-center gap-1.5 shrink-0">
-                    <span>⛷️</span><span>SIA</span>
-                </button>
                 <button type="button" onclick="switchMainSection('manuals')" data-section-tab="manuals"
                     class="main-nav-btn flex-1 min-w-[110px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-indigo-50 border-2 border-slate-200 transition flex items-center justify-center gap-1.5 shrink-0">
                     <span>📖</span><span>マニュアル</span>
                 </button>
-                <button type="button" onclick="switchMainSection('english')" data-section-tab="english"
-                    class="main-nav-btn flex-1 min-w-[90px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-purple-50 border-2 border-slate-200 transition flex items-center justify-center gap-1.5 shrink-0">
-                    <span>🌐</span><span>英語</span>
+                <button type="button" onclick="switchMainSection('sia')" data-section-tab="sia"
+                    class="main-nav-btn flex-1 min-w-[90px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-blue-50 border-2 border-slate-200 transition flex items-center justify-center gap-1.5 shrink-0">
+                    <span>⛷️</span><span>SIA</span>
                 </button>
                 <button type="button" id="nav-tab-users" onclick="switchMainSection('users')" data-section-tab="users"
                     class="main-nav-btn hidden flex-1 min-w-[130px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-100 text-purple-950 border-2 border-purple-300 transition flex items-center justify-center gap-1.5 shrink-0">
@@ -696,7 +696,7 @@
                 </div>
 
                 <div class="rounded-2xl border-2 border-rose-200 bg-rose-50/40 p-5 space-y-3">
-                    <h3 class="text-lg sm:text-xl font-black text-rose-950">□ スクール活動で必要な8つの心構え</h3>
+                    <h3 class="text-lg sm:text-xl font-black text-rose-900">□ スクール活動で必要な8つの心構え</h3>
                     <ol class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm sm:text-base font-bold text-slate-950">
                         <li class="bg-white rounded-xl p-3 border border-rose-200">1. 常に笑顔で対応を。第一印象は3秒ほどで決まります。</li>
                         <li class="bg-white rounded-xl p-3 border border-rose-200">2. 身なり態度もお手本となります。言葉使いは丁寧を心がけましょう。</li>
@@ -1382,6 +1382,159 @@
 
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
 
+    <!-- Firestore 永続化モジュール（管理画面の変更が時間経過でリセットされないよう保存・同期） -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'blossom-ski-school-app';
+        const hasFirebaseConfig = typeof __firebase_config !== 'undefined' && Boolean(__firebase_config);
+
+        const cloudBridge = {
+            db: null,
+            user: null,
+            usersDocRef: null,
+            editsDocRef: null,
+            lastLocalMutationAt: 0,
+            lastCloudUpdatedAt: 0,
+            isApplyingCloud: false,
+
+            async init() {
+                if (!hasFirebaseConfig) return;
+                try {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    const auth = getAuth(app);
+                    this.db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    this.user = auth.currentUser;
+                    if (!this.user) return;
+
+                    this.usersDocRef = doc(this.db, 'artifacts', appId, 'public', 'data', 'blossom_admin_state', 'staff_users');
+                    this.editsDocRef = doc(this.db, 'artifacts', appId, 'public', 'data', 'blossom_admin_state', 'page_edits');
+
+                    await this.pullInitialAndSubscribe();
+                } catch (err) {
+                    console.warn('Cloud sync fallback to local storage:', err);
+                }
+            },
+
+            async pullInitialAndSubscribe() {
+                if (!this.user || !this.usersDocRef || !this.editsDocRef) return;
+
+                try {
+                    const [usersSnap, editsSnap] = await Promise.all([
+                        getDoc(this.usersDocRef),
+                        getDoc(this.editsDocRef)
+                    ]);
+
+                    if (usersSnap.exists()) {
+                        const data = usersSnap.data() || {};
+                        const remoteTs = Number(data.updatedAt || 0);
+                        if (Array.isArray(data.users) && data.users.length > 0 && remoteTs >= this.lastLocalMutationAt) {
+                            this.lastCloudUpdatedAt = remoteTs;
+                            this.isApplyingCloud = true;
+                            window.__applyRemoteStaffUsers?.(data.users);
+                            this.isApplyingCloud = false;
+                        }
+                    } else {
+                        const currentUsers = window.__getCurrentStaffUsers?.() || [];
+                        if (currentUsers.length > 0) {
+                            await this.pushStaffUsers(currentUsers, Date.now());
+                        }
+                    }
+
+                    if (editsSnap.exists()) {
+                        const data = editsSnap.data() || {};
+                        const remoteTs = Number(data.updatedAt || 0);
+                        if (data.edits && typeof data.edits === 'object' && remoteTs >= this.lastLocalMutationAt) {
+                            this.isApplyingCloud = true;
+                            window.__applyRemotePageEdits?.(data.edits);
+                            this.isApplyingCloud = false;
+                        }
+                    } else {
+                        const currentEdits = window.__getCurrentPageEdits?.() || {};
+                        await this.pushPageEdits(currentEdits, Date.now());
+                    }
+                } catch (e) {
+                    console.warn('Initial pull error:', e);
+                }
+
+                onSnapshot(this.usersDocRef, (snap) => {
+                    if (!snap.exists()) return;
+                    const data = snap.data() || {};
+                    const remoteTs = Number(data.updatedAt || 0);
+                    if (!Array.isArray(data.users) || data.users.length === 0) return;
+                    if (remoteTs > this.lastCloudUpdatedAt && remoteTs > this.lastLocalMutationAt) {
+                        this.lastCloudUpdatedAt = remoteTs;
+                        this.isApplyingCloud = true;
+                        window.__applyRemoteStaffUsers?.(data.users);
+                        this.isApplyingCloud = false;
+                    }
+                }, (err) => {
+                    console.warn('Users snapshot error:', err);
+                });
+
+                onSnapshot(this.editsDocRef, (snap) => {
+                    if (!snap.exists()) return;
+                    const data = snap.data() || {};
+                    const remoteTs = Number(data.updatedAt || 0);
+                    if (!data.edits || typeof data.edits !== 'object') return;
+                    if (remoteTs > this.lastLocalMutationAt) {
+                        this.isApplyingCloud = true;
+                        window.__applyRemotePageEdits?.(data.edits);
+                        this.isApplyingCloud = false;
+                    }
+                }, (err) => {
+                    console.warn('Edits snapshot error:', err);
+                });
+            },
+
+            async pushStaffUsers(users, ts = Date.now()) {
+                this.lastLocalMutationAt = Math.max(this.lastLocalMutationAt, ts);
+                if (!this.user || !this.usersDocRef || this.isApplyingCloud) return;
+                try {
+                    await setDoc(this.usersDocRef, {
+                        users: JSON.parse(JSON.stringify(users)),
+                        updatedAt: ts,
+                        updatedBy: this.user.uid
+                    }, { merge: true });
+                    this.lastCloudUpdatedAt = Math.max(this.lastCloudUpdatedAt, ts);
+                } catch (e) {
+                    console.warn('Failed to push staff users:', e);
+                }
+            },
+
+            async pushPageEdits(edits, ts = Date.now()) {
+                this.lastLocalMutationAt = Math.max(this.lastLocalMutationAt, ts);
+                if (!this.user || !this.editsDocRef || this.isApplyingCloud) return;
+                try {
+                    await setDoc(this.editsDocRef, {
+                        edits: JSON.parse(JSON.stringify(edits)),
+                        updatedAt: ts,
+                        updatedBy: this.user.uid
+                    }, { merge: true });
+                } catch (e) {
+                    console.warn('Failed to push page edits:', e);
+                }
+            }
+        };
+
+        window.__blossomCloudBridge = cloudBridge;
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => cloudBridge.init());
+        } else {
+            cloudBridge.init();
+        }
+    </script>
+
     <script>
         const STORAGE_USERS_KEY = 'blossom_staff_users_v4';
         const STORAGE_SESSION_KEY = 'blossom_current_user_id_v4';
@@ -1608,7 +1761,7 @@
                     rows: [
                         {
                             step: '1. 整列・確認',
-                            item: '・大きな声でA,B班を集合させる（土日はクラス分け看板を使用）\n・年齢別に並べる（5〜6歳／7〜9歳／10歳以上）、生徒数確認\n・服装／ブーツ／体調チェック（締めつけ具合・パンツ裾・ソックス弛み・トイレ確認）\n・保護者への連絡（終了10分前お迎え、見学注意事項、自己紹介）',
+                            item: '・大きな声でA,B班を集合させる（土日はクラス分け看板使用）\n・年齢別に並べる（5〜6歳／7〜9歳／10歳以上）、生徒数確認\n・服装／ブーツ／体調チェック（締めつけ具合・パンツ裾・ソックス弛み・トイレ確認）\n・保護者への連絡（終了10分前お迎え、見学注意事項、自己紹介）',
                             detail: '例「A（B）班の方こちらになります」※笑顔で！\nブーツの隙間に指が入らない程度に締め、締めた後に子供へ確認する。解散時間・レッスン場所を大きな声で伝える。'
                         },
                         {
@@ -1957,11 +2110,13 @@
             } catch (e) {}
             return {};
         }
-
+        window.__getCurrentPageEdits = getSavedPageEdits;
         function savePageEdits(edits) {
+            const nowTs = Date.now();
             try {
                 localStorage.setItem(STORAGE_PAGE_EDITS_KEY, JSON.stringify(edits));
             } catch (e) {}
+            window.__blossomCloudBridge?.pushPageEdits?.(edits, nowTs);
         }
 
         function applySavedPageEdits() {
@@ -1974,6 +2129,14 @@
                 }
             });
         }
+
+        window.__applyRemotePageEdits = function (remoteEdits) {
+            if (!remoteEdits || typeof remoteEdits !== 'object') return;
+            try {
+                localStorage.setItem(STORAGE_PAGE_EDITS_KEY, JSON.stringify(remoteEdits));
+            } catch (e) {}
+            applySavedPageEdits();
+        };
 
         function syncAdminPageEditVisuals() {
             const canEdit = isCurrentUserAdmin();
@@ -2046,7 +2209,11 @@
             if (!isCurrentUserAdmin()) return;
             try {
                 localStorage.removeItem(STORAGE_PAGE_EDITS_KEY);
+                for (const legacyKey of LEGACY_EDITS_KEYS) {
+                    localStorage.removeItem(legacyKey);
+                }
             } catch (e) {}
+            window.__blossomCloudBridge?.pushPageEdits?.({}, Date.now());
             isAdminPageEditing = false;
             window.location.reload();
         }
@@ -2083,8 +2250,20 @@
             return DEFAULT_STAFF_ACCOUNTS.map((u) => ({ ...u }));
         }
         function saveStaffUsers(users) {
+            const nowTs = Date.now();
             try { localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users)); } catch (e) {}
+            window.__blossomCloudBridge?.pushStaffUsers?.(users, nowTs);
         }
+        window.__getCurrentStaffUsers = getStaffUsers;
+        window.__applyRemoteStaffUsers = function (remoteUsers) {
+            if (!Array.isArray(remoteUsers) || remoteUsers.length === 0) return;
+            try { localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(remoteUsers)); } catch (e) {}
+            syncAppAuthState();
+            syncShiftScheduleUi();
+            syncEnrollmentPermissionsUi();
+            if (isCurrentUserAdmin()) renderStaffUsersTable();
+        };
+
         function getCurrentLoggedInUser() {
             try {
                 const id = localStorage.getItem(STORAGE_SESSION_KEY);
@@ -2201,6 +2380,14 @@
         }
         function switchEnrollmentTab(tabKey) {
             const perms = getUserEnrollmentPermissions(getCurrentLoggedInUser());
+            ['all', 'whiteboard', 'telemark', 'private'].forEach((key) => {
+                const btn = document.getElementById(`enroll-tab-btn-${key}`);
+                if (!btn) return;
+                const isActive = btn.getAttribute('data-enroll-tab') === tabKey;
+                btn.className = isActive
+                    ? 'enroll-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-700 text-white shadow-xs transition'
+                    : 'enroll-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900 hover:bg-teal-50 border border-slate-300 transition';
+            });
             ['whiteboard', 'telemark', 'private'].forEach((key) => {
                 const panel = document.getElementById(`enroll-panel-${key}`);
                 const allowed = key === 'whiteboard' ? true : Boolean(perms[key]);
