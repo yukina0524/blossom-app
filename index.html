@@ -189,7 +189,7 @@
                     </div>
                     <div>
                         <label for="shift-remarks" class="block text-sm sm:text-base font-black text-slate-950 mb-1.5">備考・連絡事項（任意）</label>
-                        <textarea id="shift-remarks" rows="3" placeholder="例：午後は13:30から出勤可能、検定補助希望など"
+                        <textarea id="shift-remarks" rows="3" placeholder="例：午後は13:30から出勤可能、前入り希望など"
                             class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-sky-600 focus:outline-none text-sm sm:text-base font-bold bg-white"></textarea>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
@@ -199,7 +199,7 @@
                 </form>
 
                 <div class="space-y-3">
-                    <h3 class="text-lg font-black text-slate-950">送信済みシフト一覧（この画面内）</h3>
+                    <h3 class="text-lg font-black text-slate-950">送信済みシフト一覧（再ログイン後も保存・表示）</h3>
                     <div id="shift-submissions-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
 
@@ -1389,6 +1389,7 @@
             user: null,
             usersDocRef: null,
             editsDocRef: null,
+            shiftsDocRef: null,
             lastLocalMutationAt: 0,
             lastCloudUpdatedAt: 0,
             isApplyingCloud: false,
@@ -1411,6 +1412,7 @@
 
                     this.usersDocRef = doc(this.db, 'artifacts', appId, 'public', 'data', 'blossom_admin_state', 'staff_users');
                     this.editsDocRef = doc(this.db, 'artifacts', appId, 'public', 'data', 'blossom_admin_state', 'page_edits');
+                    this.shiftsDocRef = doc(this.db, 'artifacts', appId, 'public', 'data', 'blossom_admin_state', 'shift_submissions');
 
                     await this.pullInitialAndSubscribe();
                 } catch (err) {
@@ -1419,12 +1421,13 @@
             },
 
             async pullInitialAndSubscribe() {
-                if (!this.user || !this.usersDocRef || !this.editsDocRef) return;
+                if (!this.user || !this.usersDocRef || !this.editsDocRef || !this.shiftsDocRef) return;
 
                 try {
-                    const [usersSnap, editsSnap] = await Promise.all([
+                    const [usersSnap, editsSnap, shiftsSnap] = await Promise.all([
                         getDoc(this.usersDocRef),
-                        getDoc(this.editsDocRef)
+                        getDoc(this.editsDocRef),
+                        getDoc(this.shiftsDocRef)
                     ]);
 
                     if (usersSnap.exists()) {
@@ -1454,6 +1457,21 @@
                     } else {
                         const currentEdits = window.__getCurrentPageEdits?.() || {};
                         await this.pushPageEdits(currentEdits, Date.now());
+                    }
+
+                    if (shiftsSnap.exists()) {
+                        const data = shiftsSnap.data() || {};
+                        const remoteTs = Number(data.updatedAt || 0);
+                        if (Array.isArray(data.submissions) && remoteTs >= this.lastLocalMutationAt) {
+                            this.isApplyingCloud = true;
+                            window.__applyRemoteShiftSubmissions?.(data.submissions);
+                            this.isApplyingCloud = false;
+                        }
+                    } else {
+                        const currentShifts = window.__getCurrentShiftSubmissions?.() || [];
+                        if (currentShifts.length > 0) {
+                            await this.pushShiftSubmissions(currentShifts, Date.now());
+                        }
                     }
                 } catch (e) {
                     console.warn('Initial pull error:', e);
@@ -1487,6 +1505,20 @@
                 }, (err) => {
                     console.warn('Edits snapshot error:', err);
                 });
+
+                onSnapshot(this.shiftsDocRef, (snap) => {
+                    if (!snap.exists()) return;
+                    const data = snap.data() || {};
+                    const remoteTs = Number(data.updatedAt || 0);
+                    if (!Array.isArray(data.submissions)) return;
+                    if (remoteTs > this.lastLocalMutationAt) {
+                        this.isApplyingCloud = true;
+                        window.__applyRemoteShiftSubmissions?.(data.submissions);
+                        this.isApplyingCloud = false;
+                    }
+                }, (err) => {
+                    console.warn('Shifts snapshot error:', err);
+                });
             },
 
             async pushStaffUsers(users, ts = Date.now()) {
@@ -1516,6 +1548,20 @@
                 } catch (e) {
                     console.warn('Failed to push page edits:', e);
                 }
+            },
+
+            async pushShiftSubmissions(submissions, ts = Date.now()) {
+                this.lastLocalMutationAt = Math.max(this.lastLocalMutationAt, ts);
+                if (!this.user || !this.shiftsDocRef || this.isApplyingCloud) return;
+                try {
+                    await setDoc(this.shiftsDocRef, {
+                        submissions: JSON.parse(JSON.stringify(submissions)),
+                        updatedAt: ts,
+                        updatedBy: this.user.uid
+                    }, { merge: true });
+                } catch (e) {
+                    console.warn('Failed to push shift submissions:', e);
+                }
             }
         };
 
@@ -1532,6 +1578,7 @@
         const STORAGE_USERS_KEY = 'blossom_staff_users_v5';
         const STORAGE_SESSION_KEY = 'blossom_current_user_id_v4';
         const STORAGE_PAGE_EDITS_KEY = 'blossom_admin_page_edits_v1';
+        const STORAGE_SHIFT_SUBMISSIONS_KEY = 'blossom_shift_submissions_v1';
         const SHIFT_GAS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycby8a9F34sRdJ6ftzFepO4s0QyubdXS6gr_9xUZOnUnoXwZasn4Aj5AgM1xTrync932a/exec';
 
         const DEFAULT_STAFF_ACCOUNTS = [
@@ -2255,6 +2302,7 @@
             syncAppAuthState();
             syncShiftScheduleUi();
             syncEnrollmentPermissionsUi();
+            renderShiftSubmissions();
             if (isCurrentUserAdmin()) renderStaffUsersTable();
         };
 
@@ -2322,6 +2370,7 @@
             syncAdminPageEditVisuals();
             syncShiftScheduleUi();
             syncEnrollmentPermissionsUi();
+            renderShiftSubmissions();
             if (isCurrentUserAdmin()) renderStaffUsersTable();
         }
 
@@ -2730,6 +2779,89 @@
             renderShiftDateChips();
         }
         function clearSelectedShiftDates() { selectedShiftDates = []; renderShiftDateChips(); }
+        function loadShiftSubmissions() {
+            try {
+                const raw = localStorage.getItem(STORAGE_SHIFT_SUBMISSIONS_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        shiftSubmissions = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {}
+            shiftSubmissions = [];
+        }
+
+        function saveShiftSubmissions(submissions) {
+            shiftSubmissions = Array.isArray(submissions) ? submissions : [];
+            const nowTs = Date.now();
+            try {
+                localStorage.setItem(STORAGE_SHIFT_SUBMISSIONS_KEY, JSON.stringify(shiftSubmissions));
+            } catch (e) {}
+            window.__blossomCloudBridge?.pushShiftSubmissions?.(shiftSubmissions, nowTs);
+        }
+
+        window.__getCurrentShiftSubmissions = () => shiftSubmissions;
+        window.__applyRemoteShiftSubmissions = function (remoteSubmissions) {
+            if (!Array.isArray(remoteSubmissions)) return;
+            shiftSubmissions = remoteSubmissions;
+            try {
+                localStorage.setItem(STORAGE_SHIFT_SUBMISSIONS_KEY, JSON.stringify(shiftSubmissions));
+            } catch (e) {}
+            renderShiftSubmissions();
+        };
+
+        function formatSubmittedAt(isoStr) {
+            if (!isoStr) return '';
+            const d = new Date(isoStr);
+            if (Number.isNaN(d.getTime())) return '';
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            const hh = String(d.getHours()).padStart(2, '0');
+            const mm = String(d.getMinutes()).padStart(2, '0');
+            return `${y}/${m}/${day} ${hh}:${mm}`;
+        }
+
+        function renderShiftSubmissions() {
+            const countEl = document.getElementById('shift-submitted-count');
+            const container = document.getElementById('shift-submissions-container');
+            if (!container) return;
+
+            const user = getCurrentLoggedInUser();
+            const isAdmin = isCurrentUserAdmin();
+            const visibleList = isAdmin
+                ? shiftSubmissions
+                : shiftSubmissions.filter((s) => {
+                    if (!user) return false;
+                    if (s.staffId) return s.staffId === user.id;
+                    return s.name === user.name;
+                });
+
+            if (countEl) {
+                countEl.textContent = `送信済み：${visibleList.length}件`;
+            }
+
+            if (visibleList.length === 0) {
+                container.innerHTML = '<div class="col-span-full p-4 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 text-sm font-bold text-slate-500 text-center">まだ送信履歴がありません</div>';
+                return;
+            }
+
+            container.innerHTML = visibleList.map((s) => {
+                const dateLabel = formatSubmittedAt(s.submittedAt);
+                const datesText = Array.isArray(s.dates) ? s.dates.join('、') : '';
+                return `<div class="p-4 rounded-2xl border-2 border-slate-200 bg-white font-bold text-sm space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-slate-950 font-black">${s.name || ''}</span>
+                        ${dateLabel ? `<span class="text-xs font-bold text-slate-500">${dateLabel}</span>` : ''}
+                    </div>
+                    <div class="text-sky-900">${datesText}</div>
+                    <div class="text-slate-600">${s.remarks || 'なし'}</div>
+                </div>`;
+            }).join('');
+        }
+
         async function handleShiftSubmit(e) {
             e.preventDefault();
             const name = document.getElementById('shift-staff-name').value.trim();
@@ -2743,16 +2875,19 @@
             const msgEl = document.getElementById('shift-form-message');
             const datesCopy = [...selectedShiftDates];
             const loginUser = getCurrentLoggedInUser();
+            const submittedAt = new Date().toISOString();
 
             if (submitBtn) submitBtn.disabled = true;
             if (msgEl) msgEl.textContent = '送信中...';
-
-            const payload = {
-                staffName: name,
-                dates: datesCopy,
-                remarks: remarks,
-                staffId: loginUser ? loginUser.id : '',
-                submittedAt: new Date().toISOString()
+	　　const payload = {
+  	　  	staffName: name, // 入力されたシフト対象者名
+   	　 	dates: datesCopy,
+   	　	remarks: remarks,
+   	 	staffId: loginUser ? loginUser.id : '',
+    		loginUserId: loginUser ? loginUser.id : 'unknown',
+    		loginUserName: loginUser ? loginUser.name : '不明',
+    		loginUserRole: loginUser ? loginUser.role : '',
+    		submittedAt: submittedAt
             };
 
             try {
@@ -2763,11 +2898,15 @@
                     body: JSON.stringify(payload)
                 });
 
-                shiftSubmissions.unshift({ name, dates: datesCopy, remarks });
-                document.getElementById('shift-submitted-count').textContent = `送信済み：${shiftSubmissions.length}件`;
-                document.getElementById('shift-submissions-container').innerHTML = shiftSubmissions.map((s) =>
-                    `<div class="p-4 rounded-2xl border-2 border-slate-200 bg-white font-bold text-sm"><div>${s.name}</div><div class="text-sky-900">${s.dates.join('、')}</div><div class="text-slate-600">${s.remarks}</div></div>`
-                ).join('');
+                shiftSubmissions.unshift({
+                    name,
+                    dates: datesCopy,
+                    remarks,
+                    staffId: loginUser ? loginUser.id : '',
+                    submittedAt
+                });
+                saveShiftSubmissions(shiftSubmissions);
+                renderShiftSubmissions();
 
                 selectedShiftDates = [];
                 renderShiftDateChips();
@@ -2784,15 +2923,15 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            loadShiftSubmissions();
             renderShiftDateChips();
             renderManualCards();
             renderEnglishCards();
             applySavedPageEdits();
             syncAppAuthState();
+            renderShiftSubmissions();
             switchMainSection('shift');
         });
     </script>
 </body>
 </html>
-index_updated_v2.html
-「index_updated_v2.html」を表示しています。
