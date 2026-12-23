@@ -169,9 +169,22 @@
                         <input id="shift-staff-name" type="text" required placeholder="例：山田 太郎"
                             class="w-full md:w-1/2 px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-sky-600 focus:outline-none text-sm sm:text-base font-bold bg-white" />
                     </div>
+                    <div class="space-y-1.5">
+                        <span class="block text-sm sm:text-base font-black text-slate-950">提出区分 <span class="text-rose-600">*</span></span>
+                        <div class="inline-flex rounded-2xl bg-slate-200 p-1 gap-1">
+                            <button type="button" id="shift-type-btn-work" onclick="setShiftType('出勤')"
+                                class="px-6 py-2.5 rounded-xl text-sm sm:text-base font-black bg-sky-700 text-white shadow-sm transition">
+                                ⭕ 出勤
+                            </button>
+                            <button type="button" id="shift-type-btn-off" onclick="setShiftType('休み')"
+                                class="px-6 py-2.5 rounded-xl text-sm sm:text-base font-black text-slate-700 hover:bg-slate-100 transition">
+                                休み
+                            </button>
+                        </div>
+                    </div>
                     <div class="space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-sm sm:text-base font-black text-slate-950">出勤希望日を選択（複数選択可・翌月切替対応） <span class="text-rose-600">*</span></span>
+                            <span id="shift-date-label" class="text-sm sm:text-base font-black text-slate-950">出勤希望日を選択（複数選択可・翌月切替対応） <span class="text-rose-600">*</span></span>
                             <div class="flex items-center gap-2 flex-wrap">
                                 <button type="button" onclick="changeShiftCalendarMonth(-1)" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border-2 border-slate-300 text-xs sm:text-sm font-extrabold transition">◀ 前月</button>
                                 <span id="shift-calendar-month-label" class="px-3 py-1 text-sm sm:text-base font-black text-sky-950">2026年12月</span>
@@ -2109,6 +2122,7 @@
         let currentManualGroup = 'lesson';
         let currentLessonSport = 'ski';
         let selectedShiftDates = [];
+        let currentShiftType = '出勤';
         let shiftSubmissions = [];
         let shiftCalendarYear = new Date().getFullYear();
         let shiftCalendarMonth = new Date().getMonth();
@@ -2745,6 +2759,24 @@
             closeSelfPasswordModal();
         }
 
+        function setShiftType(type) {
+            currentShiftType = type;
+            const workBtn = document.getElementById('shift-type-btn-work');
+            const offBtn = document.getElementById('shift-type-btn-off');
+            const dateLabel = document.getElementById('shift-date-label');
+
+            if (type === '出勤') {
+                if (workBtn) workBtn.className = 'px-6 py-2.5 rounded-xl text-sm sm:text-base font-black bg-sky-700 text-white shadow-sm transition';
+                if (offBtn) offBtn.className = 'px-6 py-2.5 rounded-xl text-sm sm:text-base font-black text-slate-700 hover:bg-slate-100 transition';
+                if (dateLabel) dateLabel.innerHTML = '出勤希望日を選択（複数選択可・翌月切替対応） <span class="text-rose-600">*</span>';
+            } else {
+                if (workBtn) workBtn.className = 'px-6 py-2.5 rounded-xl text-sm sm:text-base font-black text-slate-700 hover:bg-slate-100 transition';
+                if (offBtn) offBtn.className = 'px-6 py-2.5 rounded-xl text-sm sm:text-base font-black bg-rose-600 text-white shadow-sm transition';
+                if (dateLabel) dateLabel.innerHTML = '休み希望日を選択（複数選択可・翌月切替対応） <span class="text-rose-600">*</span>';
+            }
+            renderShiftDateChips();
+        }
+
         function renderShiftDateChips() {
             const container = document.getElementById('shift-date-chips');
             const label = document.getElementById('shift-calendar-month-label');
@@ -2764,8 +2796,9 @@
                     if (idx >= 0) selectedShiftDates.splice(idx, 1); else selectedShiftDates.push(str);
                     renderShiftDateChips();
                 };
+                const activeColor = currentShiftType === '休み' ? 'bg-rose-600 text-white' : 'bg-sky-700 text-white';
                 btn.className = selectedShiftDates.includes(str)
-                    ? 'py-2 rounded-xl text-sm font-black bg-sky-700 text-white'
+                    ? `py-2 rounded-xl text-sm font-black ${activeColor}`
                     : 'py-2 rounded-xl text-sm font-bold bg-white border border-slate-300';
                 container.appendChild(btn);
             }
@@ -2851,12 +2884,19 @@
             container.innerHTML = visibleList.map((s) => {
                 const dateLabel = formatSubmittedAt(s.submittedAt);
                 const datesText = Array.isArray(s.dates) ? s.dates.join('、') : '';
+                const typeLabel = s.shiftType || '出勤';
+                const badgeClass = typeLabel === '休み'
+                    ? 'bg-rose-100 text-rose-800 border-rose-300'
+                    : 'bg-sky-100 text-sky-900 border-sky-300';
                 return `<div class="p-4 rounded-2xl border-2 border-slate-200 bg-white font-bold text-sm space-y-1">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-slate-950 font-black">${s.name || ''}</span>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-lg border text-xs font-black ${badgeClass}">${typeLabel}</span>
+                            <span class="text-slate-950 font-black">${s.name || ''}</span>
+                        </div>
                         ${dateLabel ? `<span class="text-xs font-bold text-slate-500">${dateLabel}</span>` : ''}
                     </div>
-                    <div class="text-sky-900">${datesText}</div>
+                    <div class="${typeLabel === '休み' ? 'text-rose-700' : 'text-sky-900'}">${datesText}</div>
                     <div class="text-slate-600">${s.remarks || 'なし'}</div>
                 </div>`;
             }).join('');
@@ -2867,7 +2907,7 @@
             const name = document.getElementById('shift-staff-name').value.trim();
             const remarks = document.getElementById('shift-remarks').value.trim() || 'なし';
             if (!name || !selectedShiftDates.length) {
-                showToast('氏名と出勤希望日を選択してください', 'warn');
+                showToast(`氏名と${currentShiftType}希望日を選択してください`, 'warn');
                 return;
             }
 
@@ -2881,6 +2921,7 @@
             if (msgEl) msgEl.textContent = '送信中...';
 	　　const payload = {
   	　  	staffName: name, // 入力されたシフト対象者名
+                shiftType: currentShiftType,
    	　 	dates: datesCopy,
    	　	remarks: remarks,
    	 	staffId: loginUser ? loginUser.id : '',
@@ -2900,6 +2941,7 @@
 
                 shiftSubmissions.unshift({
                     name,
+                    shiftType: currentShiftType,
                     dates: datesCopy,
                     remarks,
                     staffId: loginUser ? loginUser.id : '',
@@ -2912,7 +2954,7 @@
                 renderShiftDateChips();
                 document.getElementById('shift-remarks').value = '';
                 if (msgEl) msgEl.textContent = '送信完了しました。';
-                showToast('シフト希望を送信しました');
+                showToast(`${currentShiftType}希望を送信しました`);
             } catch (err) {
                 console.error('GAS送信エラー:', err);
                 if (msgEl) msgEl.textContent = '送信時にエラーが発生しました。通信環境をご確認ください。';
